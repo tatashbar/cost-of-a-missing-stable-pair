@@ -1,0 +1,10 @@
+Independent two-fee verification passed.
+N = 100 M = 300 C = 1463932114569/1000000000000 S = 95032833701469/100000000000000 exp(S) < 2586559/1000000
+Support comparisons: 701748
+Paired comparisons: 24651
+Singleton comparisons: 24353
+M(4) <= 11
+M(8) <= 467
+M(16) <= 910657
+M(32) <= 3579031131592
+M(64) <= 57993444308300193055819492
