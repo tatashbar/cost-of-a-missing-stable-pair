@@ -1,4 +1,4 @@
-"""An early-past bound using the events lying below exactly two maxima."""
+"""Bound cumulative past-size counts by coupling every earlier threshold."""
 from functools import cache
 from math import comb
 from edge import early as original
@@ -41,14 +41,15 @@ def partitions(n,l,lo=2):
 
 @cache
 def transitions(n,w,t):
-    """For each possible m_t, an upper bound on m_{t-1}. Negative means excluded."""
-    prev=[-1]*(capacity(n)+1)
-    prev[0]=0
+    """List the feasible relaxations (number of maxima, prior count cap, total past floor)."""
+    prev=[[] for _ in range(capacity(n)+1)]
+    prev[0].append((0,0,0))
+
     best=0
     for l in range(1,min(w,n//2)+1):
         prior=best
         for sizes in partitions(n,l):
-            s=[min(t,5 if a==4 and l==w else capacity(a)) for a in sizes]
+            s=[min(t,5 if a==4 else capacity(a)) for a in sizes]
             h=[t-z for z in s]
             S=sum(s)
             H=sum(h)
@@ -57,28 +58,28 @@ def transitions(n,w,t):
             cap=min(S+min(H//2,H-max(h),(H+P)//3), prior+min(s),capacity(n))
             best=max(best,cap)
             for m in range(l,cap+1):
-                b=min(m,l*(t-1)+S-m,l*(t-1)+2*S+P-2*m)
+                A=max(2*m-S,3*m-2*S-P)
+                if 2*l==n:
+                    assert S==l
+                    A=max(A,4*m-8*l)
+                b=min(m,l*(t-1)+m-A)
                 if b>=m-l:
-                    prev[m]=max(prev[m],b)
+                    prev[m].append((l,b,A))
     return tuple(prev[:best+1])
-
-@cache
-def early(n,w,t):
-    if not (2<=t<=14 and 4<=n<=16):
-        return original(n,w,t)
-    return len(transitions(n,w,t))-1
 
 @cache
 def cumulative(n,w,t):
     """Position m bounds the sum of m_i for 1≤i≤t with m_t≤m."""
     if t==0:
         return (0,)
-    previous=cumulative(n,w,t-1)
+    prev=[cumulative(n,w,j) for j in range(t)]
     values=[]
     best=0
-    for m,b in enumerate(transitions(n,w,t)):
-        if b>=0:
-            best=max(best,m+previous[min(b,len(previous)-1)])
+    for m,states in enumerate(transitions(n,w,t)):
+        for l,b,A in set(states):
+            cap=min(prev[j][min(b,len(prev[j])-1)]+(t-j)*m
+                    -max(0,A-l*(j+1)) for j in range(t))
+            best=max(best,cap)
         values.append(best)
     return tuple(values)
 
@@ -88,5 +89,5 @@ def overshoot(n,w,T):
         return 0
     if not 4<=n<=16:
         return sum(original(n,w,j) for j in range(T))
-    t=min(T-1,14)
+    t=min(T-1,16)
     return cumulative(n,w,t)[-1]+sum(original(n,w,j) for j in range(t+1,T))

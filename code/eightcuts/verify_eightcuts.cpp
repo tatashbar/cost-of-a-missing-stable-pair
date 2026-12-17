@@ -1,5 +1,8 @@
-// Exact verification of signed charges. Run from the archive root.
-// g++ -O3 -std=c++17 verify.cpp -o verify && ./verify
+// Exact verification of signed charges for the full-cut inequality.
+// g++ -O3 -std=c++17 verify_eightcuts.cpp -o verify_eightcuts && ./verify_eightcuts   (run from the folder eightcuts)
+#ifdef NDEBUG
+#error Enable assertions
+#endif
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -12,7 +15,7 @@
 using namespace std;
 using Z=int64_t;
 const int L=22;
-const Z INF=1000000000000LL;
+const Z INF=1000000000000000LL;
 struct Price{Z p[4]{}, least=INF;bool ok=false;};
 struct Table{
     Price row[9][L][7][11];
@@ -20,8 +23,9 @@ struct Table{
     Z group[9][4096]{};
     int w;
 };
-static Table tables[6];
-int n,N,k,countT;
+static Table tables[1];
+int n,N,k;
+constexpr int countT=1;
 int pop(int z){return __builtin_popcount(z);}
 int bit(int i){return 1<<i;}
 int first(int z){return __builtin_ctz(z);}
@@ -47,32 +51,32 @@ void minimize(const Table& T,Price& r,int total,int size,int rem,int low,Z sum){
         minimize(T,r,total,size-1,rem-i,i,sum+(i==6?0:r.p[i-2]));
     }
 }
-void readtable(Table& T,int w,bool second){
+void readtable(Table& T,int w){
     T.w=w;
-    ifstream f(string(second?"prices/reduced":"prices/w")+to_string(w)+".txt");
-    ifstream groups(string(second?"prices/links":"prices/groups")+to_string(w)+".txt");
+    ifstream f("w8.txt");
+    ifstream groups("groups8.txt");
     int dest;string digits;Z cost;
     assert(groups);
     while(groups>>dest>>digits>>cost){
         assert(dest>=5&&dest<=w&&digits.size()>=2&&(int)digits.size()<=dest-3);
         int code=0;
         for(char c:digits)code+=atom(c-'0');
-        assert(cost<0&&cost>=-1000000000&&!T.group[dest][code]);
+        assert(cost<0&&cost>=-3000000000LL&&!T.group[dest][code]);
         T.group[dest][code]=cost;
     }
     assert(groups.eof());
     int n0,w0,dim,k0,d,a,b,lines=0;
     f>>n0>>w0>>dim>>T.cap>>T.unit;
     assert(f && n0==n && w0==w && dim==3 && T.unit>0 && T.unit<=10000000);
-    if(second){
+    {
         f>>T.deduction;
-        assert(f&&T.deduction>0&&T.deduction<=1000000000);
+        assert(f&&T.deduction>0&&T.deduction<=3000000000LL);
     }
     while(f>>k0>>d>>a>>b){
         assert(4<=k0&&k0<=w&&d>=0&&d<L&&a>=0&&a<7&&b>=0&&b<11);
         auto &r=T.row[k0][d][a][b];
         assert(!r.ok);r.ok=true;
-        for(auto &p:r.p){f>>p;assert(f&&p>=-1000000000&&p<=1000000000);}
+        for(auto &p:r.p){f>>p;assert(f&&p>=-3000000000LL&&p<=3000000000LL);}
         minimize(T,r,k0,k0,n,2,0);
         assert(r.least<INF);
         lines++;
@@ -103,7 +107,7 @@ struct State{
     Signature sig;
     int seen[10]{},mate[10]{},past[10]{},sup[10]{};
     Event events[L]{};
-    Z correction[6]{};
+    Z correction[1]{};
 };
 int active(int v,const State& h,const Event& e){
     int a=e.mask;
@@ -255,7 +259,7 @@ void visit(const State& h,int lastSize,int lastMask){
         if(k==3){T.best=max(T.best,sum);assert(sum<=T.cap);}
         else{
             auto z=h.sig;
-            assert(at(T,k,z.d,z.a,z.b).least>=T.unit+sum-(k==6?T.deduction:0));
+            assert(at(T,k,z.d,z.a,z.b).least>=T.unit+sum-(k==8?T.deduction:0));
         }
     }
     generate(h,lastSize,lastMask,0,0,h.used,0,0);
@@ -268,12 +272,13 @@ void enumerate(int j,int r){
     cout<<"k "<<k<<" labels "<<N<<" words "<<visited<<" split "<<pruned<<endl;
 }
 int main(){
-    n=16;countT=6;
-    for(int i=0;i<countT;i++)readtable(tables[i],i%3+6,i>=3);
+    n=16;
+    for(int i=0;i<countT;i++)readtable(tables[i],8);
     enumerate(0,5);join();
     for(int j=n/2;j>=3;--j)enumerate(j,n-2*j);
     for(int t=0;t<countT;t++){
         auto& T=tables[t];assert(T.best==T.cap);
+        assert(T.cap==136396049 && T.unit==10000000 && T.deduction==207180863);
         cout<<"verified "<<n<<" "<<T.w<<" "<<T.cap<<" "<<T.unit<<" "<<T.deduction<<endl;
     }
 }

@@ -1,5 +1,5 @@
-// Exact verification of signed charges. Run from the archive root.
-// g++ -O3 -std=c++17 verify.cpp -o verify && ./verify
+// Exact verification of signed charges with credits at width six. Run from the folder sixcuts/main.
+// g++ -O3 -std=c++17 ../verify_sixcuts.cpp -o verify_sixcuts && ./verify_sixcuts
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -15,7 +15,7 @@ using Z=int64_t;
 const int L=22;
 const Z INF=1000000000000000LL;
 constexpr Z SCALE=1000000000,LOSS=500,BIG=100*SCALE;
-Z alpha[6],cap3;
+Z alpha[6],cap3,eta;
 map<int,Z> credit;
 Z offset(int k,int width){
     if(k==6)return 0;
@@ -62,6 +62,7 @@ void minimize(const Table& T,Price& r,int total,int size,int rem,int low,Z sum){
 void readtable(Table& T,int w){
     T.w=w;
     T.unit=SCALE-LOSS;
+    ifstream e("eta.txt");e>>eta;assert(e&&0<=eta&&eta<=T.unit);
     ifstream f("charges.txt");
     ifstream groups("groups.txt");
     ifstream c("credits.txt");
@@ -274,7 +275,7 @@ void visit(const State& h,int lastSize,int lastMask){
         if(k==3){T.best=max(T.best,sum);assert(sum<=T.cap);}
         else{
             auto z=h.sig;
-            assert(at(T,k,z.d,z.a,z.b).least>=T.unit+sum);
+            assert(at(T,k,z.d,z.a,z.b).least>=T.unit+sum-(k==4?eta:0));
         }
     }
     generate(h,lastSize,lastMask,0,0,h.used,0,0);

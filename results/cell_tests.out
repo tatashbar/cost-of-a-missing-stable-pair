@@ -1,0 +1,5 @@
+top two 4 affected pair patterns checked 16
+top two 8 affected pair patterns checked 256
+first eight 16 all 16 attaining examples and 60 seeded edits passed
+order 16 maxima by number of changed cells 195472 190112 185152 179792 174832
+order 32 maxima by number of changed cells 104310534400 103262804480 102293263360 101300848640 100382494720 99334764800 98365223680 97372808960 96454455040

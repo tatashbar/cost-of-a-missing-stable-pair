@@ -1,5 +1,6 @@
-width six, all m: (268205, 120, 3130, 30027)
-width six, m <= 94: (195341, 94, 2306, 21867)
-width at most five, all m: (199996, 120, 3130, 30027)
-width at most five, m <= 94: (145680, 94, 2306, 21867)
-width-six bounds verified: 268205 overall, 195341 with at most 94 rotations
+width six, all m (bound, m, U, V): (263953, 120, 3118, 29978)
+width six, m <= 95: (194644, 95, 2326, 22104)
+width six, m = 96: (197487, 96, 2358, 22427)
+width at most five, all m: (225270, 120, 3118, 29978)
+width at most five, m <= 95: (166135, 95, 2326, 22104)
+width-six bounds verified: 263953 overall, 194644 with at most 95 rotations

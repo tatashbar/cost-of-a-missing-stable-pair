@@ -1,4 +1,6 @@
-"""Exact mixed gate certificate for width six. Requires Python 3.10+ with assertions."""
+"""Exact mixed gate certificate for width six, combined with the bound for deficient antichains
+(41 delta_4 <= 458 delta_3, checked by deficits.py). Requires Python 3.10+ with assertions.
+Prints B_* - Theta_+, Theta_empty and A_* + H, the three numbers of main/stats."""
 from ast import literal_eval
 from collections import Counter
 from functools import cache
@@ -10,6 +12,13 @@ LOSS=500
 assert __debug__
 raw=open('credits.txt').readlines()
 A3,alpha3,alpha4,alpha5=map(int,raw[0].split())
+eta=int(open('eta.txt').read())
+assert 0<=eta<=SCALE-LOSS
+# Use the upper integer rounding of 11.18 eta here and in A3.
+advance=(1118*eta+99)//100
+A3+=advance
+alpha3-=advance
+alpha4+=eta
 cut_cost={tuple(map(int,key)):int(value) for key,value in map(str.split,raw[1:])}
 assert set(cut_cost)=={s for s in cw(range(2,7),6) if sum(s)<=16}
 price=Counter()
@@ -158,7 +167,7 @@ def outgoing(t,r):
 
 # The nonempty rows telescope by deleting one maximal gate at a time.
 worst=0
-penalty=int(open("lambda.txt").read())
+penalty=0
 assert penalty>=0
 for t in types:
     a=p(t)
@@ -175,4 +184,6 @@ for t in types:
             else:root=gap
 
 assert A3+LOSS>=0 and SCALE-LOSS-worst>0
-print(SCALE-LOSS-worst,root,A3+LOSS,price['x',1],price['x',2],price['x',3],penalty)
+assert all(price['x',i]==0 for i in (1,2,3))
+print(SCALE-LOSS-worst,root,A3+LOSS)
+assert (SCALE-LOSS-worst,root,A3+LOSS)==(999999492,-50721829458,7698564501)

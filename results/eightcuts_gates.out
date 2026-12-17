@@ -1,0 +1,9 @@
+3 slots, target [0, 0, 0, 0, 0, 0] nodes by depth [1, 6, 30, 48, 72, 0, 0]
+4 slots, target [2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4] nodes by depth [1, 48, 180, 384, 1440, 2304, 576, 11520, 43776, 69120, 13824, 0]
+4 slots, target [2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4] nodes by depth [1, 12, 96, 288, 768, 576, 3456, 8064, 23040, 23040, 46080, 46080, 0]
+4 slots, target [2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4] nodes by depth [1, 12, 36, 96, 288, 576, 0, 0, 0, 0, 0, 0, 0]
+4 slots, target [3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4] nodes by depth [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+2 slots, groups visited 3 exclusions 0 bound 2
+4 slots, groups visited 73 exclusions 0 bound 8
+6 slots, groups visited 114653 exclusions 32 bound 20
+Full-cut upper bound 2297
