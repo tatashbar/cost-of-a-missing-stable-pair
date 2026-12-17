@@ -1,4 +1,4 @@
-width seven, all m (bound, m, U, V): (377546, 120, 3128, 30183)
+width seven, all m (bound, m, U, V): (376413, 120, 3128, 30069)
 width seven, m <= 74: (194993, 74, 1671, 15472)
 m = 75: U, V = 1703 15797  pairs in cuts at least 1555  events in cuts at least 61  (balanced pairs for 60 events: 1542 )
-width-seven bounds verified: 377546 overall, 194993 with at most 74 rotations
+width-seven bounds verified: 376413 overall, 194993 with at most 74 rotations

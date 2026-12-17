@@ -1,0 +1,18 @@
+n 16 width 8 rows 641 inequalities 24136 compensated increases 745
+n 16 width 8 rows 641 inequalities 24136 compensated increases 786
+n 16 width 8 rows 641 inequalities 24136 compensated increases 789
+n 16 width 8 rows 641 inequalities 24136 compensated increases 763
+n 16 width 8 rows 641 inequalities 24136 compensated increases 1792
+k 0 labels 5 words 154940 split 0
+five-label summaries 913 unions 417241
+k 8 labels 0 words 1 split 0
+k 7 labels 2 words 2 split 0
+k 6 labels 4 words 220 split 0
+k 5 labels 6 words 196032 split 0
+k 4 labels 8 words 2623400 split 0
+k 3 labels 10 words 87682697 split 197889000
+1790 verified 16 8 132409558 10000000 245174490
+2100 verified 16 8 133762780 10000000 224173815
+2400 verified 16 8 135010796 10000000 207722607
+1500 verified 16 8 131945118 10000000 253912853
+700 verified 16 8 129984586 10000000 316146723

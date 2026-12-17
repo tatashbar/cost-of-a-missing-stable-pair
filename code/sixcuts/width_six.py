@@ -37,8 +37,8 @@ print('width six, m <= 95:', six_95)
 print('width six, m = 96:', with_cut[96 - 6])
 print('width at most five, all m:', five_all)
 print('width at most five, m <= 95:', five_95)
-assert six_all[0] == 263953 and six_all[1:] == (120, 3118, 29978)
+assert six_all[0] == 262727 and six_all[1:] == (120, 3118, 29837)
 assert six_95[0] == 194644 and six_95[1:] == (95, 2326, 22104)
 assert six_95[0] < target <= with_cut[96 - 6][0]
 assert five_all[0] <= six_all[0] and five_95[0] <= six_95[0]
-print('width-six bounds verified: 263953 overall, 194644 with at most 95 rotations')
+print('width-six bounds verified: 262727 overall, 194644 with at most 95 rotations')

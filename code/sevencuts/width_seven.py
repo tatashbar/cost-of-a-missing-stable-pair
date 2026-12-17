@@ -23,7 +23,7 @@ top = max(rows.values())
 below = max(rows[m] for m in rows if m <= 74)
 print('width seven, all m (bound, m, U, V):', top)
 print('width seven, m <= 74:', below)
-assert top[0] == 377546 and top[1:] == (120, 3128, 30183)
+assert top[0] == 376413 and top[1:] == (120, 3128, 30069)
 assert below[0] == 194993 and below[1] == 74 and below[0] < target <= rows[75][0]
 
 def ceil(a, b):
@@ -42,4 +42,4 @@ events = next(e for e in range(200) if balanced_pairs(e) >= need)
 print('m = 75: U, V =', U, V, ' pairs in cuts at least', need, ' events in cuts at least', events,
       ' (balanced pairs for', events - 1, 'events:', balanced_pairs(events - 1), ')')
 assert (U, V) == (1703, 15797) and need == 1555 and events == 61 and balanced_pairs(60) == 1542
-print('width-seven bounds verified: 377546 overall, 194993 with at most 74 rotations')
+print('width-seven bounds verified: 376413 overall, 194993 with at most 74 rotations')

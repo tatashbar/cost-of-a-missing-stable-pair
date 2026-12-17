@@ -5,6 +5,7 @@ from fractions import Fraction as F
 from pathlib import Path
 import json
 from counts import C, reserve, joint
+import active
 
 class Form(dict):
     def __mul__(self, factor):
@@ -82,6 +83,14 @@ def inequality(w,lower,key):
     kind,*data = key.split()
     args = tuple(map(int,data))
     assert 6<=w<=8 and 0<=lower<=120
+    if kind=='tail':
+        assert lower==120
+        if args==(5,):
+            return F(1,2)*W(5,0)-F(1,2)*W(1,0)+28*W(0)-2*active.best(16,w,5)[0]*W()
+        assert args==(3,3)
+        val,coeff=active.local()
+        return (F(1,2)*W(3,3,0)-F(1,2)*W(3,1,0)+9*W(3,0)-val*W(3)
+                -sum((c*h for c,h in zip(coeff,histogram(3))),Form()))
     if kind=='line':
         d,*p=args
         assert len(p)<=2 and min([d]+p)>=0

@@ -1,0 +1,5 @@
+max omitted in a four-wire block 0, end-to-end reach True: 64 words
+max omitted in a four-wire block 1, end-to-end reach True: 39936 words
+max omitted in a four-wire block 2, end-to-end reach True: 897024 words
+max omitted in a four-wire block >=3, end-to-end reach False: 266616 words
+max omitted in a four-wire block >=3, end-to-end reach True: 2990664 words

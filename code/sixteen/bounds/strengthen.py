@@ -42,7 +42,7 @@ def run():
     assert overshoot(11,5,10)==120
     out=csv.writer(sys.stdout,lineterminator='\n')
     out.writerow(['width_cap','rotations','pair_cap','triple_cap'])
-    for w,expected in [(6,(3118,29978)),(7,(3128,30183)),(8,(3133,30266))]:
+    for w,expected in [(6,(3118,29837)),(7,(3128,30069)),(8,(3133,30188))]:
         rows=[caps(w,m) for m in range(121)]
         assert rows[-1]==expected and tuple(map(max,zip(*rows)))==expected
         print("Width",w,"witnesses",len(cross.lines(w)),"maxima",*expected,file=sys.stderr)

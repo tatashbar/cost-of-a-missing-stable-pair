@@ -1,0 +1,12 @@
+holes 1 tested 56 finished 48
+holes 2 tested 1540 finished 1060
+holes 3 tested 27720 finished 14312
+holes 4 tested 367290 finished 132654
+J 248 mixed 51824 copies 4 holes ((0, 0), (1, 1))
+J 238 mixed 51824 copies 2 holes ((0, 1), (1, 0), (2, 3), (3, 2))
+J 238 mixed 51824 copies 8 holes ((0, 1),)
+J 238 mixed 51824 copies 2 holes ((0, 0), (1, 1), (2, 2), (3, 3))
+J 238 mixed 43568 copies 8 holes ((0, 6),)
+J 238 mixed 43032 copies 2 holes ((0, 6), (1, 7), (2, 4), (3, 5))
+J 232 mixed 51824 copies 2 holes ((0, 0), (1, 1), (6, 6), (7, 7))
+J 232 mixed 51824 copies 2 holes ((0, 0), (1, 1), (4, 4), (5, 5))

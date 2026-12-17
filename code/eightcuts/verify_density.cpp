@@ -1,5 +1,5 @@
 // Exact verification of signed charges for the full-cut inequality.
-// g++ -O3 -std=c++17 verify_eightcuts.cpp -o verify_eightcuts && ./verify_eightcuts   (run from the folder eightcuts)
+// g++ -O3 -std=c++17 verify_density.cpp -o verify_density && ./verify_density 1790 2100 2400 1500 700   (run from the folder eightcuts)
 #ifdef NDEBUG
 #error Enable assertions
 #endif
@@ -18,14 +18,14 @@ const int L=22;
 const Z INF=1000000000000000LL;
 struct Price{Z p[4]{}, least=INF;bool ok=false;};
 struct Table{
-    Price row[9][L][7][11];
+    int edge;Z slack;Price row[9][L][7][11][7];
     Z unit,cap,best,deduction;
     Z group[9][4096]{};
     int w;
 };
-static Table tables[1];
+static Table tables[5];
 int n,N,k;
-constexpr int countT=1;
+int countT=0;
 int pop(int z){return __builtin_popcount(z);}
 int bit(int i){return 1<<i;}
 int first(int z){return __builtin_ctz(z);}
@@ -48,13 +48,13 @@ void minimize(const Table& T,Price& r,int total,int size,int rem,int low,Z sum){
     }
     for(int i=low;i<=6 && i*size<=rem;i++){
         tupleS[size-1]=i;
-        minimize(T,r,total,size-1,rem-i,i,sum+(i==6?0:r.p[i-2]));
+        minimize(T,r,total,size-1,rem-i,i,sum+(i==6?0:r.p[i-2])+((total==7&&i==3)?T.slack:0));
     }
 }
-void readtable(Table& T,int w){
+void readtable(Table& T,int w,string label){
     T.w=w;
-    ifstream f("w8.txt");
-    ifstream groups("groups8.txt");
+    ifstream f("w"+label+".txt");
+    ifstream groups("groups"+label+".txt");
     int dest;string digits;Z cost;
     assert(groups);
     while(groups>>dest>>digits>>cost){
@@ -65,16 +65,16 @@ void readtable(Table& T,int w){
         T.group[dest][code]=cost;
     }
     assert(groups.eof());
-    int n0,w0,dim,k0,d,a,b,lines=0;
+    int n0,w0,dim,k0,d,a,b,e,lines=0;
     f>>n0>>w0>>dim>>T.cap>>T.unit;
-    assert(f && n0==n && w0==w && dim==3 && T.unit>0 && T.unit<=10000000);
+    assert(f && n0==n && w0==w && dim==4 && T.unit>0 && T.unit<=10000000);
     {
-        f>>T.deduction;
+        f>>T.deduction>>T.edge>>T.slack;assert(T.edge==6 && T.slack>=0 && T.slack<=3000000000LL);
         assert(f&&T.deduction>0&&T.deduction<=3000000000LL);
     }
-    while(f>>k0>>d>>a>>b){
+    while(f>>k0>>d>>a>>b>>e){assert(e>=0&&e<=T.edge);
         assert(4<=k0&&k0<=w&&d>=0&&d<L&&a>=0&&a<7&&b>=0&&b<11);
-        auto &r=T.row[k0][d][a][b];
+        auto &r=T.row[k0][d][a][b][e];
         assert(!r.ok);r.ok=true;
         for(auto &p:r.p){f>>p;assert(f&&p>=-3000000000LL&&p<=3000000000LL);}
         minimize(T,r,k0,k0,n,2,0);
@@ -82,23 +82,33 @@ void readtable(Table& T,int w){
         lines++;
     }
     assert(f.eof());
-    int tests=0;
-    for(int j=4;j<=w;++j)for(d=0;d<L-1;d++)for(a=0;a<7;a++)for(b=0;b<11;b++){
-        auto &r=T.row[j][d][a][b];
+    int tests=0,bonus=0;
+    for(int j=4;j<=w;++j)for(d=0;d<L-1;d++)for(a=0;a<7;a++)for(b=0;b<11;b++)for(e=0;e<=T.edge;e++){
+        auto &r=T.row[j][d][a][b][e];
         if(!r.ok)continue;
         for(int t=2;t<=5;t++){
             int u=a+(t==2),v=b+(t==3);
             if(u>=7||v>=11)continue;
-            auto& h=T.row[j][d+1][u][v];
+            const int g=T.edge,s0=max(1,d*(d-1)/2),s1=max(1,d*(d+1)/2);
+            for(int f=0;f<=g;f++){
+            if(!((e*s0+g-1)/g<=(f*s1+s1-1)/g && ((e+1)*s0-1)/g+d>=(f*s1+g-1)/g))continue;
+            auto& h=T.row[j][d+1][u][v][f];
             if(!h.ok)continue;
             for(int s=max(3,7-t);s<=5;s++){
-                assert(r.p[s-2]>=h.p[s-2]);tests++;
+                for (int a0=2; a0<s && a0+t<=18-2*j; ++a0){
+                    // Either the charge does not increase or the missing
+                    // two-point transfer covers the whole increase.
+                    assert(j<8);
+                    assert(r.p[s-2]>=h.p[s-2]+T.group[j+1][atom(a0)+atom(t)]);
+                    if(h.p[s-2]>r.p[s-2])bonus++;
+                    tests++;
+                }}
             }
         }
     }
-    cout<<"n "<<n<<" width "<<w<<" rows "<<lines<<" inequalities "<<tests<<endl;
+    cout<<"n "<<n<<" width "<<w<<" rows "<<lines<<" inequalities "<<tests<<" compensated increases "<<bonus<<endl;
 }
-struct Signature{int d=0,a=0,b=0;
+struct Signature{int d=0,a=0,b=0,e=0;
     void plus(int s){assert(s>=2&&s<=5);d++;a+=(s==2);b+=(s==3);}
 };
 struct Event{int mask,past,link,s;Signature local;};
@@ -107,7 +117,7 @@ struct State{
     Signature sig;
     int seen[10]{},mate[10]{},past[10]{},sup[10]{};
     Event events[L]{};
-    Z correction[1]{};
+    Z correction[5]{};
 };
 int active(int v,const State& h,const Event& e){
     int a=e.mask;
@@ -119,7 +129,7 @@ int width(const State& h,int v){
     int i=31-__builtin_clz(v),u=v^bit(i);
     return max(width(h,u),1+width(h,u&h.events[i].link));
 }
-using Code=array<int,4>;
+using Code=array<int,5>;
 // The last vector in each half indexes every antichain, including the empty one.
 struct Half {
     int first;
@@ -157,7 +167,7 @@ void remember(const State& h){
     vector<Code> v;
     for(int i=0;i<h.sig.d;i++){
         auto& y=h.events[i];auto b=y.local;
-        v.push_back({y.s,b.d,b.a,b.b});
+        v.push_back({y.s,b.d,b.a,b.b,b.e});
     }
     sort(v.begin(),v.end());
     vector<pair<int,int>> g;
@@ -166,16 +176,17 @@ void remember(const State& h){
     sort(g.begin(),g.end());
     halves.insert(Half{h.width,v,g});
 }
-Price& at(Table& T,int j,int d,int a,int b){
+Price& at(Table& T,int j,int d,int a,int b,int edge){int e=T.edge*edge/max(1,d*(d-1)/2);assert(e>=0&&e<=T.edge);
     assert(d>=0&&d<L&&a>=0&&a<7&&b>=0&&b<11);
-    auto &r=T.row[j][d][a][b];assert(r.ok);return r;
+    auto &r=T.row[j][d][a][b][e];assert(r.ok);return r;
 }
 Z onehalf(Table& T,const Half& h,const Half& other){
     Signature z;
     for(auto row:other.second)z.plus(row[0]);
     Z total=0;
-    for(auto [s,d,a,b]:h.second)
-       total+=at(T,4,d+z.d,a+z.a,b+z.b).p[s-2];
+    for(auto row:other.second)z.e+=row[1];assert(z.e%2==0);z.e/=2;
+    for(auto [s,d,a,b,e]:h.second)
+       total+=at(T,4,d+z.d,a+z.a,b+z.b,e+z.e+d*z.d).p[s-2];
     return total;
 }
 void join(){
@@ -215,7 +226,7 @@ void generate(const State& h,int lastSize,int lastMask,int length,
        && (size>lastSize || (size==lastSize && sup>=lastMask))){
         State g=h;
         int m=h.sig.d;
-        g.used=used;g.sig.plus(size);assert(g.sig.d<=2*N);
+        g.used=used;g.sig.plus(size);g.sig.e+=pop((bit(m)-1)^past);assert(g.sig.d<=2*N);
         auto& x=g.events[m];
         x={men,past,(bit(m)-1)^past,size,{}};
         for(int i=0;i<length;i++){
@@ -228,6 +239,7 @@ void generate(const State& h,int lastSize,int lastMask,int length,
             if(n==16)g.width=max(h.width,1+width(h,x.link));
             for(int z=x.link;z;z&=z-1){
                 auto& y=g.events[first(z)];
+                x.local.e+=pop(x.link&y.link&(bit(first(z))-1));y.local.e+=pop(x.link&y.link);
                 x.local.plus(active(x.link,g,y));
                 y.local.plus(active(y.link,g,x));
                 y.link|=bit(m);
@@ -254,12 +266,12 @@ void visit(const State& h,int lastSize,int lastMask){
         Z sum=h.correction[t];
         for(int i=0;i<h.sig.d;i++){
             auto& x=h.events[i];auto s=x.local;
-            sum+=at(T,k+1,s.d,s.a,s.b).p[x.s-2];
+            sum+=at(T,k+1,s.d,s.a,s.b,s.e).p[x.s-2];
         }
         if(k==3){T.best=max(T.best,sum);assert(sum<=T.cap);}
         else{
             auto z=h.sig;
-            assert(at(T,k,z.d,z.a,z.b).least>=T.unit+sum-(k==8?T.deduction:0));
+            assert(at(T,k,z.d,z.a,z.b,z.e).least>=T.unit+sum-(k==8?T.deduction:0)+(k==7?T.slack*(2-2*z.d):0));
         }
     }
     generate(h,lastSize,lastMask,0,0,h.used,0,0);
@@ -271,15 +283,16 @@ void enumerate(int j,int r){
     visit(h,2,0);
     cout<<"k "<<k<<" labels "<<N<<" words "<<visited<<" split "<<pruned<<endl;
 }
-int main(){
+int main(int argc,char **argv){
+    countT=argc-1;assert(countT>=1&&countT<=5);
     n=16;
-    for(int i=0;i<countT;i++)readtable(tables[i],8);
+    for(int i=0;i<countT;i++)readtable(tables[i],8,argv[i+1]);
     enumerate(0,5);join();
     for(int j=n/2;j>=3;--j)enumerate(j,n-2*j);
     for(int t=0;t<countT;t++){
         auto& T=tables[t];assert(T.best==T.cap);
-        assert(T.cap==136396049 && T.unit==10000000 && T.deduction==207180863);
-        cout<<"verified "<<n<<" "<<T.w<<" "<<T.cap<<" "<<T.unit<<" "<<T.deduction<<endl;
+        
+        cout<<argv[t+1]<<" verified "<<n<<" "<<T.w<<" "<<T.cap<<" "<<T.unit<<" "<<T.deduction<<endl;
     }
 }
 

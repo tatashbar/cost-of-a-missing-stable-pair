@@ -1,0 +1,18 @@
+type start run width tested bad-end stuck ordered
+internal 0 1 4 15 0 6 9
+internal 1 1 4 15 0 6 9
+internal 2 1 8 93 0 28 65
+internal 3 1 8 93 0 28 65
+end 2 1 4 15 12 0 3
+internal 0 2 4 93 0 60 33
+internal 1 2 8 697 0 120 577
+internal 2 2 8 697 0 312 385
+internal 3 2 8 697 0 120 577
+end 1 2 4 93 72 6 15
+internal 0 3 8 2325 0 596 1729
+internal 1 3 8 2325 0 596 1729
+internal 2 3 8 2325 0 596 1729
+internal 3 3 8 2325 0 596 1729
+end 0 3 4 299 192 60 47
+total 12107 complete 8701
+four-hole inversion verified

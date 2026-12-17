@@ -1,0 +1,4 @@
+Gate antichain counts of the Irving-Leather history [1, 56, 456, 800, 400]
+Irving-Leather history: 195472 ideals
+Phi at 56 gates, ordered by the number of blocks of length one [195472, 196336, 198100, 200494, 203329]
+Bound for histories covered by full cuts: 203329

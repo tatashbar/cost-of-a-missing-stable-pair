@@ -1,0 +1,15 @@
+fixed men, holes 0 profiles 1
+fixed men, holes 1 profiles 12
+fixed men, holes 2 profiles 66
+fixed men, holes 3 profiles 264
+fixed men, holes 4+ profiles 331433
+nonconsecutive, mask 0 profiles 1 max 10
+nonconsecutive, mask 1 profiles 255 max 8
+nonconsecutive, mask 2 profiles 1295 max 7
+nonconsecutive, mask 4 profiles 1295 max 7
+nonconsecutive, mask 5 profiles 330225 max 5
+nonconsecutive, mask 8 profiles 255 max 8
+nonconsecutive, mask 9 profiles 65025 max 6
+nonconsecutive, mask 10 profiles 330225 max 5
+prescribed profiles 33
+verified 331776 fixed-side and 728576 nonconsecutive profiles

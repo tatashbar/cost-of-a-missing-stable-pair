@@ -1,6 +1,5 @@
-cut(z) for z = 0..56: [1, 2, 6, 13, 24, 42, 59, 80, 105, 130, 159, 188, 221, 254, 291, 328, 369, 410, 455, 500, 546, 591, 639, 687, 738, 789, 843, 897, 954, 1011, 1071, 1131, 1194, 1257, 1296, 1335, 1374, 1413, 1452, 1491, 1530, 1569, 1608, 1647, 1686, 1725, 1764, 1803, 1842, 1881, 1920, 1959, 1998, 2037, 2068, 2068, 2073]
-all histories (bound, m, U, V, cut): (489284, 120, 3133, 30266, 2073)
-width eight, m <= 63: (194901, 63, 1325, 11949, 897)
-m = 64: U, V = 1357 12275  full cuts needed 693  gates at least 24  events in full cuts at least 56
-m = 63: full cuts needed 925
-bound at sixteen couples verified: 489284; width eight needs at least 64 events
+cut(z) for z = 0..55: [1, 2, 6, 13, 24, 42, 59, 80, 105, 130, 159, 188, 221, 254, 291, 328, 369, 410, 455, 500, 546, 591, 639, 687, 738, 776, 807, 838, 869, 900, 931, 962, 993, 1024, 1055, 1086, 1117, 1148, 1179, 1210, 1243, 1277, 1311, 1345, 1379, 1413, 1447, 1481, 1515, 1549, 1583, 1617, 1651, 1685, 1719, 1753]
+all histories with at most 55 gates (bound, m, U, V, cut, table): (476139, 120, 3133, 30188, 1753, 1790)
+width eight, m <= 63: (191956, 63, 1325, 11949, 838, 2100)
+m = 64: U, V = 1357 12275  full cuts needed 785  gates at least 26  events in full cuts at least 60
+bound at sixteen couples verified: 476139; width eight needs at least 64 events

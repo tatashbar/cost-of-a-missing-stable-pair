@@ -1,9 +1,11 @@
 """Assembly of the bound at sixteen couples with the term for antichains of eight events.
 
-Evaluates the function cut(z) of the proposition on full cuts exactly as defined in the paper,
-reads the constants A, B, L of the certificate w8.txt (checked by verify_eightcuts.cpp) and the
-pair and triple caps U_m, V_m for width eight (sixteen/bounds/paircap.py and cross.py), and
-evaluates the bound for every number m of events.
+Evaluates the function cut(z) of the proposition on full cuts exactly as defined in the paper
+(z <= 55 gates), reads the constants A, B, L of the five certificates w700.txt, ..., w2400.txt
+(checked by verify_density.cpp) and the pair and triple caps U_m, V_m for width eight
+(sixteen/bounds/paircap.py and cross.py), and evaluates the bound for every number m of events.
+For 56 gates the bound 203,329 of the theorem on histories covered by full cuts is used
+(covered/check.py).
 """
 import sys, os
 from itertools import combinations_with_replacement as tuples, product
@@ -14,8 +16,13 @@ import paircap, cross
 
 assert __debug__, 'Enable assertions.'
 target = 195472
-n, w, dim, A, B, L = map(int, open(os.path.join(here, 'w8.txt')).readline().split())
-assert (n, w, dim, A, B, L) == (16, 8, 3, 136396049, 10**7, 207180863)
+tables = []
+for label in (700, 1500, 1790, 2100, 2400):
+    n, w, dim, A, B, L, edge, lam = map(int, open(os.path.join(here, 'w%d.txt' % label)).readline().split())
+    assert (n, w, dim, B, edge) == (16, 8, 4, 10**7, 6) and A > 0 and L > 0 and lam >= 0
+    tables.append((label, A, B, L))
+assert tables[2] == (1790, 132409558, 10**7, 245174490)
+COVERED = 203329    # J(P) for z = 56 (every event in a full cut, every gate binary)
 
 
 def short(j):
@@ -43,7 +50,7 @@ def q(h):
     return 1 + 8 * (h - 4)
 
 
-Ls = [short(j) for j in range(57)]
+Ls = [short(j) for j in range(56)]
 
 
 def first(z):
@@ -51,29 +58,17 @@ def first(z):
     return 1 + z + 3 * p + min(p, q(z))
 
 
-def H(z):
-    if z <= 53:
-        return 1 + z + 30 * z + q(z)
-    if z == 54:
-        return max(1 + 54 + 3 * 513 + q(54), 1 + 54 + 3 * 540 + q(53))
-    if z == 55:
-        return max(1 + 55 + 3 * 531 + q(55), 1 + 55 + 3 * 514 + q(54))
-    assert z == 56
-    return 1 + 56 + 3 * 533 + q(56)
+def siblings(z):
+    """Proposition on sibling blocks (arithmetic checked in bound.py)."""
+    return max(1 + 31 * z, 1 + 34 * z - 118)
 
-
-# all-binary bound P <= 10z - 27 for z >= 3 (proved by hand; the recursion of its proof is replayed)
-binary = [0, 0, 1, 3]
-for z in range(4, 57):
-    binary.append(max(10 * (z - 3) + 3, binary[z - 1], 1 + binary[z - 2]))
-    assert binary[z] <= 10 * z - 27
 
 cut = []
-for z in range(57):
-    cut.append(max(min(first(y), H(y)) for y in range(z + 1)))
+for z in range(56):
+    cut.append(max(min(first(y), siblings(y)) for y in range(z + 1)))
 assert cut == sorted(cut)
-assert (cut[23], cut[27], cut[28], cut[56]) == (687, 897, 954, 2073)
-print('cut(z) for z = 0..56:', cut)
+assert (cut[23], cut[25], cut[26], cut[27], cut[28], cut[55]) == (687, 776, 807, 838, 869, 1753)
+print('cut(z) for z = 0..55:', cut)
 
 
 def ceil(a, b):
@@ -84,22 +79,22 @@ rows = {}
 for m in range(121):
     U, V = paircap.bound(8, m), cross.bound(8, m)
     base = 1 + m + U + V
-    a8 = cut[(m - 8) // 2] if m >= 8 else 0     # a_8 = 0 below width eight
-    rows[m] = (base + (A * V + L * a8) // B, m, U, V, a8)
+    a8 = cut[min((m - 8) // 2, 55)] if m >= 8 else 0     # a_8 = 0 below width eight; z <= 55 here
+    best = min((base + (A * V + L * a8) // B, label) for label, A, B, L in tables)
+    rows[m] = (best[0], m, U, V, a8, best[1])
 top = max(rows.values())
-print('all histories (bound, m, U, V, cut):', top)
-assert top == (489284, 120, 3133, 30266, 2073)
+print('all histories with at most 55 gates (bound, m, U, V, cut, table):', top)
+assert top == (476139, 120, 3133, 30188, 1753, 1790)
+assert COVERED < top[0]
 below = max(rows[m] for m in rows if m <= 63)
 print('width eight, m <= 63:', below)
-assert below[0] == 194901 and below[1] == 63 and below[2:4] == (1325, 11949)
+assert below[0] == 191956 and below[1] == 63 and below[2:4] == (1325, 11949)
 
-# width eight with exactly 64 events
-_, m, U, V, _ = rows[64]
-need = ceil(B * (target - 1 - m - U - V) - A * V, L)
-gates = next(z for z in range(57) if cut[z] >= need)
+# width eight with exactly 64 events: every table must allow at least the target
+_, m, U, V, _, _ = rows[64]
+need = max(ceil(B * (target - 1 - m - U - V) - A * V, L) for label, A, B, L in tables)
+gates = next(z for z in range(56) if cut[z] >= need)
 print('m = 64: U, V =', U, V, ' full cuts needed', need, ' gates at least', gates,
       ' events in full cuts at least', 8 + 2 * gates)
-assert (U, V) == (1357, 12275) and need == 693 and gates == 24 and 8 + 2 * gates == 56
-_, m, U, V, _ = rows[63]
-print('m = 63: full cuts needed', ceil(B * (target - 1 - m - U - V) - A * V, L))
-print('bound at sixteen couples verified: 489284; width eight needs at least 64 events')
+assert (U, V) == (1357, 12275) and need == 785 and gates == 26 and 8 + 2 * gates == 60
+print('bound at sixteen couples verified: 476139; width eight needs at least 64 events')
