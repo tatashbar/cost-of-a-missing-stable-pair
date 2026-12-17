@@ -1,7 +1,7 @@
 # The Cost of a Missing Stable Pair
 
 Tohid Atashbar. Version 1.1, 17 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25308639 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25308640
+DOI: https://doi.org/10.5281/zenodo.25308639 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.25314494 - Version 1.0: https://doi.org/10.5281/zenodo.25308640
 
 **248 Stable Matchings at Order Eight, and Fewer than 2.586559^n in General**
 
