@@ -1,0 +1,48 @@
+Each history tested in both directions.
+Exhaustive n=1: 1 sequences, maximum J=1
+Exhaustive n=2: 2 sequences, maximum J=2
+Exhaustive n=3: 14 sequences, maximum J=3
+Exhaustive n=4: 1859 sequences, maximum J=10
+Random seed 20261217
+Random n=5: 2000 samples, maximum observed J=16
+Random n=6: 2000 samples, maximum observed J=48
+Random n=7: 2000 samples, maximum observed J=79
+Random n=8: 2000 samples, maximum observed J=148
+Cycle of single links n=6: J=18, certified branch length 3
+Cycle of single links n=8: J=47, certified branch length 3
+Irving-Leather n=4: J=10
+Irving-Leather n=8: J=268
+Irving-Leather n=16: J=195472
+actual donations: 608
+assigned outputs: 3109
+assignment + own shortfall: 261
+degree-2 bonuses: 7197
+degree-2 noninitial s2>=5: 12810
+directions: 19762
+donor nonassignments: 5266
+double edges: 1075
+double-edge orders: 2150
+eligible reverse bonuses: 262
+empty histories: 4
+fees u=1: 29836
+fees u=2: 19584
+first certified branch length 1: 9792
+first certified branch length 2: 83
+first certified branch length 3: 2
+histories: 9881
+line shortfalls: 873
+ordered lists size 1: 27606
+ordered lists size 2: 31116
+ordered lists size 3: 24720
+parent-child pairs: 28008
+possible convexity savings: 5769
+single edges: 5763
+structural donor candidates: 6068
+support-4 singleton members: 15852
+terminal outputs: 2033
+two-direction payment checks: 9881
+unused delay units (i>=3): 376243
+Verified J <= exp(F) on every history by lower Taylor bounds.
+Verified joint charges <= twice the future drops + net link payments.
+Certified a successful event or ordered list for every nonempty history.
+All tests passed.

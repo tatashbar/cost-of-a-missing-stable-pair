@@ -1,7 +1,8 @@
-PASS sixteen support 23801 parent 91 singleton 78
-At order sixteen, at most 905426
-At most 123 stable pairs at n=16, upper bound 192545
-At most 124 stable pairs at n=16, upper bound 197395
-PASS universal support 24947 parent 24651 singleton 24353
-Sum 95032833701469/100000000000000 base < 2.586559
-At order sixteen, at most 910657
+Link inequalities passed for all 21 pairs of output types.
+Small constants, signs and monotonicity through the junction passed.
+Support comparisons: 119703  Tail balance comparisons: 78960
+Degree and infinite tail conditions passed.
+Parent comparisons: 277066  Singleton comparisons: 554132
+All six necessary conditions passed.
+N = 282  M = 1128  W(infinity) = 43568033752105859/47000000000000000
+Exponential strictly below 25268651/10000000 (exact rational). All checks passed.

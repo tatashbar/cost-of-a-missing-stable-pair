@@ -1,0 +1,18 @@
+value mask 0 profiles 1 maximum 10
+value mask 1 profiles 255 maximum 8
+value mask 2 profiles 1295 maximum 7
+value mask 3 profiles 1050 maximum 6
+value mask 4 profiles 1295 maximum 7
+value mask 5 profiles 330225 maximum 5
+value mask 6 profiles 2450 maximum 5
+value mask 7 profiles 10500 maximum 4
+value mask 8 profiles 255 maximum 8
+value mask 9 profiles 65025 maximum 6
+value mask 10 profiles 330225 maximum 5
+value mask 11 profiles 267750 maximum 4
+value mask 12 profiles 1050 maximum 6
+value mask 13 profiles 267750 maximum 4
+value mask 14 profiles 10500 maximum 4
+value mask 15 profiles 45000 maximum 3
+globally separated profiles 728576
+additional profiles 606050

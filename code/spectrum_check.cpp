@@ -1,4 +1,4 @@
-// spectrum_check.cpp: all genuine histories of cost 56 on eight men with J >= THRESH (default 249), written separately from high.cpp.
+// spectrum_check.cpp: all genuine histories of cost 56 (or of the cost given as optional fourth argument, e.g. 55) on eight men with J >= THRESH (default 249), written separately from high.cpp.
 //
 // Notation. For a word P, a filter is an up-closed set of events; E_P(D) = number of filters whose
 // support lies inside D (D a set of men).  If P is extended by a layer L (pairwise disjoint events
@@ -46,7 +46,7 @@ using namespace std;
 #define CHECK(x) do{ if(!(x)){ fprintf(stderr,"CHECK failed line %d: %s\n",__LINE__,#x); exit(3);} }while(0)
 static inline int pc(unsigned x){ return (int)__popcnt(x); }
 static inline int lowbit(unsigned x){ unsigned long i; _BitScanForward(&i,x); return (int)i; }
-static int THRESH = 249;
+static int THRESH = 249; static int TT = 56;   // terminal cost; optional fourth argument
 
 struct Row { uint8_t S, a, c; };
 struct LKey { int nb; uint8_t bm[9], bt[9]; vector<Row> rows; };
@@ -243,7 +243,7 @@ static void search(int key, int t, const Vec& vNode){
     for(int D=0;D<256;D++) if(w[D]>env[D]) w[D]=env[D];
     v=w;
   }
-  CHECK(tt==56);
+  CHECK(tt==TT);
   if(v[255]<THRESH) return;
   if(!pathEdges.empty() && !suffixGenuine()){ pruned++; return; }
   if(t==0){ CHECK(key==rootKey); RootPath r; for(int i=(int)pathEdges.size()-1;i>=0;i--) r.edges.push_back(pathEdges[i]); r.J=v[255]; roots.push_back(r); rootsFound++; return; }
@@ -330,6 +330,7 @@ static int SHARD=0, NSHARD=1;
 int main(int argc,char**argv){
   if(argc>1) THRESH=atoi(argv[1]);
   if(argc>3){ SHARD=atoi(argv[2]); NSHARD=atoi(argv[3]); }
+  if(argc>4) TT=atoi(argv[4]);
   auto T0=chrono::steady_clock::now();
   auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-T0).count();};
   buildKeyGraph();
@@ -359,24 +360,24 @@ int main(int argc,char**argv){
   // phase C
   int terminals=0;
   for(size_t k=0;k<keyStr.size();k++){
-    int ix=envIdx[k][56]; if(ix<0) continue;
+    int ix=envIdx[k][TT]; if(ix<0) continue;
     if(envStore[ix][255]<THRESH) continue;
     terminals++;
     if((terminals-1)%NSHARD!=SHARD) continue;
-    search((int)k,56,envStore[ix]);
+    search((int)k,TT,envStore[ix]);
   }
   printf("shard %d/%d pruned-nongenuine %lld\n",SHARD,NSHARD,pruned);
   printf("terminal keys with bound >= %d: %d; visited %lld, expanded %lld, root paths %lld, max depth %d (%.0fs)\n",THRESH,terminals,visited,splits,rootsFound,maxDepth,el());
   fflush(stdout);
   // phase D
   map<int,int> hist, real, swapsOnly;
-  FILE* f=fopen((string("spectrum_check_words_")+to_string(SHARD)+"_"+to_string(NSHARD)+".txt").c_str(),"w");
+  FILE* f=fopen((string(TT==56?"spectrum_check_words_":"spectrum_check_words_cost55_")+to_string(SHARD)+"_"+to_string(NSHARD)+".txt").c_str(),"w");
   for(auto&r:roots){
     auto w=wordOf(r);
     long long J=idealCount(w);
     CHECK(J==r.J);
     int cost=0; bool allSwaps=true; for(auto&e:w){ cost+=(int)e.size(); if(e.size()!=2) allSwaps=false; }
-    CHECK(cost==56);
+    CHECK(cost==TT);
     hist[r.J]++; if(allSwaps) swapsOnly[r.J]++;
     vector<vector<int>> ch;
     bool ok=realizable(w,ch);

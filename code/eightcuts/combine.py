@@ -2,8 +2,11 @@
 
 Evaluates the function cut(z) of the proposition on full cuts exactly as defined in the paper
 (z <= 55 gates), reads the constants A, B, L of the five certificates w700.txt, ..., w2400.txt
-(checked by verify_density.cpp) and the pair and triple caps U_m, V_m for width eight
-(sixteen/bounds/paircap.py and cross.py), and evaluates the bound for every number m of events.
+(checked by verify_density.cpp), the general certificate w1112.txt (verify_general.cpp) and,
+at 120 events, where every event is a swap, the swap certificate w1631.txt (verify_swaps.cpp);
+the pair and triple caps U_m, V_m for width eight (sixteen/bounds/paircap.py and cross.py),
+replaced for 117 <= m <= 120 by the caps for complete histories (sixteen/complete/check.py);
+and evaluates the bound for every number m of events.
 For 56 gates the bound 203,329 of the theorem on histories covered by full cuts is used
 (covered/check.py).
 """
@@ -22,6 +25,15 @@ for label in (700, 1500, 1790, 2100, 2400):
     assert (n, w, dim, B, edge) == (16, 8, 4, 10**7, 6) and A > 0 and L > 0 and lam >= 0
     tables.append((label, A, B, L))
 assert tables[2] == (1790, 132409558, 10**7, 245174490)
+extra = {}
+for label, dim0, edge0 in ((1112, 5, 6), (1631, 5, 0)):
+    head = list(map(int, open(os.path.join(here, 'w%d.txt' % label)).readline().split()))
+    n, w, dim, A, B, L, edge = head[:7]
+    assert (n, w, dim, B, edge) == (16, 8, dim0, 10**7, edge0) and A > 0 and L > 0
+    extra[label] = (label, A, B, L)
+assert extra[1112] == (1112, 127269807, 10**7, 264443202)
+assert extra[1631] == (1631, 126407672, 10**7, 269678734)
+COMPLETE = {117: (3038, 29300), 118: (3057, 29554), 119: (3078, 29751), 120: (3097, 29876)}
 COVERED = 203329    # J(P) for z = 56 (every event in a full cut, every gate binary)
 
 
@@ -75,26 +87,45 @@ def ceil(a, b):
     return -((-a) // b)
 
 
+def caps(m):
+    if m in COMPLETE:
+        return COMPLETE[m]
+    return paircap.bound(8, m), cross.bound(8, m)
+
+
+def certificates(m):
+    """The swap certificate applies at m = 120: sixteen men make at most 240 changes of partner."""
+    return tables + [extra[1112]] + ([extra[1631]] if m == 120 else [])
+
+
 rows = {}
 for m in range(121):
-    U, V = paircap.bound(8, m), cross.bound(8, m)
+    U, V = caps(m)
     base = 1 + m + U + V
     a8 = cut[min((m - 8) // 2, 55)] if m >= 8 else 0     # a_8 = 0 below width eight; z <= 55 here
-    best = min((base + (A * V + L * a8) // B, label) for label, A, B, L in tables)
+    best = min((base + (A * V + L * a8) // B, label) for label, A, B, L in certificates(m))
     rows[m] = (best[0], m, U, V, a8, best[1])
 top = max(rows.values())
 print('all histories with at most 55 gates (bound, m, U, V, cut, table):', top)
-assert top == (476139, 120, 3133, 30188, 1753, 1790)
-assert COVERED < top[0]
-below = max(rows[m] for m in rows if m <= 63)
-print('width eight, m <= 63:', below)
-assert below[0] == 191956 and below[1] == 63 and below[2:4] == (1325, 11949)
+for m in range(117, 121):
+    print('  m =', m, rows[m])
+# the display of the paper, in exact integer arithmetic
+assert rows[120][2:5] == (3097, 29876, 1753)
+x = 1 + 120 + 3097 + 29876
+y = (126407672 * 29876 + 269678734 * 1753) // 10**7
+assert (x, y, x + y) == (33094, 424930, 458024) and rows[120][0] == 458024
+print('m = 120:', x, '+', y, '=', x + y)
+TOP = 458024
+assert top[0] == TOP and COVERED < TOP
+below = max(rows[m] for m in rows if m <= 64)
+print('width eight, m <= 64:', below)
+assert below[:4] == (192900, 64, 1357, 12275) and below[0] < target
 
-# width eight with exactly 64 events: every table must allow at least the target
-_, m, U, V, _, _ = rows[64]
-need = max(ceil(B * (target - 1 - m - U - V) - A * V, L) for label, A, B, L in tables)
+# width eight with exactly 65 events: every certificate must allow at least the target
+_, m, U, V, _, _ = rows[65]
+need = max(ceil(B * (target - 1 - m - U - V) - A * V, L) for label, A, B, L in certificates(65))
 gates = next(z for z in range(56) if cut[z] >= need)
-print('m = 64: U, V =', U, V, ' full cuts needed', need, ' gates at least', gates,
+print('m = 65: U, V =', U, V, ' full cuts needed', need, ' gates at least', gates,
       ' events in full cuts at least', 8 + 2 * gates)
-assert (U, V) == (1357, 12275) and need == 785 and gates == 26 and 8 + 2 * gates == 60
-print('bound at sixteen couples verified: 476139; width eight needs at least 64 events')
+assert (U, V) == (1389, 12602) and need == 796 and gates == 26 and 8 + 2 * gates == 60
+print('bound at sixteen couples verified: 458024; width eight needs at least 65 events')
