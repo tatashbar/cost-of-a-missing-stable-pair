@@ -3,6 +3,7 @@
 check(five) reconstructs the histories and takes no input from the optimizer.
 Optional: python3 checkfive.py --generate mew_5sign.dat writes the rows for it.
 """
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling modules
 if not __debug__:
     raise RuntimeError("Run without -O.")
 
@@ -85,8 +86,29 @@ def check(five):
     assert keys.keys() == five.keys()
     values = [five[k] for k in keys]
     assert all(type(v) is int for v in values)
+    kinds=[k[0] for k in keys]
+    from payments import common_future
+    keylist=list(keys)
     for row in rows:
-        assert sum(values[i] for i in row) <= 0, row
+        a=sum(kinds[i]=='A' for i in row)
+        f=sum(kinds[i]=='F' for i in row)
+        child=any(kinds[i] in ('C','P') for i in row)
+        anc=[keylist[i] for i in row]
+        def n(letter,j):return sum(q==letter and i==j for q,i,w,u in anc)
+        bonus=1200 if a==8 else 800 if a==6 and child else 0
+        if a==2 and f in (2,4) and child:
+            kp=n('P',3)
+            assert 0<=kp<=2
+            bonus=(340 if f==4 else 240)+80*kp
+            if f==4 and kp==n('S',3)==2:
+                assert n('P',4)<=2
+                bonus=536+44*n('P',4)
+        if a==4 and child:
+            bonus=100 if any(q=='C' and u==1 for q,i,w,u in anc) else common_future(anc)
+        if child and any(kinds[i]=='O' for i in row):
+            assert bonus==0
+            bonus=62*sum(kinds[i]=='D' for i in row)
+        assert sum(values[i] for i in row) <= bonus*10**12, row
     print('Five-label checks passed for', count, 'histories,', len(keys),
           'keys and', len(rows), 'distinct nonempty multisets.')
 

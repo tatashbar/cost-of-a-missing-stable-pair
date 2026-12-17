@@ -1,0 +1,22 @@
+histories run1 exit=0 seconds=150
+verify run1 exit=0 seconds=217
+dual run1 exit=0 seconds=8
+special5 run1 exit=0 seconds=98
+few16 run1 exit=0 seconds=1
+checkshort run1 exit=0 seconds=56
+histories run2 exit=0 seconds=121
+verify run2 exit=0 seconds=171
+dual run2 exit=0 seconds=4
+special5 run2 exit=0 seconds=70
+few16 run2 exit=0 seconds=1
+checkshort run2 exit=0 seconds=48
+verify identical
+histories identical
+dual identical
+special5 identical
+checkshort identical
+few16 identical
+done
+verify (three assertions added, 17 Dec 2026) run1 exit=0 seconds=158
+verify (three assertions added, 17 Dec 2026) run2 exit=0 seconds=142
+verify identical, output unchanged

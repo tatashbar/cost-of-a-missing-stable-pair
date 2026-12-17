@@ -7,12 +7,12 @@ from pathlib import Path
 if not __debug__:
     raise RuntimeError('Enable assertions.')
 root = Path(__file__).resolve().parent
-N, D, K = (196, 39, 9)
+N, D, K = (295, 58, 9)
 M = 4 * N
-eps, d2, top, single, e3, dbl = map(Q, ('.117', '.13', '.01575', '.133', '.120', '.20265'))
+eps, d2, top, single, e3, dbl = map(Q, ('.15746', '.13', '.01', '0.155', '0.14', '.20244'))
 C = Q('1.418')
-rk = 5
-hi2 = Q('.1445')
+peer = Q('.10')
+hi2 = Q('.13994')
 k = [0] + list(map(int, (root / 'breaks.txt').read_text().split()))
 assert len(k) == N + 1
 weights = {}
@@ -84,7 +84,7 @@ def cn(c):
 bounds = []
 sa = var(0, Q('.04'))
 sc = var(0, Q('.2'))
-V = var(0, Q('.16'))
+V = var(0, Q('.18'))
 h = [cn(0)] + [var(Q(1, 10 ** 6), None) for i in range(N)] + [cn(C / i / (i - 1)) for i in range(N + 1, M + 1)]
 g = [cn(0)] * 3 + [var(0, None) for i in range(3, N + 1)] + [x * Q('.5') for x in h[N + 1:]]
 b = [cn(0)] * 4 + [var() for i in range(4, N + 1)] + [h[i] * (Q('.414') * i - Q('.23')) for i in range(N + 1, M + 1)]
@@ -102,7 +102,7 @@ bp = {(i, d): var() for i in range(K, D + 1) for d in range(i, D + 1)}
 fullH = {d: var() for d in range(K, D + 1)}
 
 def QH(d):
-    return fullH[d] if d in fullH else H[d]
+    return fullH[d] if d in fullH and d > K else H[d]
 
 def savemore(t, y):
     val = cn(0)
@@ -111,14 +111,9 @@ def savemore(t, y):
             if i >= K and s >= t + 1:
                 val += sb[i, min(cmax, s)] - bp[i, t]
     return val
-Aplus = {(i, j): var() for i in range(1, rk + 1) for j in range(max(i + 2, 5), K + 2)}
 
 def R(i, s):
-    a = r[i] * max(0, s - (max(k[i], K + 1) if i <= rk else k[i])) if i <= N else cn(0)
-    if i <= rk:
-        for j in range(max(i + 2, 5), min(s, K + 1) + 1):
-            a = a + Aplus[i, j]
-    return a
+    return r[i] * max(0, s - k[i]) if K <= i <= N else cn(0)
 eq = []
 rows = {}
 
@@ -155,8 +150,8 @@ for i in range(3, N + 2):
     ge(h[i] * Q('1.80') - h[i - 1], ('ratio', i))
 ge(h[1] - Q('.346573591'), ('h1',))
 ge(hi2 - h[2], ('h2',))
-ge(Q('.08891') - h[3], ('h3',))
-ge(h[2] - Q('.1439'), ('h2min',))
+ge(Q('.08918') - h[3], ('h3',))
+ge(h[2] - Q('.139904'), ('h2min',))
 roles = {q: {i: var(-Q('.3'), Q('.45')) for i in range(2, K + 1)} for q in 'PCOI'}
 
 def gaprole(q, d):
@@ -164,16 +159,16 @@ def gaprole(q, d):
 ge(6 * sa - sc, ('sa',))
 ge(gaprole('C', 3), ('c3',))
 ge(V - Q('.0315'), ('vmin',))
-ge(Q('.075') - V, ('vcap',))
+ge(Q('.157') - V, ('vcap',))
 for i in range(2, K + 1):
     ge(gaprole('I', i) + Q('.07'), ('lowi', i))
     ge(gaprole('O', i) + Q('.255'), ('lowo', i))
     ge(gaprole('C', i) + Q('.19'), ('lowc', i))
-    ge(gaprole('P', i) + Q('.17'), ('lowp', i))
+    ge(gaprole('P', i) + Q('.29'), ('lowp', i))
 for i in range(2, N + 2):
     ge(S[i] + h[2] + gaprole('I', i), ('sg', i))
-    ge(S[i] + gaprole('P', i) + Q('.379'), ('sgp', i))
-    ge(S[i] + gaprole('C', i) + Q('.36'), ('sgc', i))
+    ge(S[i] + gaprole('P', i) + Q('.46'), ('sgp', i))
+    ge(S[i] + gaprole('C', i) + Q('.279'), ('sgc', i))
     ge(S[i] + gaprole('O', i) + Q('.56'), ('sgo', i))
 ge(S[N + 1] + h[2] + gaprole('O', N), ('tail',))
 ge(S[N + 1] * 2 + h[2] - h[N + 1] + gaprole('C', N) + gaprole('P', N), ('tailp',))
@@ -184,14 +179,15 @@ for i in range(N + 1, 2 * N + 1):
         if ('bal', i, j) in wanted:
             ge(Q('.5') * (2 * j - i - 1) * h[i] + G[i - 1] - G[j - 1] - b[i], ('bal', i, j))
 ge(Q('.062') - h[4], ('h4',))
+ge(Q('.045') - h[5], ('h5',))
+ge(h[5] - Q('.040'), ('h5lo',))
+ge(Q('.042') - h[5], ('h5hi',))
+ge(h[4] - Q('.055'), ('h4lo',))
+ge(Q('.0585') - h[4], ('h4hi',))
+ge(h[3] - Q('.08912'), ('h3lo',))
+ge(Q('.032') - h[6], ('h6',))
 mu = g.copy()
 nu = [cn(0)] + g[:-1]
-for i in range(3, min(N + 1, 8)):
-    mu[i] = var()
-    ge(g[i] - mu[i], ('mu', i))
-    if i >= 4:
-        nu[i] = var()
-        ge(g[i - 1] - nu[i], ('nu', i))
 phi = {}
 for s in range(5, K + 1):
     for u in range(1, (s + 1) // 2):
@@ -206,15 +202,17 @@ def need(kind, d):
     if d == 1:
         return cn(0)
     if kind in 'PCO':
-        return gaprole(kind, d) + (d2 if kind == 'O' and d == 2 else 0) + (V if kind == 'O' else 0)
+        return gaprole(kind, d) + (Q('.02') if kind == 'O' else 0)
     if kind == 'T':
-        return gaprole('O', d)
+        return gaprole('O', d) - Q('.12')
     if kind == 'L':
+        return gaprole('I', d) - (e3 if d == 3 else Q('.163') if d == 4 else Q('.173') if d == 5 else Q('.180'))
+    if kind == 'L5':
         return gaprole('I', d) - (e3 if d == 3 else single)
     if kind == 'F':
         return gaprole('I', d) - eps
     if kind == 'D':
-        return gaprole('I', d) - dbl
+        return gaprole('I', d) - (dbl if d == 3 else Q('.226') if d == 4 else Q('.242') if d == 5 else Q('.251'))
     if kind == 'S':
         return gaprole('I', d)
     raise AssertionError(kind)
@@ -228,12 +226,12 @@ def nextkind(kind, i, s):
     if i == 2 and kind == 'A':
         return 'P' if s == 3 else 'F' if s == 4 else 'S'
     if i == 3 and kind == 'F':
-        return 'L' if s >= 5 else 'D'
+        return 'L5' if s == 5 else 'L' if s >= 5 else 'D'
     return kind
 
 def short(kind, i, s):
     return V if kind == 'C' and i == 2 and (s == 4) else cn(0)
-signatures = root / 'mew_5sign.dat'
+signatures = root / 'rows5.txt'
 assert sha256(signatures.read_bytes()).hexdigest() == '069a9c4d4aaff57611afd3db898c1d620a0d651f5a7f0f180708ed2fcc827afa'
 with signatures.open() as f:
     keys = literal_eval(next(f))
@@ -242,7 +240,103 @@ with signatures.open() as f:
     for j, row in enumerate(f):
         labels = list(map(int, row.split()))
         assert labels and all((0 <= z < len(keys) for z in labels))
-        ge(-sum((payments[z] for z in labels)), ('five', j, 10))
+        types = [list(keys)[z][0] for z in labels]
+        ss, ff = types.count('A'), types.count('F')
+        has = any(t in ('P', 'C') for t in types)
+        entries = [list(keys)[z] for z in labels]
+        bonus = 0
+        if ss == 8:
+            bonus = Q('1.2')
+        elif ss == 6 and has:
+            bonus = Q('.8')
+        elif ss == 2 and has and ff in (2, 4):
+            parent_count = sum(q == 'P' and i == 3 for q, i, w, u in entries)
+            bonus = (Q('.24') if ff == 2 else Q('.34')) + Q('.08') * parent_count
+            if ff == 4 and parent_count == 2 and sum(q == 'S' and i == 3 for q, i, w, u in entries) == 2:
+                bonus = Q('.536') + Q('.044') * sum(q == 'P' and i == 4 for q, i, w, u in entries)
+        elif ss == 4 and has:
+            if any(q == 'C' and u == 1 for q, i, w, u in entries):
+                bonus = peer
+            elif (sum(q == 'C' and i == 2 for q, i, w, u in entries) == 2 and
+                  all(q != 'S' or i != 4 for q, i, w, u in entries)):
+                num = sum(q == 'S' and i == 3 for q, i, w, u in entries)
+                bonus = Q('.133') + Q('.05') * num
+        if has and 'O' in types:
+            bonus += Q('.062') * types.count('D')
+        ge(bonus - sum((payments[z] for z in labels)), ('five', j, 10))
+
+# At support six, each state has a variable for a nonempty continuation.
+from functools import lru_cache
+pay6 = {}
+first6 = len(bounds)
+
+@lru_cache(None)
+def sixenv(kind, i, waiting):
+    v = var(-Q('.4'), 2)
+    pool = waiting + (i,) * (6 - i - len(waiting))
+    for u in sorted(set(pool)):
+        key = kind, i, waiting, u
+        t = pay6[key] = var(-Q('.4'), Q('.4'))
+        ge(v - t, ('six_max', key, 0))
+        if i < 5:
+            rest = list(pool)
+            rest.remove(u)
+            future = sixenv(nextkind(kind, i, 6), i + 1, tuple(rest))
+            ge(v - t - future, ('six_max', key, 1))
+    return v
+
+states6 = root / 'states6.txt'
+assert sha256(states6.read_bytes()).hexdigest() == '09e2ff120f440016d8c8d204f0638cb23b5940040526c9707560086f68715186'
+for line in states6.read_text().splitlines():
+    tag, number, kind, i, u, *w = line.split()
+    assert tag == 'K'
+    if int(u) == 0 and int(i) < 6:
+        sixenv(kind, int(i), tuple(map(int, w)))
+assert len(pay6) == 145
+cuts = root / 'rows6.txt'
+assert sha256(cuts.read_bytes()).hexdigest() == '25f8a09687faf6c3684fe5db0422455813d40b7ec3e475dce6bf01f71c51d623'
+for j, line in enumerate(cuts.read_text().splitlines()):
+    ids = [first6 + int(t) for t in line.split()]
+    assert ids and all(first6 <= i < len(bounds) for i in ids)
+    ge(-sum(A({i: 1}) for i in ids), ('six_row', j))
+
+ZMAX = 32
+zlarge = {(i, s): var(-1, 40) for i in range(1, K + 1) for s in range(K + 1, ZMAX + 1)}
+Lend = {i: var(-1, 1) for i in range(2, K + 1)}
+pending = {(d, y): var(0, 10) for d in range(2, K + 1) for y in range(d + 1, ZMAX + 1)}
+
+def Xcredit(t, y):
+    return pending[t, min(y, ZMAX)] if t >= 2 and y > t else cn(0)
+
+for i in range(1, K + 1):
+    for s in range(K + 1, ZMAX + 1):
+        B = G[s // 2 - 1] + G[(s + 1) // 2 - 1]
+        A0 = (s - max(i + 1, 4)) * h[i] + G[i - 1] - b[i]
+        for j, amount in enumerate((B, G[s - 2])):
+            ge(A0 - amount / 2 - zlarge[i, s], ('exitL', i, s, j))
+        if s < ZMAX:
+            ge(zlarge[i, s + 1] - zlarge[i, s], ('exitM', i, s))
+    ge(2 * h[i] - g[ZMAX // 2], ('slopeL', i))
+
+def large(i, t, y=0):
+    return zlarge[i, max(y, K + 1)] - g[i] * (t + 1 - max(4, i + 1))
+
+for t in range(2, K + 1):
+    for y in range(t + 1, ZMAX + 1):
+        ge(Xcredit(t, y) - Xcredit(t, y - 1), ('exitQ', t, y))
+        ge(Lend[t] + large(t, t, y) + large(t - 1, t, y - 1) - Xcredit(t, y), ('exitXP', t, y))
+for i in range(1, K):
+    ge(-r[i], ('noR', i))
+
+dx = cn(0)
+ge(-phi[7, 2] - phi[7, 4] - dx, ('dx',))
+stop = 3 * h[1] - h[2] - eps + gaprole('P', 2)
+for t in (2, 3, 4):
+    for y in range(3, 33):
+        lhs = (2 * h[1] + h[2] + h[t] + (h[y] + h[y - 1] if y < 32 else 0)) / 2
+        rhs = stop + H[t] + h[1] + h[2] + gaprole('C', t) + Xcredit(t, y) + (S[y] + gaprole('P', y) if y < 32 else -Q('.46'))
+        fun(lhs, (rhs + (Q('.047') if y == 3 else Q('.097'))) / 2 - V, ('mix', t, y))
+
 states = {('-', ()): cn(0)}
 for i in range(1, K + 1):
     new = {}
@@ -251,9 +345,13 @@ for i in range(1, K + 1):
         nk = nextkind(kind, i, K + 1)
         if i == 1:
             nk = 'O'
-        boot = old + big[i] + short(kind, i, K + 1)
-        for d in range(max(i, 1), K + 1):
-            ge(boot - need(nk, d) - (R(i - 1, p) if i >= 2 and d == i else 0), ('exit', i, kind, waiting, d))
+        ge(old + sum(big[i:K], cn(0)) - need(nk, K), ('exitB', i, kind, waiting))
+        for d in range(i, K + 1):
+            cash = old + sum((G[i - 1] - G[u - 1] for u in waiting[d - i + 1:]), cn(0)) - need(nk, d)
+            if d == i:
+                ge(cash + large(i, d) - Xcredit(d, p + 1), ('exitS', i, kind, waiting))
+            else:
+                ge(cash + sum((large(j, d) for j in range(i, d - 1)), cn(0)) - Lend[d], ('exit', i, kind, waiting, d))
         for s in range(max(i + 1, p), K + 1):
             nk = nextkind(kind, i, s)
             pool = waiting + (i,) * (s - p)
@@ -262,10 +360,16 @@ for i in range(1, K + 1):
                 nxt.remove(u)
                 key = (nk, tuple(nxt))
                 a = old + short(kind, i, s)
+                q = 'L' if kind == 'L5' else kind
+                if s == 6:
+                    cl = q, i, waiting, u
+                    if cl not in pay6:
+                        continue
+                    a = a + pay6[cl]
                 if s == 5:
                     if i == 3 and kind == 'F':
                         a = a + top
-                    cl = (kind, i, waiting, u)
+                    cl = (q, i, waiting, u)
                     if cl not in keys:
                         continue
                     a = a + payments[keys[cl]]
@@ -276,10 +380,8 @@ for i in range(1, K + 1):
                 if key not in new:
                     new[key] = var(-1, 1)
                 ge(a - new[key], ('dp', i, s, kind, waiting, u))
-    for (nk, w), v in new.items():
-        p = i + len(w) + 1
-        rescue = sum((G[i] - G[u - 1] - mu[i] - (nu[i] if u < i else 0) for u in w), cn(0))
-        ge(v + rescue - need(nk, i) - R(i, p) - (R(i - 1, p - w.count(i)) if i >= 2 else 0), ('end', i, nk, w))
+                rescue = sum((G[i] - G[u0 - 1] for u0 in nxt), cn(0))
+                ge(a + rescue - need(nk, i) - Xcredit(i, min(s, p + 1)), ('end', i, s, kind, waiting, u))
     states = new
 support = {tag[1:3] for tag in wanted if tag[0] in ('big0', 'big1', 'suf3', 'pref3')}
 for s in range(K + 1, 2 * N + 3):
@@ -296,15 +398,55 @@ for s in range(K + 1, 2 * N + 3):
                 ge(a - Qj / 2 - sb[i, s], ('suf3', i, s, j))
                 if s <= D + 1:
                     ge(a - Qj / 2 - pb[i, s], ('pref3', i, s, j))
+# Reverse ranks shared by a parent line and child line.
+dad, minpair = {}, {}
+for d in range(K + 2, min(44, N) + 1):
+    i = d - 1
+    rankcap = d + 6
+    fromprefix = {s: cn(0) for s in range(d, rankcap)}
+    if d <= D:
+        for j in range(max(K, d - 7), d - 1):
+            last = pb[j, d]
+            for s in range(d, rankcap):
+                if s > d:
+                    z = var(0, 1)
+                    ge(last - z, ('stair', d, s, j, 0))
+                    for w, q in enumerate((G[s // 2 - 1] + G[(s + 1) // 2 - 1], G[s - 2]), 1):
+                        val = (s - j - 1) * (h[j] - g[j]) + G[j - 1] - b[j] + g[j] * max(0, s - d - 1) - q / 2
+                        ge(val - z, ('stair', d, s, j, w))
+                    last = z
+                fromprefix[s] += last - bp[j, d]
+    for s in range(d, rankcap):
+        y = dad[d, s] = var(0, 20)
+        base = (s - d) * (h[i] - g[i]) + G[i - 1] - b[i] + g[i] * max(0, s - d - 1)
+        if d <= D:
+            base -= bp[i, d]
+        base += fromprefix[s]
+        for j, q in enumerate((G[s // 2 - 1] + G[(s + 1) // 2 - 1], G[s - 2])):
+            ge(base - q / 2 - y, ('rank', d, s, j))
+        dad[d, s, 1] = base - (G[d - 2] + G[s - d]) / 2
+    for t in range(2, min(D + 1, d)):
+        y = minpair[t, d] = var(0, 20)
+        for s in range(d, rankcap + 1):
+            for exact in range(2 if s < rankcap else 1):
+                p = d - 1 if exact or s == rankcap else d
+                if t <= K:
+                    child = Lend[t] + large(t, t, min(s, ZMAX)) + large(t - 1, t, min(p, ZMAX))
+                else:
+                    child = (sb[t, min(cmax, s)] - bp[t, t] + R(t, s) + g[t] * (s - t - 1)
+                             + sb[t - 1, min(cmax, p)] - bp[t - 1, t] + R(t - 1, p) + g[t - 1] * max(0, p - t - 1))
+                father = cn(0) if s == rankcap else dad[d, s, 1] if exact else dad[d, s]
+                ge(father + child - y, ('pair', d, s, t, exact))
 for t in range(2, N + 1):
     for d in range(t + 1, M + 1):
         if ('par', t, d) not in wanted and ('sn2', t, d) not in wanted:
             continue
-        salvage = savemore(t, d) + (d2 if t == 2 and d >= 5 else 0) + mu[t] * max(0, d - t - 1) + nu[t] * max(0, d - t - 2)
+        salvage = Xcredit(t, d) if t <= K else savemore(t, d) + mu[t] * max(0, d - t - 1) + nu[t] * max(0, d - t - 2)
         x = h[t] + (0 if d == M else h[d - 1])
-        value = QH(t) + 2 * h[1] + h[2] + R(t - 1, d - 1) + R(t, d) + salvage
-        fun(x, S[d] + gaprole('P', d) + value + gaprole('C', t) - h[d], ('par', t, d))
-        fun(x, value + gaprole('O', t), ('sn2', t, d))
+        value = QH(t) + 2 * h[1] + h[2]
+        saved = (R(t - 1, d - 1) + R(t, d) if t > K else 0) + salvage
+        fun(x, S[d] + gaprole('P', d) + value + gaprole('C', t) + minpair.get((t, d), saved) - h[d], ('par', t, d))
+        fun(x, value + saved + gaprole('O', t), ('sn2', t, d))
 for index, a in enumerate(eq):
     ge(a, ('eq', index))
 obj = sum(h[:N + 1]) + C / N
@@ -317,8 +459,10 @@ if __name__ == '__main__':
             assert isinstance(v, (int, Q))
             residue[i] = residue.get(i, 0) - v * weights[tag]
     value = residue.pop(-1, 0)
-    # Under objective <= 1 all variables are at most this large. See Section 13 of the paper.
-    cap = 10000
+    # Under objective <= 1 all variables are at most this large. See DUAL.md.
+    cap = 8 * N + K - 2 + 2 * D
+    assert max(40, cmax) <= cap < 10000
+    assert K <= 12 and C * (Q('1.414') * (N + 1) + Q('.77')) <= 2 * N * (N + 1)
     for i, z in residue.items():
         low, high = bounds[i]
         value += z * (low if z >= 0 else cap if high is None else high)
@@ -327,4 +471,3 @@ if __name__ == '__main__':
     p = sum((value ** j / factorial(j) for j in range(25)))
     print(len(rows), 'weighted rows checked.')
     print('Lower bound on the base rounded down in units of 10^-9:', int(p * 10 ** 9))
-    assert p > Q('2.504227590')

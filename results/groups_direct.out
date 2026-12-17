@@ -1,0 +1,11 @@
+XOR 4 terminal edit False matchings and pairs 10 16
+XOR 4 terminal edit True matchings and pairs 8 14
+XOR 8 terminal edit False matchings and pairs 268 64
+XOR 8 terminal edit True matchings and pairs 248 62
+XOR 16 terminal edit False matchings and pairs 195472 256
+XOR 16 terminal edit True matchings and pairs 190112 254
+group cycle 2 attained 268
+group cycle 3 attained 2196
+group cycle 4 attained 20644
+30 further group profiles and randomized internal orders verified
+PASS

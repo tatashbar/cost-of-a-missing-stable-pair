@@ -1,104 +1,108 @@
 from fractions import Fraction as Q
 from math import factorial
-from itertools import combinations_with_replacement
+from functools import lru_cache
+from itertools import combinations_with_replacement as multisets
 
-if not __debug__: raise RuntimeError("Use assertions.")
-
+if not __debug__:raise RuntimeError("Use assertions.")
 def lo(x):
-    return sum(x**j/factorial(j) for j in range(22))
+    assert isinstance(x,(int,Q))
+    x=Q(x)
+    return sum(x**i/factorial(i) for i in range(22))
 def hi(x):
-    assert lo(-x) > 0
+    assert lo(-x)>0
     return 1/lo(-x)
-def up(x):
-    return Q(1+(hi(x)*10**6//1),10**6)
-def down(x):
-    return Q(lo(x)*10**6//1,10**6)
-def positive(f,a,b,n,parts=4):
-    for j in range(parts):
-        u,v=[a+(b-a)*i/parts for i in (j,j+1)]
-        vals=[(1+k)**n*f((u+v*k)/(1+k)) for k in range(n+1)]
-        coeff=[0]*(n+1)
-        basis=[1]
-        for k in range(n+1):
-            for i,c in enumerate(basis):
-                coeff[i]+=c*vals[0]/factorial(k)
-            vals=[y-x for x,y in zip(vals,vals[1:])]
-            basis=[x-k*y for x,y in zip([0]+basis,basis+[0])]
-        assert min(coeff)>0,(u,v,coeff)
-    return True
+def floor(x):return Q((x*10**6)//1,10**6)
+@lru_cache(None)
+def up(x):return -floor(-hi(x))
+@lru_cache(None)
+def down(x):return floor(lo(x))
+
+u=list(map(Q,['.13994','.08918','.0585','.042','.032']))
+v=list(map(Q,['.139904','.08912','.055','.040','0']))
+fees=list(map(Q,['.15746','.140','.163','.173','.180']))
+extra=list(map(Q,['0','.010','.002','0','0']))
+h=Q('.34657')
+pairs=list(multisets(range(5),2))[1:]
+def H(i):return sum(u[a] for a in i)/2
+def demand(i):return sum(fees[a] for a in i)
+@lru_cache(None)
+def J(a,b):
+    x,y=v[a],u[b]
+    if a==b:return 0
+    assert x>y
+    t=(1-hi(-x-y))**2/((1-lo(-2*x))*(1-lo(-2*y)))
+    assert t>1
+    return floor(2*(t-1)/(t+1))
+def opposite(i):return (0,1) if 0 in i else (1,1)
+
+def singles(i,m,n):
+    j=opposite(i)
+    p=H(i)+H(j)+(m+n)*Q('.34658')+(2-m-n)*u[0]
+    r,c,l=down(-p),up(H(i)-h),up(H(j)-h)
+    inc=sum(extra[a] for a in i)+Q('.010')*(2-i.count(0))
+    w=demand(i)+(inc if m or not n else 0)-Q('.22')*m-Q('.10')*n-(1-m)*J(*i)
+    def rec(x,y,k):
+        if 11*x>=4*w:return
+        X,Y=up(y),up((4*w-11*x)/5)
+        if max(c*Y,l*X)<1 and r*(1-c*Y)*(1-l*X)>=(X-1)*(Y-1):return
+        assert k<20,(i,m,n,x,y)
+        z=(x+y)/2
+        rec(x,z,k+1);rec(z,y,k+1)
+    rec(Q(0),Q('0.6'),0)
+
+def star(i,j,term):
+    a,b,c,d=sorted(i+j)
+    w=demand(i+j)-J(a,d)-J(b,c)-Q('.10')*term
+    p=H(opposite((a,b)))
+    r=down(-H(i)-H(j))
+    s=down(-p-(Q('.34658') if term else u[0]))
+    D,E,F=up(H(i)-h),up(H(j)-h),up(p-h)
+    def excluded(X,Y,Z):
+        g,t=max(0,1-D*Y),max(0,1-E*Z)
+        b=c=s
+        for _ in range(4):
+            f1,f2=min(F,up(-h)/b),min(F,up(-h)/c)
+            k,m=1-f1*X,1-f2*X
+            L=2*s*(1-f1*f2*X)/(1+s)
+            a,e=r*g*b/(Y-1),r*t*c/(Z-1)
+            P,Q0=max(0,(k+e*L)/(1+e)),max(0,(m+a*L)/(1+a))
+            if a*e>1:
+                U,V=(-k-e*m)/(a*e-1),(-m-a*k)/(a*e-1)
+                if U<P or V<Q0 or U+V<L:return True
+                b=max(b,floor(1/(1+(1-r)*U/(Y-1))))
+                c=max(c,floor(1/(1+(1-r)*V/(Z-1))))
+            if a*e<1:
+                P=max(P,(k+e*m)/(1-a*e))
+                Q0=max(Q0,(m+a*k)/(1-a*e))
+            if max(a*P+b*e*Q0,e*Q0+c*a*P)>=X-1:return True
+            if g:b=max(b,floor(1-(1-r)*(X-1-b*e*Q0)/(r*g)))
+            if t:c=max(c,floor(1-(1-r)*(X-1-c*a*P)/(r*t)))
+        return False
+    def rec(x,y,u,k):
+        z=(4*w-6*x)/5-y
+        if z<=0 or excluded(up(x+u),up(y+u),up(z)):return
+        assert k<16,(i,j,term,x,y,z)
+        for a in (x,x+u/2):
+            for b in (y,y+u/2):rec(a,b,u/2,k+1)
+    rec(Q(0),Q(0),Q('.6'),0)
 
 def check():
-    H0=list(map(Q,['.1445','.094','.062']))
-    T0=list(map(Q,['.117','.120','.133']))
-    h=Q('.1439')
-    eps=T0[0]
-    pairs=list(combinations_with_replacement(range(3),2))
-    H=[(H0[a]+H0[b])/2 for a,b in pairs]
-    t=[(T0[a]+T0[b])/2 for a,b in pairs]
-    alpha=Q('1.06967')
-    d=[1/alpha**3]+[up(z-Q('.34657')) for z in H[1:]]
-    D0=d[0]
-    s0,s1=Q('.749'),Q('.60')
-    fee=Q('.04')
-    assert (1-hi(-h-H0[1]))**2>hi(fee)*(1-lo(-2*h))*(1-lo(-2*H0[1]))
-    assert d==sorted(d,reverse=True) and s0<lo(-2*H[0]) and s1<lo(-H[0]-Q('.34658'))
-    assert hi(-2*h)<Q('.75')
-    for k in range(5):
-        p=2*H[0]+k*(Q('.08891')-H[0])/2
-        assert 1+lo(-p)>Q('1.5')*hi(Q('.15')+k*Q('.05265')/4)
-    for i in range(6):
-        assert hi(H[i]-Q('.34657'))<d[i]
-        k=sum(x!=0 for x in pairs[i])
-        j=[0,1,3][k]
-        c,l=d[i],d[j]
-        assert c*hi(Q(5,3)*(t[i]+k*Q('.01575')))<1
-        assert 1/c-1<Q(7,3)*(1/l-1)
-        assert Q(7,3)*lo(-H[i]-H[j]-2*H[0])*c*(1-l)>1-c
-    assert Q('.32')>2*max(t)+2*Q('.01575')
-    assert Q(14,15)*Q('.19')+Q('.224')>2*max(t)+4*Q('.01575')
-    assert hi(Q('.19'))*D0<1 and 3*s0*s1>hi(Q('.19'))
-    assert Q(14,15)*Q('.19')+Q('.096')>2*max(t)
-    J=hi(eps)
-    assert (1+s0*(1-D0*J))>hi(eps/2)
-    assert J-1<(s0+s0**2+s0**3)*(1-D0*J)
-    assert J-1<s0*(1-D0*J)+s0**2*(1-D0**2*J)
-    for i,j in combinations_with_replacement(range(6),2):
-        if i==j==0: continue
-        D,E=d[i],d[j]
-        r=down(-H[i]-H[j])
-        for s in (s0,s1):
-            A=r*s
-            T=t[i]+t[j]-(fee/2 if i<3 else 0)-(Q('.048') if s==s1 else 0)
-            beta=up(5*T/12)
-            B=beta**4
-            assert 0<A<1 and D*E*B<1 and beta**3*D0**2<1
-            def poly(w,second=False):
-                W=w**3
-                if second:
-                    k=-2*(1+s)*(D0*W-1)
-                    g=2*s*(1-D0**2*W)-k
-                else:
-                    g,k=W-1,(1+s)*(1-D0*W)
-                def C(c):
-                    return g-(g+k)*A**2*c+k*A*(1+c)/2
-                L=g-(g+k)*A**2+k*A
-                R=g-(g+k)*A**2*D*E+k*A*(D+E)/2
-                return 4*B*w**4*C(D)*C(E)-(L*w**4+R*B)**2
-            positive(poly,Q(1),alpha,14)
-            if beta>alpha:
-                assert D*B<alpha**4
-                positive(lambda w:poly(w,True),alpha,beta,14)
-            if i==0:
-                C=r*(1-Q('.75'))*(1-D0*J)/(1-r)
-                beta=up(5*T/21)
-                B=beta**7
-                a=Q(1)+C/3-C*C/9
-                assert a**3<1+C and 1+C>D0*beta**3
-                if a>=beta:continue
-                assert a**7>E*B
-                def flat(w):
-                    return s*A*(w**7-E*B)*(1-D0*w**3+C)-(B-w**7)*(w**3-1-C)
-                positive(flat,a,beta,10)
-    print('Link checks passed for 20 nonflat output pairs and 5 pairs with a flat neighbor.')
+    assert J(0,1)>=Q('.047')
+    both=h+v[0]
+    assert hi(-both)+hi(-2*both)<1
+    assert hi(Q('.58'))<2*Q('.48')*Q('.656')/Q('.344')
+    assert Q('.7463')**2*(1+Q('.7463'))/2>Q('.48')
+    demands=[fees[0]]+list(map(Q,['.20244','.226','.242','.251']))
+    for row in multisets(range(5),4):
+        p=sum(u[i] for i in row)/2
+        extra=Q('.047') if 0<row.count(0)<4 else Q(0)
+        demand=sum(demands[i] for i in row)
+        assert 1+lo(-p)>Q('1.5')*hi((demand-extra)/4)
+    for i in pairs:
+        for m in (0,1):
+            for n in (0,1):singles(i,m,n)
+    for i,j in multisets(pairs,2):
+        for term in (0,1):star(i,j,term)
+    print('Links passed for 70 double edges, 56 one-neighbor and 210 two-neighbor cases.')
 
 if __name__=='__main__':check()

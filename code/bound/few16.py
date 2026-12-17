@@ -54,11 +54,14 @@ def bound(m):
 
 
 I16 = 195472
-values = {m: bound(m) for m in range(16, 151)}
-for m in (120, 123, 130, 140, 142, 147, 148, 149, 150):
+values = {m: bound(m) for m in range(16, 176)}
+for m in (120, 123, 130, 140, 150, 155, 158, 159, 160, 161):
     print("stable pairs", m, "bound", values[m])
-assert all(values[m] <= values[m + 1] for m in range(16, 150))
-assert values[123] == 118020 and values[148] == 192718 and values[149] == 195709
+assert all(values[m] <= values[m + 1] for m in range(16, 175))
+assert values[123] == 101829 and values[159] == 195116 and values[160] == 198130
 best = max(m for m in values if values[m] < I16)
-assert best == 148
-print("at most 148 stable pairs: at most", values[148], "stable matchings, below I_16 =", I16)
+assert best == 159
+print("at most", best, "stable pairs: at most", values[best], "stable matchings, below I_16 =", I16)
+best2 = max(m for m in values if values[m] < 190112)
+assert best2 == 157 and values[157] == 189225
+print("at most", best2, "stable pairs: at most", values[best2], "stable matchings, below I_16 - D_16 = 190112")

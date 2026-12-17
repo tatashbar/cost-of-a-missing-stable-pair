@@ -1,0 +1,18 @@
+Variables, constraints, nonzero multipliers 300 279 133
+Minimum antichain and extension coefficients 999999945 -11
+Effective denominator 999998625
+Swaps 0 maximum bound 105090 at long count 80
+Swaps 1 maximum bound 108674 at long count 79
+Swaps 2 maximum bound 112805 at long count 78
+Swaps 3 maximum bound 117620 at long count 78
+Swaps 4 maximum bound 122826 at long count 77
+Swaps 5 maximum bound 128579 at long count 76
+Swaps 6 maximum bound 134924 at long count 76
+Swaps 7 maximum bound 141753 at long count 75
+Swaps 8 maximum bound 149128 at long count 74
+Swaps 9 maximum bound 156079 at long count 73
+Swaps 10 maximum bound 163592 at long count 71
+Swaps 11 maximum bound 171651 at long count 70
+Swaps 12 maximum bound 180258 at long count 68
+Swaps 13 maximum bound 189426 at long count 67
+Worst case 13 67 129314890305748111/682665728000 189426

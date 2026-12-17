@@ -1,0 +1,37 @@
+2-F sets with 1 third changes on parents 20
+2-F sets with 2 third changes on parents 68
+4-F sets with 1 third changes on parents 24
+4-F sets with 2 third changes on parents 380
+D payments from groups of 1 12
+D payments from groups of 2 22
+adjustments at support 5 810062
+assigned outputs 18663
+canonical prefixes 39150
+common strict futures with 0 third changes 5
+common strict futures with 1 third changes 8
+common strict futures with 2 third changes 14
+common strict futures with 3 third changes 8
+common strict futures with 4 third changes 5
+disjoint mixed outputs 708
+double edges 805
+flat swaps 0
+improved four-F sets with 0 fourth changes on parents 12
+improved four-F sets with 1 fourth changes on parents 116
+improved four-F sets with 2 fourth changes on parents 104
+opposite gap transfers 16
+parent-child pairs 31512
+peer payments without a remaining link 22
+regular two-level components 1
+remaining links incident to degree one 2226
+sets balanced and replayed at support 5 39036
+sets balanced and replayed at support 6 0
+single edges 2248
+special five-label sets with 2 A and 2 F keys 88
+special five-label sets with 2 A and 4 F keys 404
+special five-label sets with 6 A and 0 F keys 1364
+special five-label sets with 8 A and 0 F keys 2200
+special two-F sets with 2 linked degree-two people 88
+stopped links with immediate branch 6
+support-4 singleton members 47470
+terminal outputs 662
+two peer claims sharing one swap 0

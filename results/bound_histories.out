@@ -10,74 +10,154 @@ Random n=7: 2000 samples, maximum observed J=79
 Random n=8: 2000 samples, maximum observed J=148
 Large supports n=12: 10 samples, maximum observed J=1120
 Large supports n=16: 1 samples, maximum observed J=7102
-Cycle of single links n=6: J=18, certified branch length 3
-Cycle of single links n=8: J=47, certified branch length 4
+Cycle of single links n=6: J=18, counted directly
+Cycle of single links n=8: J=47, counted directly
 Internal single link with a third change at support five, J = 23
+Two peer payments sharing a swap, J = 25
+Peer pair with two exceptional events, J = 15
+Peer swap with a remaining single link, J = 20
+Final change at the first large support, J = 4
+Reverse claim beyond the credit cap, J = 36
+Singleton and long cycles on eight labels, J = 12
+Overlapping donor checks, J = 14
+Overlapping donor checks, J = 9
+Overlapping donor checks, J = 6
+Paired parent and child, J = 14
+Paired parent and child, J = 20
+Paired parent and child, J = 28
+Paired parent and child, J = 48
+Paired credit beyond the support cutoff, J = 15
 First nine Irving-Leather rounds at n=16, J = 95680
 Irving-Leather n=4: J=10
 Irving-Leather n=8: J=268
 Irving-Leather n=16: J=195472
 Distinct keys seen at support size five: 51
-appended lists of length 1: 9329
-appended lists of length 2: 1336
-assigned outputs: 3109
+Distinct keys seen at support size six: 145
+2-F sets with 1 third changes on parents: 160
+2-F sets with 2 third changes on parents: 68
+4-F sets with 1 third changes on parents: 123
+4-F sets with 2 third changes on parents: 742
+D payments from groups of 1: 4
+D payments from groups of 2: 2
+adjustments at support 5: 115010
+adjustments at support 6: 144492
+appended lists of length 1: 10855
+appended lists of length 2: 1600
+assigned donor chains: 887
+assigned outputs: 3110
 assigned singleton events: 1088
 assigned singleton omitting its assigned output: 802
-child donor payments: 8642
-claims on one-stopping-child reserves: 198
-claims on signed residuals: 1640
-degree envelope occurrences: 1398
-degree-two reverse bonuses: 400
-directions: 19788
+assignments to degree 2: 2381
+assignments to degree 3: 2270
+assignments to degree 4: 765
+assignments to degree 5: 452
+assignments to degree 6+: 352
+child donor payments: 8665
+claims on one-stopping-child reserves: 200
+claims on signed residuals: 1642
+common strict futures with 0 third changes: 76
+common strict futures with 1 third changes: 1
+common strict futures with 2 third changes: 47
+common strict futures with 4 third changes: 17
+common-future cases with a successful split: 123
+common-future payments from signed gaps: 18
+degree envelope occurrences: 4712
+degree-dependent link savings: 6300
+degree-two reverse claims with y at least five: 517
+directions: 19816
+disjoint mixed outputs: 59
 donations before second change: 372
+donor orders with a successful split: 3295
+donor surpluses certified together: 1617
+donors charged after exceptional include: 6030
 double edges: 1083
+double links, degree 2: 2158
+double links, degree 3: 4172
+double links, degree 4: 950
+double links, degree 5: 634
+double links, degree 6+: 750
 double-edge orders: 2166
+earlier exits on short lines: 457
 empty histories: 4
-exceptional events: 14056
-exits from small supports: 672
-first certified branch length 1: 9805
-first certified branch length 2: 83
-first certified branch length 3: 1
-first certified branch length 4: 1
-five-label adjustments: 114926
-five-label supports balanced and replayed: 12404
-flat ordered lists size 3: 12
-flat ordered lists size 4: 16
+exceptional events: 14078
+exceptional events on linked or special swaps: 3422
+exits from small supports: 1066
+exits on long lines: 472
+extra savings for a linked peer: 1
+first certified branch length 1: 9819
+first certified branch length 2: 49
+first certified branch length 3: 9
 flat swaps: 15
-histories: 9894
-joint payment checks: 9894
-leaf link increments: 20434
-linked parent: 2659
-mixed stops using reverse bonus: 1
-mixed stops with short parent: 472
-ordered lists size 1: 27700
-ordered lists size 2: 31422
-ordered lists size 3: 25740
+histories: 9908
+improved four-F sets with 0 fourth changes on parents: 2
+improved four-F sets with 1 fourth changes on parents: 214
+improved four-F sets with 2 fourth changes on parents: 336
+initial triple discounts: 10776
+joint payment checks: 9908
+last-step exits on short lines: 137
+leaf link increments: 9370
+mixed Jensen payments: 100
+mixed stops with longer parent: 5
+mixed stops with short parent: 476
+one-stop reserve for an ordinary singleton: 365
+opposite gap transfers: 18
+ordered lists size 1: 27735
+ordered lists size 2: 31452
+ordered lists size 3: 25758
 ordered lists size 4: 19656
-ordinary singleton donor payments: 6804
-ordinary singleton events: 17745
-pairs of exceptional events with 1 shared swaps: 665
+ordered special five-label savings: 3786
+ordinary donor overlapping a shared swap: 394
+ordinary singleton donor payments: 6823
+ordinary singleton events: 17904
+paired reverse draws: 22
+paired reverse draws on long child lines: 8
+paired reverse parents: 21
+paired supports beyond the finite range: 1
+pairs of exceptional events with 1 shared swaps: 667
 pairs of exceptional events with 2 shared swaps: 127
-parent-child pairs: 28112
-payments to degree-two children: 1569
+parent-child pairs: 28156
+payments to degree-two children: 1589
 payments with third support four: 802
-reverse draws: 58723
-reverse draws using degree envelopes: 14
-shared-swap orders: 1584
-signed residual cases with a successful split: 693
-single edges: 5778
-small support endings: 231392
-small support transitions: 891056
-stopped child: 1073
-strictly negative signed v values: 471
-support-4 singleton members: 15896
+peer pairs with two exceptional reductions: 66
+peer payments at a linked swap: 26
+peer payments without a remaining link: 138
+prefix refunds before large supports: 8
+regular histories counted directly: 27
+regular two-level components: 27
+remaining links incident to degree one: 5131
+reverse claims past the credit cap: 1
+reverse draws: 58905
+reverse draws using degree envelopes: 8
+saturated reverse parents: 2
+sets balanced and replayed at support 5: 12420
+sets balanced and replayed at support 6: 10675
+shared-swap orders: 1588
+short lines saving a positive reverse credit: 58879
+signed gap grants involving a singleton: 6458
+signed residual cases with a successful split: 694
+single edges: 5784
+small support endings: 231746
+small support transitions: 891850
+special five-label sets with 2 A and 2 F keys: 228
+special five-label sets with 2 A and 4 F keys: 865
+special five-label sets with 6 A and 0 F keys: 554
+special five-label sets with 8 A and 0 F keys: 82
+special pairs with a successful test: 1893
+special two-F sets with 0 linked degree-two people: 222
+special two-F sets with 2 linked degree-two people: 6
+stopped child: 1081
+stopped links with immediate branch: 57
+strictly negative signed v values: 514
+support-4 singleton members: 15938
 support-five extra payment, assigned: 982
 support-five extra payment, double: 706
-support-five extra payment, internal: 48
-support-five extra payment, leaf: 6952
-terminal outputs: 2034
-unused delay units (i>=3): 384084
+support-five extra payment, internal: 46
+support-five extra payment, leaf: 6958
+terminal outputs: 2052
+two peer claims sharing one swap: 1
+unassigned donor chains: 5143
+unused delay units (i>=3): 388875
 Verified J <= exp(F) on every history by lower Taylor bounds.
-Certified a successful event or ordered list for every nonempty history.
+Certified a split or direct cycle count for every nonempty history.
 Verified the two-direction charges and all opposite draws.
 All tests passed.

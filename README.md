@@ -1,9 +1,9 @@
 # The Cost of a Missing Stable Pair
 
-Tohid Atashbar. Version 1.5, 17 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version 1.6, 17 December 2026. Not yet peer reviewed.
 DOI: https://doi.org/10.5281/zenodo.25308639 (all versions). Version 1.5: https://doi.org/10.5281/zenodo.25337763 - Version 1.4: https://doi.org/10.5281/zenodo.25335038 - Version 1.3: https://doi.org/10.5281/zenodo.25317374 - Version 1.2: https://doi.org/10.5281/zenodo.25316560 - Version 1.1: https://doi.org/10.5281/zenodo.25314494 - Version 1.0: https://doi.org/10.5281/zenodo.25308640
 
-**248 Stable Matchings at Order Eight, and Fewer than 2.504227622^n in General**
+**248 Stable Matchings at Order Eight, and Fewer than 2.479088514^n in General**
 
 ## What this is
 
@@ -37,53 +37,64 @@ market with complete strict preferences have if at least one pair is not stable?
   patterns (proved by hand). If every person permutes the first eight entries of the list, every changed profile has a
   missing pair and at most I_n - D_n stable matchings, with the exact maximum for each pattern of changed cells
   (computer-assisted through the split theorem at order sixteen). The profiles of this family that attain I_n - D_n or the
-  next value I_n - 1.5 D_n are described exactly (Theorem 37, computer-assisted).
-- **Full layers, trees, doubled words, marks and holes (Section 9.8, Theorems 39 to 47).**
+  next value I_n - 1.5 D_n are described exactly (Theorem 39, computer-assisted).
+- **Four-person blocks (Theorems 37 and 38, proved by hand).** If every person of the XOR
+  profile on n = 2^k >= 8 couples permutes the entries in each aligned block of four positions of the list, independently,
+  there are at most I_n stable matchings, and every family of stable matchings missing a pair has at most I_n - D_n
+  members; both bounds are attained. This follows from an exact formula for the largest number of stable matchings of
+  any market of four-person groups. The weighting of antichains used in the proof is that of N. Abdul-Hadi (2026).
+- **Necessary conditions at sixteen couples (Theorems 60 and 61, Corollary
+  62, computer-assisted).** A profile on sixteen couples with a missing pair and more than 190,112
+  stable matchings has at least 158 stable pairs, every history of it has width at least six and at least fourteen swaps,
+  and it is not obtained from the XOR profile by permuting the entries inside aligned blocks of four. Histories of width at most five have
+  at most 189,900 ideals, histories with at most thirteen swaps at most 189,426.
+- **Full layers, trees, doubled words, marks and holes (Section 9.8, Theorems 41 to 49).**
   Words with full layers that satisfy the reach hypotheses have at most X_n(t) ideals at every length t from n/2 to n,
-  attained by prefixes of the XOR word, and at most I_n - L_n if they are shorter than n (Theorem 39, proved by hand,
+  attained by prefixes of the XOR word, and at most I_n - L_n if they are shorter than n (Theorem 41, proved by hand,
   arithmetic checked by `round_check.py`). For words on a balanced binary tree, the count is at most the geometric mean
-  of the counts of the blocks at every depth (Theorem 41, proved by hand, by reflection as in the chessboard
-  estimate), with arbitrary bijections between children (Corollary 42). Doubled words (two wires in every slot)
-  have at most I_n ideals, and at most I_n - D_n if an optional swap is absent (computer-assisted through Theorem 174,
+  of the counts of the blocks at every depth (Theorem 43, proved by hand, by reflection as in the chessboard
+  estimate), with arbitrary bijections between children (Corollary 44). Doubled words (two wires in every slot)
+  have at most I_n ideals, and at most I_n - D_n if an optional swap is absent (computer-assisted through Theorem 183,
   with `reach8.py`). Changes of lists on both sides in which marked pairs that share a person never have consecutive
-  values leave at most I_n - D_n stable matchings (Theorem 44, computer-assisted through Theorem 43). For fixed
+  values leave at most I_n - D_n stable matchings (Theorem 46, computer-assisted through Theorem 45). For fixed
   men's lists, a prescribed set of stable pairs is realizable exactly when two tests pass, and the largest count is then the
-  ideal count of one word (Theorem 45, proved by hand). If one side keeps its Irving-Leather lists and at most
+  ideal count of one word (Theorem 47, proved by hand). If one side keeps its Irving-Leather lists and at most
   three pairs are missing, the stable matchings are the Irving-Leather matchings that avoid them, so there are at most
   I_n - D_n, with the equality cases identified (computer-assisted, `holes3.py`); prescribed separated holes are realized
   exactly by explicit lists, and a single missing pair is counted exactly.
-- **Recursive histories (Theorem 38, computer-assisted).** For histories built recursively from blocks of eight men by
+- **Recursive histories (Theorem 40, computer-assisted).** For histories built recursively from blocks of eight men by
   layers of swaps between halves (with a reach condition on inner blocks from n = 32 on), the only counts above
   I_n - D_n are I_n, I_n - 0.7 D_n and I_n - 0.9 D_n, all with every pair stable; at n = 16 these are 195,472, 191,720
   and 190,648. The family and the bound I_n for its histories of full cost are due to N. Abdul-Hadi (2026).
 - **Conjecture.** I_n - D_n is the maximum with a missing pair at every power of two. It is proved here for the changes of lists above, for recursive histories, doubled words and separated marks,
   for histories of width at most n/6, and at order sixteen for split histories, histories with incomplete outer layers, histories with
-  one missed swap and histories with ordered omissions of swaps under the comparison condition of Theorem 85 (computer-assisted). For every
+  one missed swap and histories with ordered omissions of swaps under the comparison condition of Theorem 95 (computer-assisted). For every
   power of two n and 1 <= d <= n/4 there are histories with exactly 2d missing pairs and n/2 - d swaps in every maximal
-  antichain whose counts keep the growth rate of I_n when d = o(n) (Proposition 60, proved by hand).
-- **Fifteen and sixteen couples (Theorem 52, computer-assisted).** Every market with sixteen men and sixteen women has
-  at most 458,024 stable matchings, and with fifteen at most 189,234; bounds for 9 to 14 couples are given as well. At
+  antichain whose counts keep the growth rate of I_n when d = o(n) (Proposition 65, proved by hand).
+- **Fifteen and sixteen couples (Theorem 54, computer-assisted).** Every market with sixteen men and sixteen women has
+  at most 450,681 stable matchings, and with fifteen at most 189,234; bounds for 9 to 14 couples are given as well. At
   sixteen couples a profile whose graph of stable pairs is not connected has at most 189,234 stable matchings
-  (Corollary 53). If a history of the profile (Proposition 5) has width at most six, the bound is 262,727, and 194,644 with at
-  most 95 rotations (Theorem 54); at width seven it is 376,413, and 194,993 with at most 74 rotations (Theorem 55); at width
-  eight it is 192,900 with at most 64 rotations (Theorem 56). So reaching 195,472 needs at least 96, 75 and 65 rotations at
-  these widths, and at least 65 rotations in all cases (Corollary 57). Hence 190,112 <= H_16 <= M_16 <= 458,024 and
+  (Corollary 55). If a history of the profile (Proposition 5) has width at most six, the bound is 262,727, and 194,644 with at
+  most 95 rotations (Theorem 56); at width seven it is 376,413, and 194,993 with at most 74 rotations (Theorem 57); at width
+  eight it is 192,255 with at most 64 rotations (Theorem 58). So reaching 195,472 needs at least 96, 75 and 65 rotations at
+  these widths, and at least 65 rotations in all cases (Corollary 59). Hence 190,112 <= H_16 <= M_16 <= 450,681 and
   195,472 <= M_16.
-- **General bound (Theorem 2).** Every market with n men and n women has fewer than 2.504227622^n stable matchings
+- **General bound (Theorem 2).** Every market with n men and n women has fewer than 2.479088514^n stable matchings
   (proved by hand from tables of weights and further amounts whose finite comparisons are checked in exact rational
   arithmetic by `bound/verify.py`). The best bound by others is 2.575^n of N. Abdul-Hadi (17 December 2026), after 2.614^n
   by the same author; the proof uses Abdul-Hadi's branching on linked initial swaps (versions 1.0 to 1.3 proved 2.586559^n, version 1.4
-  2.5268651^n). At order sixteen a profile with at most 148 stable pairs has at most 192,718 stable matchings
-  (Corollary 76, `bound/few16.py`).
+  2.5268651^n, version 1.5 2.504227622^n). At order sixteen a profile with at most 159 stable pairs has at most 195,116
+  stable matchings, so a profile with more than 195,472 stable matchings, if one exists, has at least 160 stable pairs
+  (Corollary 86, computer-assisted, `bound/few16.py`).
 - **Companion paper.** "Stable Partners and the Growth of Stable Matching Counts" (https://doi.org/10.5281/zenodo.25332119,
   https://github.com/tatashbar/stable-partners-growth-stable-matching-counts) shows that a budget of B_n stable pairs keeps
   the exponential growth rate of the largest number of stable matchings exactly when B_n/n tends to infinity, and that a
   fixed cap on the number of stable partners of each person, even on one side only, strictly lowers it.
-- **Balanced splits at sixteen couples (Theorem 58, computer-assisted).** For histories that split the men
+- **Balanced splits at sixteen couples (Theorem 63, computer-assisted).** For histories that split the men
   into two fixed groups of eight with one transfer layer between them (cycles of any length), the four largest counts
   are 195,472, 191,720, 190,648 and 190,112; above 190,112 every pair is stable, and the profiles attaining the
   missing-pair bound 190,112 are determined.
-- **Completions (Proposition 59, proved by hand).** Deleting an end swap of the aligned Irving-Leather
+- **Completions (Proposition 64, proved by hand).** Deleting an end swap of the aligned Irving-Leather
   history on n = 2^k men leaves exactly (n + n^2/4)^2 - 1 completions with the prescribed stable pairs (63, 575 and
   6,399 at n = 4, 8, 16).
 - **Growth.** If the conjecture held at infinitely many powers of two, the growth rate of the maximum number of stable
@@ -100,7 +111,32 @@ stable matchings need not be Irving-Leather matchings. The upper bounds at fifte
 are far above the known lower bounds, hold at these orders only and give no bound on the growth rate; the theorems
 for widths six, seven and eight exclude only histories with few rotations. The deficit histories are far from extremal for a given number of
 missing pairs. The general bound rests on a fixed set of conditions; for the fixed numerical search that produced its tables the base
-cannot go below 2.504227590; this is a limit of that calculation, not of the growth rate.
+cannot go below 2.479088455; this is a limit of that calculation, not of the growth rate.
+
+## Changes from version 1.5
+
+- Theorem 2: fewer than 2.479088514^n stable matchings (was 2.504227622^n). Section 13 has a revised proof: stopped
+  links (Lemma 75), payments through a fourth label (Lemma 78), a common strict future on five
+  labels (Lemma 82), transfers on six labels (Lemma 83, computer-assisted) and a joint reverse credit for
+  a child and its parent (Section 13.12), with new tables (295 weights). Programs in `code/bound` replaced (new: `checkdeep.py`,
+  `checkcash.py`, `chaincheck.py`, `shortverify.py`, `payments.py`, `rank.py`, `checkshort.py`, `histories.py`, `special5.py`;
+  `primal.py` and `chain_histories.py` are no longer used). At sixteen couples a profile with at most 159 stable pairs has at most
+  195,116 stable matchings (was 192,718 with at most 148). Limit of the fixed search: 2.479088455 (was 2.504227590).
+- Theorem 54: at most 450,681 stable matchings at sixteen couples (was 458,024), computer-assisted. New: Lemma
+  129 (reserves and pair caps 3,076 and 3,084 at 119 and 120 events from the whole inclusive pasts of early
+  events, `code/sixteen/rooted`), Lemma 130 (triple caps 29,098, 29,251, 29,301 and 29,267 at 117 to 120 events
+  from the distribution of window sizes, `code/sixteen/windows`) and a third certificate in Proposition 161 with
+  the exact number of two-element antichains for rotations of any length (`code/eightcuts/verify_exact.cpp`, `w1722.txt`).
+  The largest value is now at 119 events. Width eight: at most 192,255 with at most 64 rotations (was 192,900); with exactly
+  65 rotations at least 817 antichains of eight events and 62 events in them (were 796 and 60). Widths six and seven and the
+  threshold of 65 rotations are unchanged.
+- New: Theorems 37 and 38 on four-person blocks and groups (Appendix H,
+  `code/groups`), Theorems 60 and 61 with Corollary 62 at sixteen couples
+  (Appendix F, `code/widthfive`, `code/swaps`); `bound/few16.py` also prints the bound 189,225 for at most
+  157 stable pairs. Numbering: statement numbers have changed.
+- Kept from versions 1.4 and 1.5 and not used here: `chain_histories.py`, `primal.py`, `dual/mew_5sign.dat`, `fixed.py`, `limit.py`,
+  `multipliers.txt` and `fixed-rows.txt` in `code/bound`, and `bound_primal.out`, `bound_fixed.out` and `bound_limit.out` in `results`.
+  They belong to the older forms of Section 13; to run them, use release 1.4 or 1.5. The present `histories.py` is a new program, not the file of that name in version 1.4.
 
 ## Changes from version 1.4
 

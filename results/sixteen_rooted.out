@@ -1,0 +1,10 @@
+rank model 119 5 0 rows 225631 residual 2 reserve 518
+rank model 119 5 1 rows 225631 residual 1 reserve 506
+rank model 119 6 0 rows 225631 residual 0 reserve 845
+rank model 119 6 1 rows 225631 residual 0 reserve 817
+pair cap 119 3076
+rank model 120 5 0 rows 35140 residual 2 reserve 608
+rank model 120 5 1 rows 35140 residual 2 reserve 583
+rank model 120 6 0 rows 35140 residual 0 reserve 944
+rank model 120 6 1 rows 35140 residual 1 reserve 908
+pair cap 120 3084

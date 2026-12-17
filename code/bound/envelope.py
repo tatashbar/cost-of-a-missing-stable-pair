@@ -24,7 +24,7 @@ def envelopes(K,D,h,g,b,r,k,G,big):
                        for s in range(min(U,max(i+1,y)),U+1))
         return 0
     def boost(t):
-        return sum(E(i,t,0) for i in range(K,t+1)) if t<=D else 0
+        return sum(E(i,t,0) for i in range(K,t+1)) if K<t<=D else 0
     def adjust(t,y):
         change = 0
         for i,s in ((t,y),(t-1,y-1)):

@@ -1,0 +1,12 @@
+Version 1.6 runs (17 Dec 2026, Windows, MSVC 2022 / Python 3.11), each twice with identical output:
+sixteen/rooted: past.exe 7 2, past.exe 9 0, check.py: 65 s and 62 s
+sixteen/windows/check.py: 21 s and 21 s
+eightcuts/verify_exact.exe 1722: 236 s and 229 s
+eightcuts/combine.py: 10 s and 9 s
+score8 run1 exit=0 seconds=41
+score8 run2 exit=0 seconds=40
+score8 identical
+local_score run1 exit=0 seconds=12
+local_score run2 exit=0 seconds=12
+local_score identical
+groups/verify.py 0 s and 0 s; groups/direct.py 16 s and 16 s; widthfive/four.py 1 s and 1 s; widthfive/score12.py 0 s and 1 s; swaps/check.py 2 s and 3 s; bound/few16.py (157-pair line added) 1 s and 1 s; all identical
