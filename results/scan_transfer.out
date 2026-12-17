@@ -1,0 +1,42 @@
+width 5 lengths 28 maximum across all columns 12640
+width 6 lengths 42 maximum across all columns 35344
+width 7 lengths 58 maximum across all columns 78736
+width 8 lengths 76 maximum across all columns 263632
+k at least 2 missing required True value, length (187849, 57)
+  0 53 171372
+  54 54 175776
+  55 55 181020
+  56 56 187452
+  57 57 187849
+  58 58 173436
+  59 75 177196
+k at least 2 missing required False value, length (193212, 57)
+  0 53 171372
+  54 54 175776
+  55 55 181020
+  56 56 187452
+  57 57 193212
+  58 58 183089
+  59 75 177196
+k at least 3 missing required True value, length (187849, 57)
+  0 53 166009
+  54 54 170029
+  55 55 175657
+  56 56 182089
+  57 57 187849
+  58 58 173436
+  59 75 177196
+k at least 3 missing required False value, length (187849, 57)
+  0 53 166009
+  54 54 170029
+  55 55 175657
+  56 56 182089
+  57 57 187849
+  58 58 183089
+  59 75 177196
+table k =  2 budget 112 maximum 193212
+table k =  2 budget 111 maximum 187452
+table k =  3 budget 112 maximum 187849
+table k =  3 budget 111 maximum 187849
+table k >=  4 budget 112 maximum 183089
+table k >=  4 budget 111 maximum 177533

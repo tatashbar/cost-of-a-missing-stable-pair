@@ -1,0 +1,9 @@
+omission   depth 0 1 2 3 4 5
+      -1 1 6 30 48 72 0
+       0 1 6 30 80 72 16
+       1 0 12 48 144 192 0
+       2 0 0 60 96 96 0
+       3 0 0 0 192 192 0
+       4 0 0 0 0 144 0
+       5 0 0 0 0 0 48
+Verified shapes and both cross visits in every length-five trace.

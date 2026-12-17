@@ -1,0 +1,6 @@
+physical 2 26 signatures=8 moves=4
+five gates ending with repetition 176
+physical 3 3122 signatures=43 moves=47
+physical 4 44550650 signatures=571 moves=1193
+verified 44550650 states, 445506500 projections, 133651944 proposed actions
+repetition-forced losses 55248, including 20448 nonconsecutive

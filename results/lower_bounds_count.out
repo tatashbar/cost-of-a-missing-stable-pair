@@ -1,0 +1,5 @@
+file=n10_pr1288.prefs n=10 complete_strict=yes traversal=1008 ideals=1008 rotations=43 stable_pairs=96 brute=None
+file=n11_pr1500.prefs n=11 complete_strict=yes traversal=1883 ideals=1883 rotations=53 stable_pairs=117 brute=None
+file=n13_pr190.prefs n=13 complete_strict=yes traversal=9836 ideals=9836 rotations=72 stable_pairs=158 brute=None
+file=n14_pr156.txt n=14 complete_strict=yes traversal=24992 ideals=24992 rotations=87 stable_pairs=188 brute=None
+file=n15_pr151.txt n=15 complete_strict=yes traversal=30362 ideals=30362 rotations=95 stable_pairs=205 brute=None

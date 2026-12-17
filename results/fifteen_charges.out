@@ -1,0 +1,60 @@
+n 8 width 4 rows 1 inequalities 0
+k 4 labels 0 words 1 split 0
+k 3 labels 2 words 2 split 0
+verified 8 4 250000 1000000
+n 9 width 4 rows 1 inequalities 0
+k 4 labels 1 words 1 split 0
+k 3 labels 3 words 6 split 0
+verified 9 4 333335 1000000
+n 10 width 5 rows 3 inequalities 1
+k 5 labels 0 words 1 split 0
+k 4 labels 2 words 2 split 0
+k 3 labels 4 words 220 split 0
+verified 10 5 800000 1000000
+n 11 width 5 rows 6 inequalities 8
+k 5 labels 1 words 1 split 0
+k 4 labels 3 words 6 split 0
+k 3 labels 5 words 154940 split 0
+verified 11 5 1111118 1000000
+n 12 width 6 rows 31 inequalities 169
+k 6 labels 0 words 1 split 0
+k 5 labels 2 words 2 split 0
+k 4 labels 4 words 220 split 0
+k 3 labels 6 words 196032 split 0
+verified 12 6 2171444 1000000
+n 13 width 6 rows 68 inequalities 443
+k 6 labels 1 words 1 split 0
+k 5 labels 3 words 6 split 0
+k 4 labels 5 words 154940 split 0
+k 3 labels 7 words 518358 split 0
+verified 13 6 2962016 1000000
+n 14 width 7 rows 109 inequalities 703
+k 7 labels 0 words 1 split 0
+k 6 labels 2 words 2 split 0
+k 5 labels 4 words 220 split 0
+k 4 labels 6 words 196032 split 0
+k 3 labels 8 words 2623400 split 0
+verified 14 7 5920592 1000000
+n 15 width 7 rows 173 inequalities 1192
+k 7 labels 1 words 1 split 0
+k 6 labels 3 words 6 split 0
+k 5 labels 5 words 154940 split 0
+k 4 labels 7 words 518358 split 0
+k 3 labels 9 words 86477213 split 0
+verified 15 7 834515 100000
+n 16 width 5 rows 42 inequalities 280
+n 16 width 6 rows 146 inequalities 1049
+n 16 width 7 rows 235 inequalities 1681
+n 16 width 8 rows 268 inequalities 1887
+k 0 labels 5 words 154940 split 0
+five-label summaries 913 unions 417241
+k 8 labels 0 words 1 split 0
+k 7 labels 2 words 2 split 0
+k 6 labels 4 words 220 split 0
+k 5 labels 6 words 196032 split 0
+k 4 labels 8 words 2623400 split 0
+k 3 labels 10 words 87682697 split 197889000
+verified 16 5 4770177 1000000
+verified 16 6 8898324 1000000
+verified 16 7 14006362 1000000
+verified 16 8 17560154 1000000

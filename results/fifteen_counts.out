@@ -1,0 +1,34 @@
+Histories on up to five labels 187833
+6 pair and triple caps 34 11 tail 0
+7 pair and triple caps 66 33 tail 0
+8 pair and triple caps 126 188 tail 47
+9 pair and triple caps 216 423 tail 141
+10 pair and triple caps 364 1101 tail 880
+11 pair and triple caps 573 2261 tail 2512
+n w slope 12 6 3 0 parameters (96, 10) (22, Fraction(-13, 165))
+maxima U,V 903 4245
+joint max (14432, 66, 903, 4245) first None below -
+n w slope 13 6 9/2 0 parameters (131, 10) (30, Fraction(15, 22))
+maxima U,V 1270 7306
+joint max (30295, 78, 1270, 7306) first None below -
+n w slope 14 7 97/16 0 parameters (116, 10) (24, Fraction(1763, 936))
+maxima U,V 1755 12290
+joint max (86901, 91, 1755, 12290) first None below -
+n w slope 15 7 81/10 0 parameters (143, 10) (36, Fraction(1324, 455))
+maxima U,V 2384 19983
+joint max (189234, 105, 2384, 19983) first None below -
+n w slope 16 5 193/20 149/4 parameters (214, 12) (64, Fraction(449, 90))
+maxima U,V 3153 30611
+joint max (179904, 120, 3153, 30611) first None below -
+n w slope 16 6 97/10 79/2 parameters (186, 11) (48, Fraction(1697, 315))
+maxima U,V 3167 31166
+joint max (311779, 120, 3167, 31166) first 83 below (192951, 82, 1979, 19285)
+n w slope 16 7 97/10 79/2 parameters (158, 11) (38, Fraction(1772, 315))
+maxima U,V 3181 31509
+joint max (476137, 120, 3181, 31509) first 63 below (195028, 62, 1353, 12902)
+n w slope 16 8 97/10 79/2 parameters (128, 10) (30, Fraction(1832, 315))
+maxima U,V 3196 31826
+joint max (594012, 120, 3196, 31826) first 54 below (193528, 53, 1080, 10366)
+population caps [1, 2, 3, 10, 18, 61, 121, 390, 817, 2391, 5402, 14432, 30295, 86901, 189234]
+split products [189234, 173802, 90885, 144320, 97236, 145851, 98857, 152100]
+sixteen widths 5 through 8 [179904, 311779, 476137, 594012]

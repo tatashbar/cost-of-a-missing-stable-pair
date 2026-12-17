@@ -1,0 +1,8 @@
+n 16 width 6 rows 146 inequalities 1049
+k 0 labels 5 words 154940 split 0
+five-label summaries 913 unions 417241
+k 6 labels 4 words 220 split 0
+k 5 labels 6 words 196032 split 0
+k 4 labels 8 words 2623400 split 0
+k 3 labels 10 words 87682697 split 197889000
+direct tests passed, max triple charge after credit 5552293829 <= 5552294327

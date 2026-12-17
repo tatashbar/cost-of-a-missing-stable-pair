@@ -1,0 +1,10 @@
+4 deficit 1 swaps 5 ideals 6 frontier size 1 number of frontiers 5
+8 deficit 1 swaps 27 ideals 168 frontier size 3 number of frontiers 45
+8 deficit 2 swaps 26 ideals 104 frontier size 2 number of frontiers 77
+16 deficit 1 swaps 119 ideals 123072 frontier size 7 number of frontiers 3105
+16 deficit 2 swaps 118 ideals 70452 frontier size 6 number of frontiers 5011
+16 deficit 3 swaps 117 ideals 43764 frontier size 5 number of frontiers 8647
+16 deficit 4 swaps 116 ideals 29856 frontier size 4 number of frontiers 16537
+32 all 8 deficits checked for partner visits
+64 all 16 deficits checked for partner visits
+128 all 32 deficits checked for partner visits

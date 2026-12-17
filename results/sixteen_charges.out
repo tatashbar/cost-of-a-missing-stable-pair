@@ -1,0 +1,20 @@
+n 16 width 6 rows 146 inequalities 1049
+n 16 width 7 rows 235 inequalities 1681
+n 16 width 8 rows 268 inequalities 1887
+n 16 width 6 rows 146 inequalities 1049
+n 16 width 7 rows 235 inequalities 1681
+n 16 width 8 rows 268 inequalities 1887
+k 0 labels 5 words 154940 split 0
+five-label summaries 913 unions 417241
+k 8 labels 0 words 1 split 0
+k 7 labels 2 words 2 split 0
+k 6 labels 4 words 220 split 0
+k 5 labels 6 words 196032 split 0
+k 4 labels 8 words 2623400 split 0
+k 3 labels 10 words 87682697 split 197889000
+verified 16 6 83873760 10000000 0
+verified 16 7 130438164 10000000 0
+verified 16 8 172584658 10000000 0
+verified 16 6 47637035 10000000 43231377
+verified 16 7 47626207 10000000 43309227
+verified 16 8 47414372 10000000 44928295

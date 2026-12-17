@@ -1,0 +1,6 @@
+physical 2 50 depth=2 signatures=8 moves=4
+five gates ending with repetition 240
+physical 3 8066 type1=240 depth=6 signatures=43 moves=49
+physical 4 75321170 depth=13 signatures=599 moves=1271
+verified 75321170 states, 753211700 projections, 225963504 proposed actions
+repetition-forced losses 76944, including 27360 nonconsecutive

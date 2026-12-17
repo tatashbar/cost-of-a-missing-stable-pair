@@ -1,0 +1,7 @@
+4 swaps 5 ideals 6 frontier size 1 number of frontiers 5
+8 swaps 27 ideals 168 frontier size 3 number of frontiers 45
+16 swaps 119 ideals 123072 frontier size 7 number of frontiers 3105
+32 swaps 495 ideals by recurrence 65703782400
+64 swaps 2015 ideals by recurrence 18722377635390541529088
+128 swaps 8127 ideals by recurrence 1520264885914136884620869705648536326223429632
+Limit lies between 0.62991597125 and 0.62991597127.
