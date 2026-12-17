@@ -1,0 +1,8 @@
+deletions next to the transfer: 48 histories, largest Z(H, Z) over all trees 43632
+bound: 248*268 + 268^2 + (43632 + 51824)/2 = 186016.0 < 190112
+four trees with a common top split: 261 of 6561 choices have L > 190112
+L 195472 smallest N_u 5360 L - 190112 5360 choices 9
+L 191720 smallest N_u 5080 L - 190112 1608 choices 144
+L 190648 smallest N_u 5000 L - 190112 536 choices 36
+L 190648 smallest N_u 4824 L - 190112 536 choices 72
+N_u = 5360 for coinciding trees and N_u >= L - 190112 whenever L > 190112

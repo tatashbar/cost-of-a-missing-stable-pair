@@ -1,0 +1,14 @@
+profiles read 4920, csv rows 4920
+lists not permutations 0, mismatches with the claimed counts and the csv 0
+distinct canonical forms 4920, repeated 0
+count 268: classes 6 normalized 40320 labeled 1625702400
+count 254: classes 32 normalized 322560 labeled 13005619200
+count 250: classes 34 normalized 262080 labeled 10567065600
+count 248: classes 4848 normalized 186197760 labeled 7507493683200
+total: classes 4920 normalized 186822720 labeled 7532692070400
+count 268 stable pairs 64: classes 6 normalized 40320
+count 254 stable pairs 64: classes 32 normalized 322560
+count 250 stable pairs 64: classes 34 normalized 262080
+count 248 stable pairs 64: classes 64 normalized 725760
+count 248 stable pairs 62: classes 4784 normalized 185472000
+catalogue verified

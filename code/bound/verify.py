@@ -1,134 +1,162 @@
-"""Exact certificate. Run with Python 3.10+ alongside weights.txt and linkcheck.py."""
-from fractions import Fraction as Q
-from itertools import accumulate
-from pathlib import Path
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # lets python -I find the modules next to this file
-from linkcheck import check, lo, hi
-
-if not __debug__:
-    raise RuntimeError("Run without -O so assertions are enabled.")
-
-base = Q("2.5268651")
-unit, grid = 10**15, 10**25
-lines = Path(__file__).with_name('weights.txt').read_text().splitlines()
-V, lam, C = [Q(int(x),unit) for x in lines[1].split()[1:]]
-h,g,b,r,k = ([Q(0)] for _ in range(5))
-for i,line in enumerate(lines[3:],1):
-    row = list(map(int,line.split()))
-    assert len(row)==6 and row[0]==i
-    for z,x in zip((h,g,b,r),row[1:5]):
-        z.append(Q(x,unit))
-    k.append(row[-1])
-N = len(h)-1
-M = 4*N
-rho, delta, tau = Q('.414'), Q('.23'), Q('.07')
-e2, e3, e4 = Q('.0984'), Q('.120'), Q('.133')
-for i in range(N+1,M+1):
-    h.append(C/(i*(i-1)))
-    g.append(h[i]/2)
-    b.append((rho*i-delta)*h[i])
-H = list(accumulate((i+1)*h[i]+b[i] for i in range(M+1)))
-G = list(accumulate(g))
-def R(i,s):
-    return r[i]*max(0,s-k[i]) if i<=N else 0
-
+"""Exact upper-bound certificate. Run python3 verify.py with assertions enabled."""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling modules
+from account import (Q,h,g,b,r,k,G,H,K,D,N,M,V,C,unit,mu,nu,big,phi,R,credit,
+                     need,role,top,accumulate,five,double)
+from linkcheck import lo,hi,check
+if not __debug__: raise RuntimeError("Run without -O.")
+base=Q('2.504227622')
+# numerical comparisons used in the text of Section 13
+assert Q('0.133')+Q('0.01575')<Q('0.20265')  # payment for a double link or an assigned output
+assert Q('1.19')+1/(1+Q('1.19'))<Q('1.69')<Q('0.656')/Q('0.344')  # w+1/(1+w) increases for w>0
+grid=10**25
 def lower(x):
-    # floor Horner for exp(x/32) then square five times, scaled by grid
+    # Lower bound on grid * exp(x/unit), for nonnegative x.
     assert x>=0
-    t = x.numerator*grid//(32*x.denominator)
-    y = grid
-    for j in range(24,0,-1):
-        y = grid + y*t//(grid*j)
-    for _ in range(5):
-        y = y*y//grid
-    return y
-
-def pays(x,z,w=0):
-    # L(x) + optional L(2 h_w) <= z
-    a = lower(x)
-    left, right = (a-grid)*lower(z), a*grid
-    if w:
-        left *= E[w]-grid
-        right *= E[w]
+    t=x.numerator*grid//(x.denominator*unit*32)
+    val=grid
+    for j in range(24,0,-1):val=grid+val*t//(grid*j)
+    for _ in range(5):val=val*val//grid
+    return val
+def pays(x,z,a=0):
+    # L(x) + optional L(2 h_a) <= z in scaled input units.
+    w=lower(x)
+    left,right=(w-grid)*lower(z),w*grid
+    if a:left*=ex[a]-grid;right*=ex[a]
     return left>right
 
-def difference(x,y,v):
-    # L(x)-L(y) > v
-    return (1-hi(-y)) > (1-lo(-x))*hi(v)
-
-E = list(map(lower,(2*x for x in h)))
 check()
-assert N>=20 and C>0 and Q('.133')<=lam<=Q('.165') and 0<=V<=Q('.065')
-assert Q('.34657')<=h[1]<=Q('.34658') and E[1]>2*grid
-assert Q('.145')<=h[2]<=Q('.1463') and h[3]<=Q('.094') and h[4]<=Q('.062')
-assert g[1]==g[2]==b[1]==b[2]==b[3]==0 and g[3]>=e4-e3
-assert all(0<h[i+1]<=h[i] and 0<=g[i]<=h[i] and b[i]>=0 and r[i]>=0
-           and k[i]>=4 and (i<3 or g[i]>=g[i+1]) for i in range(1,N+1))
-assert (1-hi(-h[1]-h[2]))**2*lo(-Q('.16'))>(1-lo(-2*h[1]))*(1-lo(-2*h[2]))
-assert pays(2*h[1]+h[2],3*h[1]-h[2]-e2)
-assert pays(h[1],4*h[1])
-assert 4*h[1]>=2*h[1]+V+lam and 2*h[1]>=h[2]+2*lam+V
-assert h[1]>=h[2]+lam and h[2]>=V
-assert difference(2*h[2],7*h[2]/3,2*lam+h[2]-h[1])
-x = Q('.18')
-assert (Q('1.825')-3*Q('2.45')*x*x)**2 < 4*Q('4.41')*(Q('.175')-2*Q('2.45')*x**3)
-assert (1-h[3]**2)**2 > Q('.98')
-print('Small constants, signs and monotonicity through the junction passed.')
+ex=[lower(2*x) for x in h]
+m=10**12
+import checkfive
+checkfive.check(five)
+assert K==9 and D==39 and N==196 and C==1418*m
+assert double==20265*10**10 and h[1]-h[2]>=double and h[3]<=8891*10**10
+assert 2*top<=V<=75*m and 346570*m<=1000*h[1]<=346580*m and ex[1]>2*grid
+assert 1439*m<=10*h[2]<=1445*m and h[3]<=94*m and h[4]<=62*m
+assert pays(2*h[2],2*h[1]+4*h[2]+117*m)
+a,c=Q(h[1],unit),Q(h[2],unit)
+assert (1-hi(-a-c))**2*lo(-Q('.16'))>(1-lo(-2*a))*(1-lo(-2*c))
+assert g[1]==g[2]==b[1]==b[2]==b[3]==0
+for i in range(1,N+1):
+    assert h[i]>=h[i+1]>0 and 0<=g[i]<=h[i] and b[i]>=0 and r[i]>=0
+    assert (i<3 or g[i]>=g[i+1]) and (i<2 or 5*h[i]<=9*h[i+1])
+    assert k[i]>=4 and (i>5 or k[i]>=K+1) and k[i]<=2*N+2
+    assert 2*(h[i]-g[i]-r[i])>=g[N+1]
+    assert 0<=mu[i]<=g[i] and 0<=nu[i]<=g[i-1] and big[i]>=0
+assert mu[K]==g[K] and nu[K+1]==g[K] and 5*(N+2)<=9*N
+assert role('I',2)==117*m
+assert hi(Q('.34658'))<Q('1.5') and Q('1.5')*Q('.2926')<1
+assert hi(Q('.42158'))<Q('1.525') and lo(-Q('.42158'))>Q('.656')
+assert lo(-Q('.1463'))>Q('.863') and Q('.525')*Q('.137')<Q('.075') and Q('.525')*Q('1.8')<1
+assert lo(-Q('.2926'))>Q('.7463') and lo(-Q('.49288'))>Q('.60')
+assert Q('.7463')*Q('.60')>Q('.447') and Q('.7463')**2*(1+Q('.7463'))/2>Q('.447')
+assert hi(Q('.532'))<Q('1.703')<2*Q('.447')*Q('.656')/Q('.344')
+print('Link, second-event, sign and junction checks passed.')
 
-pairs = 0
-for s in range(5,2*N+3):
-    T = G[s-3]
-    B = G[s//2-1]+G[(s+1)//2-1]
-    D = max(B,T,G[s-2]-V)
+# The state holds the type and the multiset of arrival indices of unmet labels.
+def types(q,i,s):
+    if i==1:return ['A'] if s==2 else ['C','T'] if s==3 else ['O']
+    if i==2 and q=='A':return ['P' if s==3 else 'F' if s==4 else 'S']
+    if i==3 and q=='F':return ['L' if s>=5 else 'D']
+    return [q]
+for s in range(5,K+1):
+    for u in range(1,s):
+        for v in range(1,s+1-u):assert phi[s,u]+phi[s,v]<=0
+states={('-',()):0}
+edges=stops=exits=0
+for i in range(1,K+1):
+    new={}
+    for (q,w),old in states.items():
+        p=i+len(w)
+        for z in types(q,i,K+1):
+            for d in range(i,K+1):
+                prev=R(i-1,p) if i==d else 0
+                assert old+big[i]>=need(z,d)+prev,('exit',i,q,w,z,d)
+                exits+=1
+        for s in range(max(p,i+1),K+1):
+            if q=='C' and i==2 and s==3:continue
+            pool=w+(i,)*(s-p)
+            for u in set(pool):
+                rest=list(pool);rest.remove(u)
+                val=old+(V if q=='C' and i==2 and s==4 else 0)
+                if s>=5:
+                    val+=(s-max(4,i+1))*(h[i]-g[i])+G[i-1]-G[u-1]-b[i]+phi[s,u]
+                    if q=='F' and i==3 and s==5:val+=top
+                if s==5:
+                    assert (q,i,w,u) in five,('five-label key missing',q,i,w,u)
+                    val+=five[q,i,w,u]
+                for z in types(q,i,s):
+                    state=z,tuple(rest)
+                    new[state]=min(new.get(state,val),val)
+                    edges+=1
+    for (z,w),val in new.items():
+        s=i+len(w)+1
+        refund=sum(G[i]-G[u-1]-mu[i]-(nu[i] if u<i else 0) for u in w)
+        cost=need(z,i)+R(i,s)+R(i-1,s-w.count(i))
+        assert val+refund>=cost,('stop',z,i,w,val+refund-cost)
+        stops+=1
+    states=new
+print('Prefix checks passed.',edges,'transitions,',stops,'stops,',exits,'exits.')
+
+count=0
+for s in range(K+1,2*N+3):
+    q=max(G[s//2-1]+G[(s+1)//2-1],G[s-2])
     for i in range(1,min(N+1,s)):
-        U = (s-max(4,i+1))*(h[i]-g[i])+G[i-1]-b[i]-R(i,s)
-        fee = (s-3)*V+lam if i==1 else 2*V if i==2 else 0
-        assert U>=D/2+fee,(i,s,'regular')
-        if i in (2,3):
-            assert U >= (e4 if i==2 else lam-e4)+max(0,T-D/2),(i,s,'initial')
-        pairs += 1
-assert all(h[i]-g[i]-r[i]-(V if i==1 else 0)>=g[N+1]/2 for i in range(1,N+1))
-assert rho*(N+1)>2*delta and G[N]>=2*b[N+1]+C/(2*N) and g[N]>=h[2*N+1]
+        assert 2*((s-max(4,i+1))*(h[i]-g[i])+G[i-1]-b[i]-R(i,s)-big[i])>=q,(i,s)
+        count+=1
+rho,delta=Q('.414'),Q('.23')
+assert rho*(N+1)>2*delta and G[N]>=2*b[N+1]+Q(C,2*N) and g[N]>=h[2*N+1]
 assert (1+rho)**2<2 and (1+rho)*(1+2*delta)>2
 assert 2*N*(N-1)>=((1+rho)*N-Q('.5')-delta)**2
 for i in range(N+1,2*N+1):
     for j in range(3,N+1):
         assert (2*j-i-1)*h[i]/2+G[i-1]-G[j-1]>=b[i],(i,j)
-print('Support comparisons:',pairs,' Tail balance comparisons:',N*(N-2))
+assert (1+rho)*C>=2*unit and (1-delta)*C*N>=2*unit
+print('Support checks passed.',count,'large support rows and',N*(N-2),'tail rows.')
 
-assert (1+rho)*C>=2+tau and (1-delta)*C*N>=2+tau*(N+2) and (1-delta)*C>tau
-for d in range(2,N+2):
-    assert pays(2*h[d],H[d]+h[2]+(e2 if d==2 else lam)),d
-assert pays(2*h[N+1],H[N+1]+h[2]-lam-V)
-assert Q(386,7)**7*Q(200,193)**200 > hi(Q('.1759'))**200
-assert pays(2*h[N+1],2*H[N+1]+h[1]+h[2]+Q('.1759')-Q('.693148'),N+1)
-assert lower(Q('.693148'))>2*grid
-print('Degree and infinite tail conditions passed.')
+for i in range(2,N+2):
+    assert pays(2*h[i],H[i]+h[2]+role('I',i)),('initial',i)
+    for q,z in [('P',379),('C',360),('O',560)]:
+        assert pays(2*h[i],H[i]+role(q,i)+z*m),(q,i)
+    assert role('C',i)>=-190*m
+assert h[1]-h[2]>=190*m and 2*h[1]+h[2]-h[3]>=739*m
+assert 2*h[1]+h[2]>=560*m+double and 4*h[1]-V>=2*h[1]+double
+assert 1-hi(-3*c)>(1-lo(-2*c))*hi(Q(560*m-h[1],unit))
+# One or two stopping children.
+stop=3*h[1]-h[2]-117*m+role('P',2)
+assert pays(2*h[1]+h[2],stop)
+# Extra comparisons for the child payments at second support four.
+assert V<=75*m and h[1]-h[2]>=200*m
+assert hi(Q('.34658')/2)<Q('1.19') and Q('1.69')<Q('.656')/Q('.344')
+assert lo(-Q('.59058'))>Q(6,11) and lo(-Q('.289'))>Q('.749')
+assert hi(Q('.15'))<Q(6,5)
+for count in (1,2):
+    assert hi(Q('.075')*count)-1<Q('.749')*(1-hi(-Q('.125')*count))
+    assert Q(5,6)*(hi(Q('.1125')*count)-1)<Q('.749')*(1-hi(-Q('.20')*count))
+mixed=stop+H[2]+h[1]+h[2]+role('C',2)-379*m-2*V
+assert pays(h[1]+h[2]+h[4],Q(mixed,2))
+assert pays(h[1]+h[2],Q(mixed+130*m,2))
+assert H[4]-190*m>=H[3] and role('C',3)>=0
+assert pays(h[1]+Q(h[2],2),Q(stop+H[3]+h[1]+h[2]-379*m-2*V,2))
 
-def credit(t,y):
-    value = R(t,y)+R(t-1,y-1)+g[t]*max(0,y-t-1)+g[t-1]*max(0,y-t-2)
-    if t==2 and y>=5:
-        value += V*(1+int(y>=6))
-    if t==3 and y>=5:
-        value -= e4-e3
-    return value
-
-cases = 0
+j=N+1
+assert pays(2*h[j],H[j]+h[2]+role('O',j))
+assert pays(2*h[j],2*H[j]+h[2]-h[j]+role('C',j)+role('P',j),j)
+print('Degree and infinite continuation checks passed.')
+pairs=0
 for t in range(2,N+1):
-    for a in range(t+1,M+1):
-        c = h[t]
-        x = c if a==M else c+h[a-1]+Q('1.825')*h[a]
-        assert pays(x,H[a]+H[t]+h[1]+h[2]+credit(t,a),a),('parent',a,t)
-        for j in (2,3):
-            x = c if a==M else c+sum(h[a-j+1:a+1])
-            assert pays(x,H[t]+2*h[1]+h[2]+credit(t,a-j+2)-lam-V),('singleton',t,a,j)
-        cases += 1
-print('Parent comparisons:',cases,' Singleton comparisons:',2*cases)
-W = list(accumulate(h[:N+1]))
+    for y in range(t+1,M+1):
+        x=h[t] if y==M else h[t]+h[y-1]
+        z=H[t]+2*h[1]+h[2]+credit(t,y)
+        assert pays(x,z+role('O',t)),('singleton',t,y)
+        assert pays(x,z+role('C',t)+H[y]+role('P',y)-h[y],y),('parent',t,y)
+        pairs+=1
+print('Parent and singleton checks passed for',pairs,'pairs each.')
+W=list(accumulate(h[:N+1]))
 for d,n,J in ((1,2,2),(2,4,7),(3,4,10),(7,8,268),(15,16,195472)):
     assert lower(n*W[d])>=grid*J
-S = W[N]+C/N
-assert lower(S)>grid*Q('2.2801') and base*lo(-S)>1 and base<Q('2.575')
-print('All six necessary conditions passed.')
-print('N =',N,' M =',M,' W(infinity) =',S)
-print('Exponential strictly below',base,'(exact rational). All checks passed.')
+S=Q(W[N],unit)+Q(C,N*unit)
+assert lower(S*unit)>grid*Q('2.2801') and base*lo(-S)>1 and base<Q('2.5268651')
+print('Five necessary conditions and the base comparison passed.')
+print('N =',N,'K =',K,'D =',D,'W(infinity) =',S)
+print('exp(W(infinity)) <',base,'by rational comparison. All checks passed.')

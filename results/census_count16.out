@@ -1,0 +1,5 @@
+n 16 stable 195472 stable_pairs 256
+n 16 stable 191720 stable_pairs 256
+n 16 stable 190648 stable_pairs 256
+n 16 stable 190112 stable_pairs 256
+n 16 stable 190112 stable_pairs 254 miss(0,0) miss(1,1)

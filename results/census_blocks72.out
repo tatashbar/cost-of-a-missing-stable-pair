@@ -1,0 +1,8 @@
+count, antichains by size, splits, multiplicities of the four crossing pairings, tree equality forwards, backwards: classes
+268 (1, 28, 114, 100, 25) True (4,) True True 6
+254 (1, 28, 110, 94, 21) True (3, 1) True True 32
+250 (1, 28, 110, 92, 19) True (2, 2) True True 20
+250 (1, 28, 106, 92, 23) True (2, 2) True True 10
+250 (1, 28, 106, 92, 23) False None False False 4
+classes 72 ; every class with tree equality in some orientation splits;
+the classes with 268 are recursive with coinciding pairings, and their equality trees are the trees of the split

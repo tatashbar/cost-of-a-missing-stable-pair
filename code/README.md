@@ -20,20 +20,20 @@ Run from the top folder, for example `python3 -I code/xor_family.py` (on Windows
 | `order4.py` | 1 s | `order4.out` | all histories on four men: H_4 = 8, M_4 = 10 (Section 3) |
 | `xor_family.py` | 3 min | `xor_family.out` | Lemma 8 (frequencies) and Proposition 9 (I_n - D_n, two missing pairs) at n = 2, 4, 8, 16, from the definition of stability |
 | `full250.py` | 3 min | `full250.out` | Section 4.5: the full-support profiles with 250 (n = 8) and 190,648 (n = 16) stable matchings, all pairs stable |
-| `onelist_check.py` | 6 min | `onelist_check.out` | Corollary 30 for all 23 changed lists of man 0 at order four and all 40,319 at order eight |
-| `window_base.py` | 1 min | `window_base.out` | the base of Theorem 3 (Appendix B): frequencies, first lower blockers, first moves at n = 2, 4, 8, 16 and the exact base inequalities of Lemma 29 |
-| `window_check.py` | 25 min | `window_check.out` | the same numbers at n = 4, 8, 16 from the definitions of admissible and open matchings, Lemma 27 (open count), 2P_n - I_n = R_n and the inequalities of Section 9 at n = 8, 16 |
-| `width_check.py` | 1 s | `width_check.out` | the exact arithmetic of Corollary 50 |
-| `width16.py` | 1 min | `width16.out` | C(5) = 8, C(6) = 16, C(7) = 27 and the bound 180,481 of Proposition 58 |
-| `separated_check.py` | 2 min | `separated_check.out` | random tests of Theorem 73 at orders four and eight |
-| `bound/verify.py` | 2.5 min | `bound_verify.out` | Theorem 2: exact rational checks of all finite comparisons of Section 13 for the table `bound/weights.txt` (282 weights; 277,066 parent and 554,132 singleton comparisons, W(infinity) = 43568033752105859/47000000000000000), with the link inequalities of Proposition 67 from `bound/linkcheck.py` (all 21 pairs of output types) |
-| `bound/few16.py` | 1 s | `bound_few16.out` | Corollary 71: at sixteen couples at most 192,099 stable matchings with at most 142 stable pairs (129,786 with at most 123; 195,834 at 143) |
-| `bound/histories.py` | 1 min | `bound_histories.out` | tests of the lemmas of Section 13 on all histories through four couples, random and Irving-Leather histories (illustration only) |
-| `bound/fixed.py` | 8 s | `bound_fixed.out` | the limit 2.5268650 of the conditions of Section 13 with their thresholds (`fixed-rows.txt`) |
-| `bound/limit.py` | 6 s | `bound_limit.out` | the limit 2.503894 of the selected conditions (1,288 nonnegative multipliers, `multipliers.txt`) |
-| `round_check.py` | 1 s | `round_check.out` | Theorem 38: the window bounds, the period inequalities and I_n - L_n for n <= 256, and the numbers in the proof of Theorem 40 |
-| `support.py` | 3 s | `support.out` | Theorem 44 at orders three and four (46,656 and 331,776 cases; illustration only) |
-| `check_ends.py` | 1 s | - | `python3 -I code/check_ends.py results/msvc/ends.out`: the saved output of `ends.cpp` gives the seven table bounds of Theorem 76 |
+| `onelist_check.py` | 6 min | `onelist_check.out` | Corollary 31 for all 23 changed lists of man 0 at order four and all 40,319 at order eight |
+| `window_base.py` | 1 min | `window_base.out` | the base of Theorem 3 (Appendix B): frequencies, first lower blockers, first moves at n = 2, 4, 8, 16 and the exact base inequalities of Lemma 30 |
+| `window_check.py` | 25 min | `window_check.out` | the same numbers at n = 4, 8, 16 from the definitions of admissible and open matchings, Lemma 28 (open count), 2P_n - I_n = R_n and the inequalities of Section 9 at n = 8, 16 |
+| `width_check.py` | 1 s | `width_check.out` | the exact arithmetic of Corollary 51 |
+| `width16.py` | 1 min | `width16.out` | C(5) = 8, C(6) = 16, C(7) = 27 and the bound 180,481 of Proposition 61 |
+| `separated_check.py` | 2 min | `separated_check.out` | random tests of Theorem 78 at orders four and eight |
+| `bound/verify.py` | 1 min | `bound_verify.out` | Theorem 2: exact rational checks of all finite comparisons of Section 13 for the tables `weights.txt` (196 weights), `accounts.txt` and `five.txt`, with `account.py` and `envelope.py`: 133,575 parent and 133,575 singleton comparisons, W(infinity) = 44981037256659379/49000000000000000; the link inequalities of Proposition 70 (`linkcheck.py`: 20 pairs of output types and 5 with a flat neighbour); the five-label transfers of Lemma 73 (`checkfive.py`: 517,320 histories, 51 keys, 8,442 multisets) |
+| `bound/few16.py` | 1 s | `bound_few16.out` | Corollary 76: at sixteen couples at most 192,718 stable matchings with at most 148 stable pairs (118,020 with at most 123) |
+| `bound/chain_histories.py` | 1.5 min | `bound_histories.out` | tests of the lemmas and payments of Section 13 in both directions (illustration only) |
+| `bound/primal.py` | 1 min | `bound_primal.out` | the tables meet the constraints of the fixed search (upper end 2.504227622) |
+| `bound/dual/dual.py` | 3 s | `bound_dual.out` | the lower end 2.504227590 of the fixed search |
+| `round_check.py` | 1 s | `round_check.out` | Theorem 39: the window bounds, the period inequalities and I_n - L_n for n <= 256, and the numbers in the proof of Theorem 41 |
+| `support.py` | 3 s | `support.out` | Theorem 45 at orders three and four (46,656 and 331,776 cases; illustration only) |
+| `check_ends.py` | 1 s | - | `python3 -I code/check_ends.py results/msvc/ends.out`: the saved output of `ends.cpp` gives the seven table bounds of Theorem 81 |
 
 ## C++ programs
 
@@ -46,14 +46,14 @@ header `code/bits/stdc++.h` (both only map GCC names to standard ones), then run
 | `all.cpp` | 7 min | `all_cpp.out` | Algorithm 1 with the rule of Lemma 15: keys, records, transitions and the bound U_t for t = 0, ..., 56 (Lemma 18) |
 | `verify.cpp` | 1 min | `verify_cpp.out`, `verify_cpp.log` (standard error) | the same table with the rule of Appendix A |
 | `check_layers.cpp` | 3 min | `check_layers.out` | the layer generator of `all.cpp` against all 1,617,728 labeled layers (Lemma 16) |
-| `split16.cpp` | 17 min | `split16.out` | Lemma 75 (weighted comparison); last line `weighted bound verified` |
-| `ends.cpp` | 1 min | `ends.out` | the table in the proof of Theorem 76 |
-| `high.cpp` | 6 min | `high.out` | Theorem 21: from the tables of `split16.cpp` (included), all words of cost 56 with more than 248 ideals: 1,807 words (250: 1,483; 252: 96; 254: 216; 268: 12), of which 87 are genuine (250: 51; 254: 24; 268: 12); last line `high-count classification verified`; the columns `ordinary` and `dominated` give Lemma 165 (an ordinary tree with equality for 27 + 24 + 12 genuine words, and for the other 24 words with 250 ideals a dominating tree whose loss is asserted to be at least 5,040). Run with g++ and with Microsoft C++; the outputs agree |
+| `split16.cpp` | 17 min | `split16.out` | Lemma 80 (weighted comparison); last line `weighted bound verified` |
+| `ends.cpp` | 1 min | `ends.out` | the table in the proof of Theorem 81 |
+| `high.cpp` | 6 min | `high.out` | Theorem 21: from the tables of `split16.cpp` (included), all words of cost 56 with more than 248 ideals: 1,807 words (250: 1,483; 252: 96; 254: 216; 268: 12), of which 87 are genuine (250: 51; 254: 24; 268: 12); last line `high-count classification verified`; the columns `ordinary` and `dominated` give Lemma 170 (an ordinary tree with equality for 27 + 24 + 12 genuine words, and for the other 24 words with 250 ideals a dominating tree whose loss is asserted to be at least 5,040). Run with g++ and with Microsoft C++; the outputs agree |
 | `spectrum_check.cpp` | 41 + 51 min | `spectrum_check_0.out`, `spectrum_check_1.out` | Theorem 21, separate check written without the tables of the other programs: `spectrum_check 249 0 2` and `spectrum_check 249 1 2` search the two halves of the 1,134 keys at cost 56 whose bound is at least 249 and find 51 + 24 + 12 genuine words with 250, 254 and 268 ideals. With a fourth argument, the terminal cost: `spectrum_check 248 0 2 55` and `spectrum_check 248 1 2 55` (about 18 min each, outputs `spectrum_check_cost55_0.out`, `spectrum_check_cost55_1.out`) find no genuine history of cost 55 with at least 248 ideals (Corollary 22). It uses Microsoft intrinsics; build with `cl /nologo /std:c++20 /O2 /EHsc spectrum_check.cpp /link /STACK:268435456` |
-| `incident.cpp` | 1 s | `incident.out` | built with `code\build.bat incident`: Theorem 43 on all eligible two-sided profiles of order four (728,576 + 606,050 profiles; illustration only) |
-| `gap.cpp` | 4 min | `gap.out` | the table in the proof of Theorem 78; `interior positions verified` |
+| `incident.cpp` | 1 s | `incident.out` | built with `code\build.bat incident`: Theorem 44 on all eligible two-sided profiles of order four (728,576 + 606,050 profiles; illustration only) |
+| `gap.cpp` | 4 min | `gap.out` | the table in the proof of Theorem 83; `interior positions verified` |
 
-## Upper bounds at fifteen and sixteen couples (Theorems 51 and 55, Corollaries 52 and 56, Appendix E)
+## Upper bounds at fifteen and sixteen couples (Theorems 52 and 56, Corollaries 53 and 57, Appendix E)
 
 The C++ programs read their certificate tables from their own folder (`fifteen/prices` for `verify_fifteen.cpp`), so
 they are run from that folder. They use only the standard library and GCC built-ins (mapped by `code/compat.h`) and
@@ -66,23 +66,23 @@ The Python programs use exact integer and rational arithmetic: for example `py -
 
 | Program | Time | Output | What it gives |
 |---|---|---|---|
-| `sixteen/bounds/strengthen.py` | 15 s | `sixteen_strengthen.out` (standard error), `sixteen/bounds/caps.csv` (standard output) | the pair and triple caps U_m, V_m at sixteen couples for widths 6, 7, 8 and m = 0, ..., 120 (Sections E.5, E.6: `paircap.py` with `counts.py`, `edge.py` and the cumulative bounds of Lemma 108 in `reserve.py`; `cross.py` with the 44, 45 and 45 witnesses of `cross.json`, and the tail reserves of Lemmas 110 to 112 in `active.py`); the check on four men of Lemma 105 (48 genuine histories of six swaps, function `four_men`); the refined values 317, 283, 288 of Section E.4; maxima (3,118; 29,837), (3,128; 30,069), (3,133; 30,188) at m = 120 |
-| `eightcuts/verify_density.cpp` | 5 min | `density.out` | Proposition 142: the five certificates `w700.txt`, `w1500.txt`, `w1790.txt`, `w2100.txt`, `w2400.txt` with the group charges `groups700.txt`, ... (first line 16, 8, 4, A, B, L, 6, lambda); for each, 641 rows and 24,136 inequalities (iii) and the line `verified 16 8 A 10000000 L`; the coverage counts of Appendix E.9 (154,940 five-label words, 913 summaries, 417,241 unions, 87,682,697 words and 197,889,000 split branches at ten labels) |
-| `eightcuts/gates.py` | 1 min | `eightcuts_gates.out` | Lemmas 145 and 146: the searches on three and four slots (function `possible`) and the maxima 2, 8 and 20 of the row inequalities (function `price`); the value 2,297 of Lemma 147 |
-| `eightcuts/bound.py` | 1 s | `eightcuts_bound.out` | Proposition 151: the bound max(1 + 31z, 1 + 34z - 118) through sibling blocks, at most 1,753 for z <= 55 |
-| `sixteen/complete/check.py` | 20 s | `sixteen_complete.out` | Lemma 113: the caps for complete histories with 117 to 120 events, (3,038; 29,300), (3,057; 29,554), (3,078; 29,751), (3,097; 29,876), by the rank-flow certificate `prices.json`, `dual.json` |
-| `eightcuts/verify_general.cpp` | 4 min | `eightcuts_general.out` | Proposition 144, first inequality: certificate `w1112.txt` with `groups1112.txt` (last line `1112 verified 16 8 127269807 10000000 264443202`) |
-| `eightcuts/verify_swaps.cpp` | 4 min | `eightcuts_swaps.out` | Proposition 144, second inequality (histories of swaps): certificate `w1631.txt` with `groups1631.txt` |
-| `eightcuts/combine.py` | 10 s | `eightcuts_combine.out` | the function cut of Proposition 152 (cut(25) = 776, cut(28) = 869, cut(55) = 1,753) with the seven certificates and the caps of Lemma 113, and the bound for every number of events, in exact integer arithmetic: 1 + 120 + 3,097 + 29,876 + 424,930 = 458,024 at m = 120 with the swap certificate (Theorem 51), above the bound 203,329 of Theorem 153; 192,900 for width eight and at most 64 events; at 65 events at least 796 full cuts, 26 gates and 60 events in full cuts (Theorem 55) |
-| `covered/check.py` | 1 s | `covered_check.out` | Theorem 153 and Lemmas 154 to 157: the values of the bound at 56 gates by the number of blocks of length one (195,472 to 203,329), the slopes 3,864 and 3,360, and the Irving-Leather history (195,472 ideals) |
-| `covered/short_binary.py` | 1 s | `covered_short_binary.out` | the statement S1 used in Lemma 154: three slots carry at most four gates |
+| `sixteen/bounds/strengthen.py` | 15 s | `sixteen_strengthen.out` (standard error), `sixteen/bounds/caps.csv` (standard output) | the pair and triple caps U_m, V_m at sixteen couples for widths 6, 7, 8 and m = 0, ..., 120 (Sections E.5, E.6: `paircap.py` with `counts.py`, `edge.py` and the cumulative bounds of Lemma 113 in `reserve.py`; `cross.py` with the 44, 45 and 45 witnesses of `cross.json`, and the tail reserves of Lemmas 115 to 117 in `active.py`); the check on four men of Lemma 110 (48 genuine histories of six swaps, function `four_men`); the refined values 317, 283, 288 of Section E.4; maxima (3,118; 29,837), (3,128; 30,069), (3,133; 30,188) at m = 120 |
+| `eightcuts/verify_density.cpp` | 5 min | `density.out` | Proposition 147: the five certificates `w700.txt`, `w1500.txt`, `w1790.txt`, `w2100.txt`, `w2400.txt` with the group charges `groups700.txt`, ... (first line 16, 8, 4, A, B, L, 6, lambda); for each, 641 rows and 24,136 inequalities (iii) and the line `verified 16 8 A 10000000 L`; the coverage counts of Appendix E.9 (154,940 five-label words, 913 summaries, 417,241 unions, 87,682,697 words and 197,889,000 split branches at ten labels) |
+| `eightcuts/gates.py` | 1 min | `eightcuts_gates.out` | Lemmas 150 and 151: the searches on three and four slots (function `possible`) and the maxima 2, 8 and 20 of the row inequalities (function `price`); the value 2,297 of Lemma 152 |
+| `eightcuts/bound.py` | 1 s | `eightcuts_bound.out` | Proposition 156: the bound max(1 + 31z, 1 + 34z - 118) through sibling blocks, at most 1,753 for z <= 55 |
+| `sixteen/complete/check.py` | 20 s | `sixteen_complete.out` | Lemma 118: the caps for complete histories with 117 to 120 events, (3,038; 29,300), (3,057; 29,554), (3,078; 29,751), (3,097; 29,876), by the rank-flow certificate `prices.json`, `dual.json` |
+| `eightcuts/verify_general.cpp` | 4 min | `eightcuts_general.out` | Proposition 149, first inequality: certificate `w1112.txt` with `groups1112.txt` (last line `1112 verified 16 8 127269807 10000000 264443202`) |
+| `eightcuts/verify_swaps.cpp` | 4 min | `eightcuts_swaps.out` | Proposition 149, second inequality (histories of swaps): certificate `w1631.txt` with `groups1631.txt` |
+| `eightcuts/combine.py` | 10 s | `eightcuts_combine.out` | the function cut of Proposition 157 (cut(25) = 776, cut(28) = 869, cut(55) = 1,753) with the seven certificates and the caps of Lemma 118, and the bound for every number of events, in exact integer arithmetic: 1 + 120 + 3,097 + 29,876 + 424,930 = 458,024 at m = 120 with the swap certificate (Theorem 52), above the bound 203,329 of Theorem 158; 192,900 for width eight and at most 64 events; at 65 events at least 796 full cuts, 26 gates and 60 events in full cuts (Theorem 56) |
+| `covered/check.py` | 1 s | `covered_check.out` | Theorem 158 and Lemmas 159 to 162: the values of the bound at 56 gates by the number of blocks of length one (195,472 to 203,329), the slopes 3,864 and 3,360, and the Irving-Leather history (195,472 ideals) |
+| `covered/short_binary.py` | 1 s | `covered_short_binary.out` | the statement S1 used in Lemma 159: three slots carry at most four gates |
 | `fifteen/verify_fifteen.cpp` | 6 min for n = 8, ..., 16 | `fifteen_charges.out` | conditions (R1)-(R3) without group charges for the certificates `prices/n8w4.txt`, ..., `n15w7.txt` (the ratios lambda_n of Table 8; the largest search, 86,477,213 words, is at n = 15). The rows for n = 16 (`n16w5.txt` to `n16w8.txt`) are not used in the paper. |
-| `fifteen/bounds/counts.py` | 1 min | `fifteen_counts.out` | the caps of Table 8 (line `population caps`: 1, 2, 3, 10, 18, 61, 121, 390, 817, 2,391, 5,402, 14,432, 30,295, 86,901, 189,234), the products of Corollary 52 (line `split products`), the slopes omega and the rates of Appendix E.7; `small.py` enumerates the histories on at most five men. The rows for n = 16 (lines `maxima U,V`, `joint max`, `sixteen widths`) are not used in the paper. |
+| `fifteen/bounds/counts.py` | 1 min | `fifteen_counts.out` | the caps of Table 8 (line `population caps`: 1, 2, 3, 10, 18, 61, 121, 390, 817, 2,391, 5,402, 14,432, 30,295, 86,901, 189,234), the products of Corollary 53 (line `split products`), the slopes omega and the rates of Appendix E.7; `small.py` enumerates the histories on at most five men. The rows for n = 16 (lines `maxima U,V`, `joint max`, `sixteen widths`) are not used in the paper. |
 
 The C++ outputs in `results/` were produced with Microsoft C++ on Windows; the outputs of `fifteen` were reproduced
 with the same output by a second build and run.
 
-## Histories of width at most six (Theorem 53, Appendix E.11)
+## Histories of width at most six (Theorem 54, Appendix E.11)
 
 Folder `sixcuts`. Build with `code\sixcuts\build.bat` (Microsoft C++, same build line as above with
 `verify_sixcuts.cpp`), then run `..\verify_sixcuts.exe` inside `code\sixcuts\main`, which holds the tables of the
@@ -91,17 +91,17 @@ certificate (`charges.txt`, `groups.txt`, `credits.txt`, `eta.txt`, `gates.txt`,
 
 | Program | Time | Output | What it gives |
 |---|---|---|---|
-| `sixcuts/verify_sixcuts.cpp` | 3 min | `sixcuts_charges.out` | Proposition 117 in the form (51) of Appendix E.11: the charges with credits for antichains contained in an antichain of six events, with the requirement at level four lowered by eta = 270,676,160 (`direct tests passed`, largest charge of a triple after credit 4,672,404,539 <= 4,672,405,032), with the coverage counts of Appendix E.9 |
-| `sixcuts/refined.py` | 13 s | `sixcuts_refined.out` | Proposition 131: the prices on gate antichains, combined with Proposition 134; prints the three integers of `main/stats` (999,999,492; -50,721,829,458; 7,698,564,501) |
-| `sixcuts/deficits.py` | 1 s | `sixcuts_deficits.out` | Lemma 133 and Proposition 134: the selected pair caps for n = 12 and 10 and the largest ratio 458/41 at (m, g, h) = (66, 16, 50) |
-| `sixcuts/small.py` | 1 s | `sixcuts_small.out` | Lemma 124: no three events on three men and no chain of six events on four men |
-| `sixcuts/five.py` | 1 s | `sixcuts_five.out` | Lemma 124: at most two doubles (gates that change both marks) on two mark slots and one spare (first line); Lemma 137: no six multiples on six men (the two lines on six men) |
-| `sixcuts/two.py` | 1 s | `sixcuts_two.out` | Lemma 124: weight at most six on two mark slots and one spare |
-| `sixcuts/local.py` | 3 s | `sixcuts_local.out` | Lemma 129: the two bounds on five tracks |
-| `sixcuts/width_six.py` | 15 s | `sixcuts_width_six.out` | the arithmetic of Theorem 53: 262,727 overall, 194,644 with at most 95 events, and the case of width at most five (224,226; 166,135 with at most 95 events), from the caps of `sixteen/bounds` at width six, `main/stats`, `main/credits.txt` and `main/eta.txt` |
+| `sixcuts/verify_sixcuts.cpp` | 3 min | `sixcuts_charges.out` | Proposition 122 in the form (57) of Appendix E.11: the charges with credits for antichains contained in an antichain of six events, with the requirement at level four lowered by eta = 270,676,160 (`direct tests passed`, largest charge of a triple after credit 4,672,404,539 <= 4,672,405,032), with the coverage counts of Appendix E.9 |
+| `sixcuts/refined.py` | 13 s | `sixcuts_refined.out` | Proposition 136: the prices on gate antichains, combined with Proposition 139; prints the three integers of `main/stats` (999,999,492; -50,721,829,458; 7,698,564,501) |
+| `sixcuts/deficits.py` | 1 s | `sixcuts_deficits.out` | Lemma 138 and Proposition 139: the selected pair caps for n = 12 and 10 and the largest ratio 458/41 at (m, g, h) = (66, 16, 50) |
+| `sixcuts/small.py` | 1 s | `sixcuts_small.out` | Lemma 129: no three events on three men and no chain of six events on four men |
+| `sixcuts/five.py` | 1 s | `sixcuts_five.out` | Lemma 129: at most two doubles (gates that change both marks) on two mark slots and one spare (first line); Lemma 142: no six multiples on six men (the two lines on six men) |
+| `sixcuts/two.py` | 1 s | `sixcuts_two.out` | Lemma 129: weight at most six on two mark slots and one spare |
+| `sixcuts/local.py` | 3 s | `sixcuts_local.out` | Lemma 134: the two bounds on five tracks |
+| `sixcuts/width_six.py` | 15 s | `sixcuts_width_six.out` | the arithmetic of Theorem 54: 262,727 overall, 194,644 with at most 95 events, and the case of width at most five (224,226; 166,135 with at most 95 events), from the caps of `sixteen/bounds` at width six, `main/stats`, `main/credits.txt` and `main/eta.txt` |
 | `sixcuts/examples/verify.py` | 7 s | `sixcuts_examples.out` | run inside `sixcuts/examples`: the two histories of width six with 118 and 120 swaps (`full118.word`, `full120.word`), their antichain counts, and all 77,120 and 64,624 stable matchings of the profiles `preferences118.csv`, `preferences120.csv` (each ideal gives a distinct stable matching) |
 
-## Histories of width seven (Theorem 54, Appendix E.12)
+## Histories of width seven (Theorem 55, Appendix E.12)
 
 Folder `sevencuts`, which holds the tables of the certificate (`charges.txt`, `groups.txt`, `credits.txt`, `gates.txt`,
 `lambda.txt`, and `stats`, the line printed by `refined.py`). Build with `code\sevencuts\build.bat`, then run
@@ -109,11 +109,11 @@ Folder `sevencuts`, which holds the tables of the certificate (`charges.txt`, `g
 
 | Program | Time | Output | What it gives |
 |---|---|---|---|
-| `sevencuts/verify_sevencuts.cpp` | 3 min | `sevencuts_charges.out` | Proposition 135: the charges with credits at width seven (`direct tests passed`, largest charge of a triple after credit 8,932,367,747 <= 8,932,368,241) |
-| `sevencuts/refined.py` | 1 s | `sevencuts_refined.out` | Proposition 139: the prices on gate antichains at width seven; prints the seven integers of `stats` (999,999,491; -492,041,619,157; 8,932,368,241; 0; 23,977,084,109; 0; 0) |
-| `sevencuts/width_seven.py` | 15 s | `sevencuts_width_seven.out` | the arithmetic of Theorem 54: 376,413 overall, 194,993 with at most 74 events, and at 75 events at least 1,555 pairs and 61 events in antichains of seven events |
+| `sevencuts/verify_sevencuts.cpp` | 3 min | `sevencuts_charges.out` | Proposition 140: the charges with credits at width seven (`direct tests passed`, largest charge of a triple after credit 8,932,367,747 <= 8,932,368,241) |
+| `sevencuts/refined.py` | 1 s | `sevencuts_refined.out` | Proposition 144: the prices on gate antichains at width seven; prints the seven integers of `stats` (999,999,491; -492,041,619,157; 8,932,368,241; 0; 23,977,084,109; 0; 0) |
+| `sevencuts/width_seven.py` | 15 s | `sevencuts_width_seven.out` | the arithmetic of Theorem 55: 376,413 overall, 194,993 with at most 74 events, and at 75 events at least 1,555 pairs and 61 events in antichains of seven events |
 
-## Ordered omissions and deficits (Theorems 80, 82, Corollary 81, Proposition 57, Appendix D)
+## Ordered omissions and deficits (Theorems 85, 87, Corollary 86, Proposition 60, Appendix D)
 
 These programs are in `code` itself and are built with `code\build.bat <name>` (Microsoft C++, `/std:c++20 /J`).
 Their outputs in `results/` are from runs with Microsoft C++ on Windows and agree with outputs of a g++ build;
@@ -124,13 +124,13 @@ Their outputs in `results/` are from runs with Microsoft C++ on Windows and agre
 | `flexend.cpp` | 18 min | `flexend.out` | the bounds by length and number of omitted swaps behind Table 7 (last line `ordered omissions with transfers verified`) |
 | `scan_transfer.py` | 1 s | `scan_transfer.out` | `python3 -I code/scan_transfer.py results/flexend.out`: reads every column and computes the rows of the table in Appendix D.4 and the bounds of Table 7 (193,212, 187,452, 187,849, 183,089 and 177,533) |
 | `audit_flex.cpp` | 2 min | `audit_flex.out` | the local tables of `flexend.cpp`, recomputed separately (445,506,500 projections) |
-| `squares.cpp`, `zero.cpp`, `windows.cpp` | 7, 7 and 17 min | `squares.out`, `zero.out`, `windows.out` | Proposition 93 (one omitted swap) |
-| `five_windows.py` | 1 s | `five_windows.out` | Lemma 92 |
-| `runs.cpp` | 27 min | `runs.out` | Theorem 82: the bound 187,561 when a comparison is an equality |
+| `squares.cpp`, `zero.cpp`, `windows.cpp` | 7, 7 and 17 min | `squares.out`, `zero.out`, `windows.out` | Proposition 98 (one omitted swap) |
+| `five_windows.py` | 1 s | `five_windows.out` | Lemma 97 |
+| `runs.cpp` | 27 min | `runs.out` | Theorem 87: the bound 187,561 when a comparison is an equality |
 | `run_audit.cpp` | 3 min | `run_audit.out` | the local tables of `runs.cpp`, recomputed from the single transfers |
-| `two_transfers.py`, `run_example.py` | 1 s | `two_transfers.out`, `run_example.out` | Examples 83 and 84 (928 ideals each) |
-| `thin.py` | 1 s | `thin.out` | Proposition 57 for d = 1: y_4 = 6, y_8 = 168, y_16 = 123,072 by enumeration with all maximal antichains, the recurrence up to n = 4096 and the limit interval |
-| `deficits.py` | 2 s | `deficits.out` | the histories of Proposition 57 for one choice of the pairings: partners up to n = 128, swaps, ideals and all maximal antichains up to n = 16 |
+| `two_transfers.py`, `run_example.py` | 1 s | `two_transfers.out`, `run_example.out` | Examples 88 and 89 (928 ideals each) |
+| `thin.py` | 1 s | `thin.out` | Proposition 60 for d = 1: y_4 = 6, y_8 = 168, y_16 = 123,072 by enumeration with all maximal antichains, the recurrence up to n = 4096 and the limit interval |
+| `deficits.py` | 2 s | `deficits.out` | the histories of Proposition 60 for one choice of the pairings: partners up to n = 128, swaps, ideals and all maximal antichains up to n = 16 |
 
 ## The three profiles of Theorem 21
 
@@ -138,7 +138,7 @@ Their outputs in `results/` are from runs with Microsoft C++ on Windows and agre
 |---|---|---|---|
 | `verify_profiles.py` | 1 s | `spectrum8_profiles.out` | `python3 -I code/verify_profiles.py code/spectrum8_words.txt OUT`: for the three histories in `spectrum8_words.txt` (268, 254, 250), genuineness, the number of ideals, the profile of Proposition 6 and its stable matchings counted over all 8! bijections, with 64 stable pairs each |
 
-## Changes of many lists and recursive histories (Theorems 31, 34, 36, 37, Corollary 35, Appendices F and G)
+## Changes of many lists and recursive histories (Theorems 32, 35, 37, 38, Corollary 36, Appendices F and G)
 
 The C++ programs are in `code` itself and are built with `code\build.bat <name>` (Microsoft C++, `/std:c++20 /J`) or
 with g++ (`g++ -std=c++20 -O3 gram.cpp -o gram`). `gram.cpp` and `discount.cpp` use the GCC type `__int128`; with
@@ -149,23 +149,23 @@ order of hash tables and may differ between compilers; the final lines do not. `
 
 | Program | Time | Output | What it gives |
 |---|---|---|---|
-| `gram.cpp` | 15 min | `gram.out` | Lemma 163: the local tests (T1) and (T2) for all genuine histories on eight men, with five to eight free men; last line `tensor bounds verified` |
-| `discount.cpp` | 5 min | `discount.out` | Lemma 166: the comparison with the discounted entry at the empty set for blocks of cost 56, and the local test; largest excess `worst 0`; last line `discounted inequalities verified` |
-| `spectrum.py` | 1 s | `spectrum.out` | the inequalities (69) of Proposition 167 for all 62,250 pairs (j, k), and the values I_n - D_n, I_n - 0.9 D_n, I_n - 0.7 D_n, I_n of Theorem 37 for n = 8, ..., 64 |
-| `third.py` | 1 s | `third.out` | the four-tree values 268, 254, 250, 248 of Lemma 161 at size four; Proposition 168: the history counted at n = 8 and 16 (254 and 191,720) and the value at n = 32 by the formula; imports `second.py` and `profiles.py` (which uses `thin.py` and `deficits.py`) |
+| `gram.cpp` | 15 min | `gram.out` | Lemma 168: the local tests (T1) and (T2) for all genuine histories on eight men, with five to eight free men; last line `tensor bounds verified` |
+| `discount.cpp` | 5 min | `discount.out` | Lemma 171: the comparison with the discounted entry at the empty set for blocks of cost 56, and the local test; largest excess `worst 0`; last line `discounted inequalities verified` |
+| `spectrum.py` | 1 s | `spectrum.out` | the inequalities (75) of Proposition 172 for all 62,250 pairs (j, k), and the values I_n - D_n, I_n - 0.9 D_n, I_n - 0.7 D_n, I_n of Theorem 38 for n = 8, ..., 64 |
+| `third.py` | 1 s | `third.out` | the four-tree values 268, 254, 250, 248 of Lemma 166 at size four; Proposition 173: the history counted at n = 8 and 16 (254 and 191,720) and the value at n = 32 by the formula; imports `second.py` and `profiles.py` (which uses `thin.py` and `deficits.py`) |
 | `second.py` | 1 s | `second.out` | the history of Proposition 10 (250 and 190,648) and the XOR history at n = 8 and 16 counted, with the reach condition checked |
-| `cell_tests.py`, `blocking.cpp` | 2 s | `cell_tests.out` | `python3 -I code/cell_tests.py ./code/blocking.exe` (path of the compiled `blocking.cpp`): Theorem 31 for all patterns of affected pairs at orders four and eight; Theorem 34 and Corollary 35 for the 16 attaining examples and 60 random edits at order sixteen, with the missing pairs compared with those of the four cells (Lemma 32); the maxima by number of changed cells at orders 16 and 32. These tests illustrate the statements; the proofs do not use them |
-| `top_rigidity.py` | 14 s | `top_rigidity.out` | Theorem 36: the cell computation of Appendix F.5 (counts 238 and 232 with their mixed values and holes) |
-| `rigid_tests.py` | 5 s | `rigid_tests.out` | `python3 -I code/rigid_tests.py ./code/blocking.exe`: the equality cases of Theorem 36 at orders 8 and 16, counts and missing pairs by direct enumeration (illustration only) |
+| `cell_tests.py`, `blocking.cpp` | 2 s | `cell_tests.out` | `python3 -I code/cell_tests.py ./code/blocking.exe` (path of the compiled `blocking.cpp`): Theorem 32 for all patterns of affected pairs at orders four and eight; Theorem 35 and Corollary 36 for the 16 attaining examples and 60 random edits at order sixteen, with the missing pairs compared with those of the four cells (Lemma 33); the maxima by number of changed cells at orders 16 and 32. These tests illustrate the statements; the proofs do not use them |
+| `top_rigidity.py` | 14 s | `top_rigidity.out` | Theorem 37: the cell computation of Appendix F.5 (counts 238 and 232 with their mixed values and holes) |
+| `rigid_tests.py` | 5 s | `rigid_tests.out` | `python3 -I code/rigid_tests.py ./code/blocking.exe`: the equality cases of Theorem 37 at orders 8 and 16, counts and missing pairs by direct enumeration (illustration only) |
 
-## Full layers, trees, doubled words, marks and holes (Theorems 42 to 46, Corollary 47, Lemma 172, Appendix H)
+## Full layers, trees, doubled words, marks and holes (Theorems 43 to 47, Corollary 48, Lemma 177, Appendix H)
 
 | Program | Time | Output | What it gives |
 |---|---|---|---|
-| `reach8.py` | 5 min | `reach8.out` | Lemma 172: all doubled words on eight wires; every four-wire block omitting at most two optional swaps has end-to-end reach (64, 39,936 and 897,024 words with 0, 1 and 2 omitted) |
-| `doubled4.py` | 1 s | `doubled4.out` | Theorem 42 at n = 4: the doubled words, 10 ideals for the full word and at most 8 with an absent optional swap |
-| `holes3.py` | 2 s | `holes3.out` | Theorem 45: the walks opposite a fixed XOR side in the short intervals of the proof, and the inversion with four holes |
-| `check_profiles10.cpp` | 1 s | `check_profiles10.out` | built with `code\build.bat check_profiles10`: all 331,776 profiles of order four with the men fixed and 728,576 profiles with separated marked values; Theorems 43 to 46 at order four (illustration only) |
+| `reach8.py` | 5 min | `reach8.out` | Lemma 177: all doubled words on eight wires; every four-wire block omitting at most two optional swaps has end-to-end reach (64, 39,936 and 897,024 words with 0, 1 and 2 omitted) |
+| `doubled4.py` | 1 s | `doubled4.out` | Theorem 43 at n = 4: the doubled words, 10 ideals for the full word and at most 8 with an absent optional swap |
+| `holes3.py` | 2 s | `holes3.out` | Theorem 46: the walks opposite a fixed XOR side in the short intervals of the proof, and the inversion with four holes |
+| `check_profiles10.cpp` | 1 s | `check_profiles10.out` | built with `code\build.bat check_profiles10`: all 331,776 profiles of order four with the men fixed and 728,576 profiles with separated marked values; Theorems 44 to 47 at order four (illustration only) |
 
 ## Lower bounds of Table 5
 
@@ -179,6 +179,31 @@ The preference lists are not part of this repository. They are in the public rep
 151 (4522db923ecf3df79d71302a2b4a6efb0e3c79fc, n = 15, 30,362), each in the file `object/object.prefs` or `object/instance_n*.txt`
 of its entry folder under `known-knowns/stable-marriage-max-stable-matchings`. The input format is n lines of men's lists, then
 n lines of women's lists, 1-based, most preferred first; `#` starts a comment.
+
+## Order eight catalogue and balanced splits (Theorems 23 and 58, Proposition 59, Appendix I)
+
+The programs are in `code/census`. The C++ programs are built with Microsoft C++ from `code` as
+`code\build.bat census\catalogue` (and so on), which compiles with `/FIcompat.h` and the header `code/bits/stdc++.h`;
+the outputs in `results/` are from these builds (run twice, with identical outputs). The data files are
+`profiles.txt` (the catalogue: for each of the 4,920 classes its number, its number of stable matchings, the eight
+men's lists and the eight women's lists, 0-based, best first), `catalogue.csv` (one row per class: counts, stable pairs,
+class sizes) and `sixteen.txt` (five profiles with sixteen couples). Commands are given from the folder that contains
+`code` and `results`.
+
+| Program | Time | Output | What it gives |
+|---|---|---|---|
+| `catalogue.cpp` | 50 s | `census_catalogue.out` | `code\census\catalogue.exe code\census\profiles.txt code\census\catalogue.csv`: for the 4,920 profiles of the catalogue, the stable matchings counted from the definition, the stable pairs, canonical forms under separate relabeling of men and women (all distinct) and class sizes, compared with `catalogue.csv`; classes 6, 32, 34, 4,848 with 268, 254, 250, 248 (64 + 4,784 by number of stable pairs), normalized and labeled totals; last line `catalogue verified` |
+| `perfect8.cpp` | 40 s | `census_perfect8.out` | `code\census\perfect8.exe`: all 2,580,480 genuine histories of seven rounds of four disjoint swaps from the identity, by number of ideals (268: 40,320; 254: 322,560; 250: 262,080; 248: 483,840; next 240) |
+| `layers.cpp` | 2.5 min | `census_layers.out` (and `paths.txt` in the current folder) | `code\census\layers.exe`: all words of genuine histories on eight men with at least 248 ideals at costs 54, 55 and 56 (2,637 paths) |
+| `replay.cpp` | 2 s | `census_replay.out` | `code\census\replay.exe < paths.txt`: recounts the ideals of each path and decides genuineness; table of paths and genuine paths by value, cost and whether all rounds consist of four swaps (248 at cost 54: 36 genuine; cost 55: none; cost 56: 72 + 18; 250: 51; 254: 24; 268: 12; 252: none) |
+| `structure.py` | 1 s | `census_structure.out` | `python -I code/census/structure.py results/census_replay.out`: the shapes of the genuine paths; at cost 54 the round with three swaps is the first or the last and adding the missing swap gives 268 ideals; four-cycles only in rounds 2, 4, 6, with ten antichains through them; deletions and fusions of the 268 histories give 248 |
+| `orbits8.py` | 7 min | `census_orbits8.out` | `python -I code/census/orbits8.py code/census/profiles.txt`: orbits of the deletions of a swap of round 1 or 7 (8 orbits, 161,280 histories each) and of the four-cycles in rounds 2, 4, 6 (4 orbits, 80,640 each) of the six histories with 268 ideals |
+| `completions.cpp` | 2.5 min | `census_completions.out` | `code\census\completions.exe code\census\profiles.txt`: for one history of each of the 16 orbits of deletions, the 8^4 insertions of the missing partners; 575 kept each (248 stable matchings, exactly the 62 pairs), 299 classes per orbit, 4,784 classes, equal to the catalogue classes with 62 stable pairs; last line `completions verified` |
+| `blocks72.py` | 4 s | `census_blocks72.out` | `python -I code/census/blocks72.py code/census/profiles.txt`: the 72 histories with more than 248 ideals: antichains by size, splits, multiplicities of the crossing pairings (count 232 + 2 sum 2^c), ordinary trees with equal boundary counts in both orientations; every such history splits, and for 268 the equality tree is the tree of the split |
+| `split16_bounds.py` | 12 s | `census_split16_bounds.out` | `python -I code/census/split16_bounds.py code/census/profiles.txt`: the largest Z(H, Z) = 43,632 over the 48 deletions next to the transfer and all 315 trees (bound 186,016); for the 9^4 choices of four trees with a common top split, N_u >= L - 190,112 whenever L > 190,112, with equality only for four equal trees (N_u = 5,360) |
+| `fourcycle16.py` | 1 s | `census_fourcycle16.out` | `python -I code/census/fourcycle16.py code/census/sixteen.txt`: the aligned history at sixteen men (195,472 ideals, 5,360 antichains through one transfer swap) and the history with a four-cycle in the transfer (190,112 ideals, all 256 pairs), compared with the fourth profile of `sixteen.txt` |
+| `count16.cpp` | 1 s | `census_count16.out` | `code\census\count16.exe < code\census\sixteen.txt`: stable matchings and stable pairs of the five profiles at sixteen couples: 195,472, 191,720, 190,648, 190,112 with 256 pairs, 190,112 with 254 pairs |
+| `ranks.py` | 1 s | `census_ranks.out` | `python -I code/census/ranks.py code/census/profiles.txt`: the rank test and the recurrence of Proposition 59 for the 48 end-swap deletions of the six histories with 268 ideals and for the XOR history and its dual at n = 4, ..., 128; n + n^2/4 and (n + n^2/4)^2 - 1 (63, 575, 6,399, ...) |
 
 ## C# program
 

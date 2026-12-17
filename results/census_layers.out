@@ -1,0 +1,121 @@
+0 best 1 0 count 1 total 1 moves 21
+1 best 0 0 count 0 total 1 moves 21
+2 best 0 2 count 1 total 2 moves 43
+3 best 0 2 count 1 total 3 moves 85
+4 best 0 4 count 3 total 6 moves 358
+5 best 0 4 count 6 total 12 moves 894
+6 best 0 8 count 16 total 28 moves 3241
+7 best 0 8 count 31 total 59 moves 7772
+8 best 16 12 count 80 total 139 moves 21751
+9 best 0 12 count 165 total 304 moves 56215
+10 best 0 20 count 349 total 653 moves 146636
+11 best 0 20 count 652 total 1305 moves 331256
+12 best 0 28 count 1196 total 2501 moves 698002
+13 best 0 26 count 2002 total 4503 moves 1338462
+14 best 0 36 count 3137 total 7640 moves 2412412
+15 best 0 35 count 4521 total 12161 moves 4007718
+16 best 49 42 count 6176 total 18337 moves 6231042
+17 best 0 42 count 7896 total 26233 moves 9088874
+18 best 0 56 count 9729 total 35962 moves 12613409
+19 best 0 56 count 11408 total 47370 moves 16766226
+20 best 0 70 count 13121 total 60491 moves 21574157
+21 best 0 64 count 14422 total 74913 moves 26947604
+22 best 0 80 count 15252 total 90165 moves 32674049
+23 best 0 80 count 15333 total 105498 moves 38488458
+24 best 100 90 count 15027 total 120525 moves 44164066
+25 best 0 86 count 13920 total 134445 moves 49414798
+26 best 0 104 count 13541 total 147986 moves 54435596
+27 best 0 104 count 13028 total 161014 moves 59329684
+28 best 0 112 count 12827 total 173841 moves 64120406
+29 best 0 110 count 12928 total 186769 moves 68974649
+30 best 0 119 count 13207 total 199976 moves 73902197
+31 best 0 119 count 13000 total 212976 moves 78651956
+32 best 133 125 count 13087 total 226063 moves 83458201
+33 best 0 126 count 12944 total 239007 moves 88273575
+34 best 0 140 count 13080 total 252087 moves 93124501
+35 best 0 140 count 13606 total 265693 moves 98178664
+36 best 0 154 count 14625 total 280318 moves 103591796
+37 best 0 148 count 15619 total 295937 moves 109479846
+38 best 0 164 count 16853 total 312790 moves 115828570
+39 best 0 164 count 17293 total 330083 moves 122457076
+40 best 184 170 count 17516 total 347599 moves 129145436
+41 best 0 170 count 16118 total 363717 moves 135249320
+42 best 0 188 count 15390 total 379107 moves 140990312
+43 best 0 188 count 14701 total 393808 moves 146492142
+44 best 0 196 count 14272 total 408080 moves 151812849
+45 best 0 194 count 13953 total 422033 moves 157023580
+46 best 0 203 count 13740 total 435773 moves 162123604
+47 best 0 203 count 13119 total 448892 moves 166977771
+48 best 217 209 count 12905 total 461797 moves 171756837
+49 best 0 210 count 12439 total 474236 moves 175748923
+50 best 0 224 count 12307 total 486543 moves 178479902
+51 best 0 224 count 12707 total 499250 moves 180045125
+52 best 0 238 count 13676 total 512926 moves 180806730
+53 best 0 232 count 14850 total 527776 moves 181113236
+54 best 0 248 count 16110 total 543886 moves 181213193
+55 best 0 248 count 16750 total 560636 moves 181213193
+56 best 268 254 count 17135 total 577771 moves 181213193
+back 56 live 28 arcs 0 best 268
+back 55 live 3 arcs 0 best 248
+back 54 live 6 arcs 23 best 254
+back 53 live 0 arcs 0 best 0
+back 52 live 7 arcs 29 best 250
+back 51 live 0 arcs 0 best 0
+back 50 live 7 arcs 14 best 252
+back 49 live 0 arcs 0 best 0
+back 48 live 10 arcs 47 best 268
+back 47 live 1 arcs 1 best 248
+back 46 live 6 arcs 7 best 252
+back 45 live 0 arcs 0 best 0
+back 44 live 4 arcs 17 best 252
+back 43 live 0 arcs 0 best 0
+back 42 live 4 arcs 11 best 252
+back 41 live 1 arcs 1 best 251
+back 40 live 10 arcs 37 best 268
+back 39 live 1 arcs 2 best 248
+back 38 live 4 arcs 12 best 252
+back 37 live 0 arcs 0 best 0
+back 36 live 12 arcs 28 best 252
+back 35 live 0 arcs 0 best 0
+back 34 live 12 arcs 36 best 252
+back 33 live 0 arcs 0 best 0
+back 32 live 14 arcs 40 best 268
+back 31 live 1 arcs 1 best 248
+back 30 live 9 arcs 21 best 252
+back 29 live 2 arcs 2 best 250
+back 28 live 6 arcs 25 best 252
+back 27 live 0 arcs 0 best 0
+back 26 live 4 arcs 9 best 252
+back 25 live 1 arcs 1 best 251
+back 24 live 11 arcs 46 best 268
+back 23 live 1 arcs 2 best 248
+back 22 live 4 arcs 32 best 252
+back 21 live 0 arcs 0 best 0
+back 20 live 7 arcs 17 best 254
+back 19 live 0 arcs 0 best 0
+back 18 live 26 arcs 61 best 252
+back 17 live 0 arcs 0 best 0
+back 16 live 8 arcs 24 best 268
+back 15 live 1 arcs 1 best 248
+back 14 live 9 arcs 29 best 252
+back 13 live 0 arcs 0 best 0
+back 12 live 12 arcs 48 best 254
+back 11 live 0 arcs 0 best 0
+back 10 live 2 arcs 5 best 252
+back 9 live 0 arcs 0 best 0
+back 8 live 3 arcs 43 best 268
+back 7 live 1 arcs 1 best 248
+back 6 live 1 arcs 30 best 254
+back 5 live 0 arcs 0 best 0
+back 4 live 1 arcs 3 best 252
+back 3 live 0 arcs 0 best 0
+back 2 live 0 arcs 0 best 0
+back 1 live 0 arcs 0 best 0
+back 0 live 1 arcs 5 best 268
+root ways 82003
+visits 32463
+value 248 paths 830
+value 250 paths 1483
+value 252 paths 96
+value 254 paths 216
+value 268 paths 12

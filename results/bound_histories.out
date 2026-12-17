@@ -8,41 +8,76 @@ Random n=5: 2000 samples, maximum observed J=16
 Random n=6: 2000 samples, maximum observed J=48
 Random n=7: 2000 samples, maximum observed J=79
 Random n=8: 2000 samples, maximum observed J=148
+Large supports n=12: 10 samples, maximum observed J=1120
+Large supports n=16: 1 samples, maximum observed J=7102
 Cycle of single links n=6: J=18, certified branch length 3
-Cycle of single links n=8: J=47, certified branch length 3
+Cycle of single links n=8: J=47, certified branch length 4
+Internal single link with a third change at support five, J = 23
+First nine Irving-Leather rounds at n=16, J = 95680
 Irving-Leather n=4: J=10
 Irving-Leather n=8: J=268
 Irving-Leather n=16: J=195472
-actual donations: 608
+Distinct keys seen at support size five: 51
+appended lists of length 1: 9329
+appended lists of length 2: 1336
 assigned outputs: 3109
-assignment + own shortfall: 261
-degree-2 bonuses: 7197
-degree-2 noninitial s2>=5: 12810
-directions: 19762
-donor nonassignments: 5266
-double edges: 1075
-double-edge orders: 2150
-eligible reverse bonuses: 262
+assigned singleton events: 1088
+assigned singleton omitting its assigned output: 802
+child donor payments: 8642
+claims on one-stopping-child reserves: 198
+claims on signed residuals: 1640
+degree envelope occurrences: 1398
+degree-two reverse bonuses: 400
+directions: 19788
+donations before second change: 372
+double edges: 1083
+double-edge orders: 2166
 empty histories: 4
-fees u=1: 29836
-fees u=2: 19584
-first certified branch length 1: 9792
+exceptional events: 14056
+exits from small supports: 672
+first certified branch length 1: 9805
 first certified branch length 2: 83
-first certified branch length 3: 2
-histories: 9881
-line shortfalls: 873
-ordered lists size 1: 27606
-ordered lists size 2: 31116
-ordered lists size 3: 24720
-parent-child pairs: 28008
-possible convexity savings: 5769
-single edges: 5763
-structural donor candidates: 6068
-support-4 singleton members: 15852
-terminal outputs: 2033
-two-direction payment checks: 9881
-unused delay units (i>=3): 376243
+first certified branch length 3: 1
+first certified branch length 4: 1
+five-label adjustments: 114926
+five-label supports balanced and replayed: 12404
+flat ordered lists size 3: 12
+flat ordered lists size 4: 16
+flat swaps: 15
+histories: 9894
+joint payment checks: 9894
+leaf link increments: 20434
+linked parent: 2659
+mixed stops using reverse bonus: 1
+mixed stops with short parent: 472
+ordered lists size 1: 27700
+ordered lists size 2: 31422
+ordered lists size 3: 25740
+ordered lists size 4: 19656
+ordinary singleton donor payments: 6804
+ordinary singleton events: 17745
+pairs of exceptional events with 1 shared swaps: 665
+pairs of exceptional events with 2 shared swaps: 127
+parent-child pairs: 28112
+payments to degree-two children: 1569
+payments with third support four: 802
+reverse draws: 58723
+reverse draws using degree envelopes: 14
+shared-swap orders: 1584
+signed residual cases with a successful split: 693
+single edges: 5778
+small support endings: 231392
+small support transitions: 891056
+stopped child: 1073
+strictly negative signed v values: 471
+support-4 singleton members: 15896
+support-five extra payment, assigned: 982
+support-five extra payment, double: 706
+support-five extra payment, internal: 48
+support-five extra payment, leaf: 6952
+terminal outputs: 2034
+unused delay units (i>=3): 384084
 Verified J <= exp(F) on every history by lower Taylor bounds.
-Verified joint charges <= twice the future drops + net link payments.
 Certified a successful event or ordered list for every nonempty history.
+Verified the two-direction charges and all opposite draws.
 All tests passed.

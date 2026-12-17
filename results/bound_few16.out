@@ -1,9 +1,10 @@
-stable pairs 120 bound 120589
-stable pairs 123 bound 129786
-stable pairs 124 bound 133005
-stable pairs 130 bound 152460
-stable pairs 140 bound 184840
-stable pairs 142 bound 192099
-stable pairs 143 bound 195834
-stable pairs 144 bound 199642
-at most 142 stable pairs: at most 192099 stable matchings, below I_16 = 195472
+stable pairs 120 bound 109726
+stable pairs 123 bound 118020
+stable pairs 130 bound 138479
+stable pairs 140 bound 167803
+stable pairs 142 bound 174375
+stable pairs 147 bound 189772
+stable pairs 148 bound 192718
+stable pairs 149 bound 195709
+stable pairs 150 bound 198747
+at most 148 stable pairs: at most 192718 stable matchings, below I_16 = 195472
