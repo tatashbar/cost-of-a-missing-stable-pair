@@ -1,0 +1,21 @@
+tree nodes 549787
+input 163209
+7 nodes 6 bad 2 leaf 0 pruned 0
+8 nodes 36 bad 0 leaf 0 pruned 0
+9 nodes 22 bad 8 leaf 0 pruned 0
+10 nodes 157 bad 29 leaf 0 pruned 0
+11 nodes 507 bad 42 leaf 0 pruned 0
+12 nodes 744 bad 67 leaf 0 pruned 0
+13 nodes 1397 bad 188 leaf 0 pruned 0
+14 nodes 3204 bad 346 leaf 0 pruned 0
+15 nodes 6828 bad 916 leaf 0 pruned 0
+16 nodes 15181 bad 1601 leaf 0 pruned 0
+17 nodes 28913 bad 1775 leaf 0 pruned 0
+18 nodes 31176 bad 3008 leaf 0 pruned 0
+19 nodes 59936 bad 4668 leaf 0 pruned 0
+20 nodes 83262 bad 7880 leaf 0 pruned 0
+21 nodes 158786 bad 9722 leaf 0 pruned 0
+22 nodes 175267 bad 14742 leaf 0 pruned 0
+23 nodes 316601 bad 21019 leaf 0 pruned 0
+24 nodes 374249 bad 0 leaf 0 pruned 374249
+All refinements certified.

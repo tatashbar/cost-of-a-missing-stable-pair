@@ -19,6 +19,7 @@ Peer swap with a remaining single link, J = 20
 Final change at the first large support, J = 4
 Reverse claim beyond the credit cap, J = 36
 Singleton and long cycles on eight labels, J = 12
+Unassigned singleton with small preceding loss, J = 19
 Overlapping donor checks, J = 14
 Overlapping donor checks, J = 9
 Overlapping donor checks, J = 6
@@ -26,6 +27,9 @@ Paired parent and child, J = 14
 Paired parent and child, J = 20
 Paired parent and child, J = 28
 Paired parent and child, J = 48
+Two remaining partners, J = 40
+Two remaining partners, J = 47
+Two remaining partners, J = 73
 Paired credit beyond the support cutoff, J = 15
 First nine Irving-Leather rounds at n=16, J = 95680
 Irving-Leather n=4: J=10
@@ -37,11 +41,13 @@ Distinct keys seen at support size six: 145
 2-F sets with 2 third changes on parents: 68
 4-F sets with 1 third changes on parents: 123
 4-F sets with 2 third changes on parents: 742
+CFFP covered by a successful test: 366
+CFFP payments from unused mixed reserves: 3
 D payments from groups of 1: 4
 D payments from groups of 2: 2
-adjustments at support 5: 115010
-adjustments at support 6: 144492
-appended lists of length 1: 10855
+adjustments at support 5: 115054
+adjustments at support 6: 144516
+appended lists of length 1: 10857
 appended lists of length 2: 1600
 assigned donor chains: 887
 assigned outputs: 3110
@@ -52,71 +58,80 @@ assignments to degree 3: 2270
 assignments to degree 4: 765
 assignments to degree 5: 452
 assignments to degree 6+: 352
-child donor payments: 8665
+child donor payments: 8674
 claims on one-stopping-child reserves: 200
-claims on signed residuals: 1642
+claims on signed residuals: 1644
 common strict futures with 0 third changes: 76
 common strict futures with 1 third changes: 1
 common strict futures with 2 third changes: 47
 common strict futures with 4 third changes: 17
-common-future cases with a successful split: 123
-common-future payments from signed gaps: 18
-degree envelope occurrences: 4712
-degree-dependent link savings: 6300
-degree-two reverse claims with y at least five: 517
-directions: 19816
+common-future cases with a successful split: 120
+common-future payments from signed gaps: 21
+complete second layers on four labels: 189
+degree envelope occurrences: 6552
+degree-dependent link savings: 6394
+degree-two reverse claims with y at least five: 559
+directions: 19824
 disjoint mixed outputs: 59
 donations before second change: 372
-donor orders with a successful split: 3295
-donor surpluses certified together: 1617
-donors charged after exceptional include: 6030
-double edges: 1083
-double links, degree 2: 2158
-double links, degree 3: 4172
-double links, degree 4: 950
+donor orders with a successful split: 3322
+donor surpluses certified together: 1593
+donors charged after exceptional include: 6034
+double edges: 1084
+double links, degree 2: 2162
+double links, degree 3: 4175
+double links, degree 4: 951
 double links, degree 5: 634
 double links, degree 6+: 750
-double-edge orders: 2166
-earlier exits on short lines: 457
+double-edge orders: 2168
+earlier exits on short lines: 479
 empty histories: 4
-exceptional events: 14078
-exceptional events on linked or special swaps: 3422
-exits from small supports: 1066
-exits on long lines: 472
+equal strict futures at two shared swaps: 127
+exceptional events: 14088
+exceptional events on linked or special swaps: 3423
+exceptional payments by degree ratio: 254
+exits from small supports: 1386
+exits on long lines: 734
 extra savings for a linked peer: 1
-first certified branch length 1: 9819
+first certified branch length 1: 9823
 first certified branch length 2: 49
 first certified branch length 3: 9
 flat swaps: 15
-histories: 9908
+higher common-future payments: 141
+higher isolated link payments: 44
+histories: 9912
 improved four-F sets with 0 fourth changes on parents: 2
 improved four-F sets with 1 fourth changes on parents: 214
 improved four-F sets with 2 fourth changes on parents: 336
 initial triple discounts: 10776
-joint payment checks: 9908
-last-step exits on short lines: 137
-leaf link increments: 9370
+joint payment checks: 9912
+last-step exits on short lines: 173
+leaf link increments: 20448
 mixed Jensen payments: 100
-mixed stops with longer parent: 5
+mixed stops with longer parent: 8
 mixed stops with short parent: 476
-one-stop reserve for an ordinary singleton: 365
+one unseen before two changes, early arrival forced: 1
+one unseen before two changes, late arrival forced: 1
+one-stop reserve for an ordinary singleton: 368
 opposite gap transfers: 18
-ordered lists size 1: 27735
-ordered lists size 2: 31452
-ordered lists size 3: 25758
+ordered lists size 1: 27748
+ordered lists size 2: 31468
+ordered lists size 3: 25770
 ordered lists size 4: 19656
-ordered special five-label savings: 3786
-ordinary donor overlapping a shared swap: 394
-ordinary singleton donor payments: 6823
-ordinary singleton events: 17904
-paired reverse draws: 22
-paired reverse draws on long child lines: 8
-paired reverse parents: 21
-paired supports beyond the finite range: 1
-pairs of exceptional events with 1 shared swaps: 667
+ordered special five-label savings: 3788
+ordinary donor overlapping a shared swap: 395
+ordinary singleton donor payments: 6830
+ordinary singleton events: 17956
+paired reverse draws: 27
+paired reverse draws on long child lines: 10
+paired reverse parents: 24
+paired supports beyond the finite range: 3
+pairs of exceptional events with 1 shared swaps: 668
 pairs of exceptional events with 2 shared swaps: 127
-parent-child pairs: 28156
-payments to degree-two children: 1589
+parent-child pairs: 28176
+parents using the final reverse change: 6
+partly filled double links: 895
+payments to degree-two children: 1594
 payments with third support four: 802
 peer pairs with two exceptional reductions: 66
 peer payments at a linked swap: 26
@@ -126,37 +141,38 @@ regular histories counted directly: 27
 regular two-level components: 27
 remaining links incident to degree one: 5131
 reverse claims past the credit cap: 1
-reverse draws: 58905
+reverse draws: 58975
 reverse draws using degree envelopes: 8
-saturated reverse parents: 2
-sets balanced and replayed at support 5: 12420
-sets balanced and replayed at support 6: 10675
-shared-swap orders: 1588
-short lines saving a positive reverse credit: 58879
-signed gap grants involving a singleton: 6458
-signed residual cases with a successful split: 694
+saturated reverse parents: 3
+sets balanced and replayed at support 5: 12427
+sets balanced and replayed at support 6: 10681
+shared-swap orders: 1590
+short lines saving a positive reverse credit: 92852
+signed gap grants involving a singleton: 6462
+signed residual cases with a successful split: 695
 single edges: 5784
-small support endings: 231746
-small support transitions: 891850
+small support endings: 231850
+small support transitions: 892122
 special five-label sets with 2 A and 2 F keys: 228
 special five-label sets with 2 A and 4 F keys: 865
-special five-label sets with 6 A and 0 F keys: 554
+special five-label sets with 6 A and 0 F keys: 555
 special five-label sets with 8 A and 0 F keys: 82
-special pairs with a successful test: 1893
+special pairs with a successful test: 1894
 special two-F sets with 0 linked degree-two people: 222
 special two-F sets with 2 linked degree-two people: 6
-stopped child: 1081
+stopped child: 1084
 stopped links with immediate branch: 57
-strictly negative signed v values: 514
-support-4 singleton members: 15938
+strictly negative signed v values: 517
+support-4 singleton members: 15952
 support-five extra payment, assigned: 982
 support-five extra payment, double: 706
 support-five extra payment, internal: 46
 support-five extra payment, leaf: 6958
-terminal outputs: 2052
+terminal outputs: 2055
 two peer claims sharing one swap: 1
-unassigned donor chains: 5143
-unused delay units (i>=3): 388875
+unassigned chains with p below .031: 1
+unassigned donor chains: 5147
+unused delay units (i>=3): 549555
 Verified J <= exp(F) on every history by lower Taylor bounds.
 Certified a split or direct cycle count for every nonempty history.
 Verified the two-direction charges and all opposite draws.

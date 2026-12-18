@@ -1,3 +1,4 @@
-# Python 3.11, standard library only, except code/bound/conditions.py, which needs:
-mpmath
+# Python 3.11, standard library only, except code/halves/triples.py, which needs:
+numpy
+# (code/widthfive/score12.py imports SciPy only for its optional --generate mode.)
 # The C++ programs need a C++17/C++20 compiler (g++, or Microsoft C++ with code/compat.h); the C# program needs .NET 9.

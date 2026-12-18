@@ -45,7 +45,7 @@ def inspect(trace, keys):
     children = trace[child][1] - trace[a][1]
     assert len(children) == 2
     k = sum(len(lines[v]) >= 3 for v in trace[b][1])
-    assert amount == 133 + 50*k
+    assert amount == (300,360,428)[sum(len(lines[v])>=3 for v in children)]
     return amount
 
 

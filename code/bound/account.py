@@ -24,7 +24,7 @@ for i in range(N+1,M+1):
     b.append((Q('.414')*i-Q('.23'))*h[i])
 G=list(accumulate(g))
 mu,nu,big=g.copy(),[0]+g[:-1],[0]*(M+1)
-roles,phi,steps={},{},{}
+roles,phi,steps,cost={},{},{},{}
 for line in (root/'accounts.txt').read_text().splitlines():
     if not line or line.startswith('#'):continue
     tag,*rest=line.split()
@@ -36,6 +36,9 @@ for line in (root/'accounts.txt').read_text().splitlines():
     elif tag=='phi':
         assert 5<=i<=K and len(v)==i-1 and (i,1) not in phi
         for j,y in enumerate(v,1):phi[i,j]=y
+    elif tag=='cost':
+        assert K<i<=28 and len(v)==i-1 and (1,i) not in cost
+        for j,y in enumerate(v,1):cost[j,i]=y
     else: raise ValueError(tag)
 ZMAX=32
 pending={}
@@ -46,10 +49,14 @@ for line in (root/'credits.txt').read_text().splitlines():
     pending[t,y]=x
 from functools import lru_cache
 @lru_cache(None)
+def debit(i,s):
+    if s<=28:return cost[i,s]
+    return Q(max(G[s//2-1]+G[(s+1)//2-1],G[s-2]),2)
+@lru_cache(None)
 def large(i,t,y=0):
     assert 1<=i<=t<=K and y<=ZMAX
     return (min((s-max(i+1,4))*h[i]+G[i-1]-b[i]-
-                Q(max(G[s//2-1]+G[(s+1)//2-1],G[s-2]),2)
+                debit(i,s)
                 for s in range(max(K+1,y),ZMAX+1))
             -g[i]*(t+1-max(4,i+1)))
 assert len(roles)==4*K
@@ -66,8 +73,8 @@ def need(q,d):
     if q=='T':return role('O',d)-120*10**12
     if q=='D':return role('I',d)-allowance(d)
     if q=='F':return 0
-    return role('I',d)-{'L5':14000 if d==3 else 15500,'L':14000 if d==3 else 16300 if d==4 else 17300 if d==5 else 18000,'S':0}[q]*10**10
-boost,adjust,E,X=envelopes(K,D,h,g,b,r,k,G,big)
+    return role('I',d)-{'L5':13750 if d==3 else 16050 if d==4 else 17050 if d==5 else 17250,'L':14000 if d==3 else 16300 if d==4 else 17300 if d==5 else 18000,'S':0}[q]*10**10
+boost,adjust,E,X=envelopes(K,D,h,g,b,r,k,G,big,debit)
 H=list(accumulate((i+1)*h[i]+b[i] for i in range(M+1)))
 for i in range(K,D+1):H[i]+=boost(i)
 def credit(t,y):
@@ -92,4 +99,4 @@ for line in (root/'six.txt').read_text().splitlines():
     six[key]=int(x)
 
 def allowance(d):
-    return double if d<=3 else (226 if d==4 else 242 if d==5 else 251)*10**12
+    return double if d<=3 else (2480 if d==4 else 2640 if d==5 else 2730)*10**11

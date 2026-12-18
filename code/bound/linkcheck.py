@@ -1,3 +1,4 @@
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling modules
 from fractions import Fraction as Q
 from math import factorial
 from functools import lru_cache
@@ -18,9 +19,9 @@ def up(x):return -floor(-hi(x))
 def down(x):return floor(lo(x))
 
 u=list(map(Q,['.13994','.08918','.0585','.042','.032']))
-v=list(map(Q,['.139904','.08912','.055','.040','0']))
+v=list(map(Q,['.139904','.08912','.052','.040','0']))
 fees=list(map(Q,['.15746','.140','.163','.173','.180']))
-extra=list(map(Q,['0','.010','.002','0','0']))
+extra=list(map(Q,['0','.0075','.0075','.0075','.0025']))
 h=Q('.34657')
 pairs=list(multisets(range(5),2))[1:]
 def H(i):return sum(u[a] for a in i)/2
@@ -39,7 +40,7 @@ def singles(i,m,n):
     j=opposite(i)
     p=H(i)+H(j)+(m+n)*Q('.34658')+(2-m-n)*u[0]
     r,c,l=down(-p),up(H(i)-h),up(H(j)-h)
-    inc=sum(extra[a] for a in i)+Q('.010')*(2-i.count(0))
+    inc=sum(extra[a] for a in i)+Q('.0075')*(2-i.count(0))
     w=demand(i)+(inc if m or not n else 0)-Q('.22')*m-Q('.10')*n-(1-m)*J(*i)
     def rec(x,y,k):
         if 11*x>=4*w:return
@@ -92,17 +93,31 @@ def check():
     assert hi(-both)+hi(-2*both)<1
     assert hi(Q('.58'))<2*Q('.48')*Q('.656')/Q('.344')
     assert Q('.7463')**2*(1+Q('.7463'))/2>Q('.48')
-    demands=[fees[0]]+list(map(Q,['.20244','.226','.242','.251']))
-    for row in multisets(range(5),4):
-        p=sum(u[i] for i in row)/2
-        extra=Q('.047') if 0<row.count(0)<4 else Q(0)
-        demand=sum(demands[i] for i in row)
-        assert 1+lo(-p)>Q('1.5')*hi((demand-extra)/4)
     for i in pairs:
         for m in (0,1):
             for n in (0,1):singles(i,m,n)
     for i,j in multisets(pairs,2):
         for term in (0,1):star(i,j,term)
-    print('Links passed for 70 double edges, 56 one-neighbor and 210 two-neighbor cases.')
+    print('Single links passed for 56 one-neighbor and 210 two-neighbor cases.')
+
+def check_double(h,unit):
+    # Ordinary two-swap comparison on a nonsaturated set of four labels.
+    z=Q('.15746')
+    lam=list(map(Q,['.20244','.248','.264','.273']))
+    w=list(map(Q,['.1475','.1705','.1805','.1825']))
+    assert 1+lo(-2*u[0])>Q('1.5')*hi(z)
+    for i in range(1,5):
+        assert fees[i]+extra[i]==w[i-1] and 0<=extra[i]<=Q('.01')
+        assert 1+lo(-2*u[i])>Q('1.5')*hi(w[i-1]+Q('.054'))
+        assert 1+lo(-2*u[i])>Q('1.5')*hi(lam[i-1]-(Q('.0175') if i>=2 else 0))
+    assert 2*Q('.054')>6*Q('.0175')
+    a,b=v[0],u[2]
+    assert (1-hi(-2*(a+b)))**2>hi(Q('.108'))*(1-lo(-4*a))*(1-lo(-4*b))
+    # Include both complete layers when every third support has size four.
+    for d in range(3,21):
+        a,b=Q(h[d],unit),Q(h[d-1],unit)
+        assert 1-hi(-4*(a+b))>3*hi(lam[min(d,6)-3])*(1-lo(-2*a)),('two layers',d)
+    assert (1+lo(-2*a))*(1+lo(-4*a))>3*hi(lam[-1])
+    print('Double-edge payments checked, including two complete layers.')
 
 if __name__=='__main__':check()

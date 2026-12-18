@@ -3,18 +3,19 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  
 from linkcheck import Q,lo,hi
 
 def check_chain():
-    v=Q('.0785')
+    v=Q('.095')
     h=Q('.34658')
-    assert 2*v==Q('.157') and h+2*v<Q('.52') and 8*v<Q('1.04')
+    assert 2*v==Q('.190') and h+2*v<Q('.54') and 8*v<Q('1.08')
     assert Q('.34657')-Q('.13994')>=Q('.206')
     assert h+Q('.08918')+2*Q('.13994')<Q('.716')
-    assert h<=Q('2.48')*Q('.139904') and Q('.139904')>2*Q('.065')
-    for y,p in [(2*h,Q('.09')),(h+Q('2.48')*Q('.09'),Q('.065')),
-                (h+Q('1.8')*Q('.065'),Q('.05'))]:
+    assert h<=Q('2.48')*Q('.139904') and Q('.139904')>2*Q('.069')
+    assert (h+Q('.13994'))/2<Q('.244') and Q('.13994')<Q('.14')
+    for y,p in [(2*h,Q('.106')),(Q('.244')+Q('2.48')*Q('.106'),Q('.069')),
+                (Q('.14')+Q('1.8')*Q('.069'),Q('.031'))]:
         assert (hi(v)-1)*(hi(y)-1)<1-hi(-p)
-    assert Q('7.2')*(hi(Q('.1285'))-1)<1
-    assert Q('.34657')-Q('.05')>v+Q('.218')
-    assert 1+Q('7.2')*(1-hi(Q('-.218')))>hi(h+Q('.52'))
+    assert Q('7.4')*(hi(Q('.126'))-1)<1
+    assert Q('.34657')-Q('.031')>v+Q('.220')
+    assert 1+Q('7.4')*(1-hi(Q('-.220')))>hi(h+Q('.54'))
     for k in [1,2]:
         a=-Q('.716')-k*v
         d=k*(Q('.206')-v)

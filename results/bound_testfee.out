@@ -1,0 +1,13 @@
+Exhaustive 1 1
+Exhaustive 2 2
+Exhaustive 3 14
+Exhaustive 4 1859
+Irving-Leather 4
+Irving-Leather 8
+Irving-Leather 16
+Random 5 5000
+Random 6 5000
+Random 7 5000
+Random 8 5000
+Targeted histories including their prefixes 7
+Both directions {'double 100': 65, 'double 190': 2, 'double 320': 23, 'isolated': 4, 'one parent swap 140 shared True': 114, 'one parent swap 80 shared False': 13, 'one parent swap 80 shared True': 4, 'split': 7}

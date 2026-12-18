@@ -1,0 +1,38 @@
+Version 1.7 (17 Dec 2026), each program run once on a copy of code/ (python3 -I -B; verify_phi.cpp built with Microsoft C++ 2022, /std:c++17 /O2 /EHsc /FI compat.h)
+verify_phi exit=0 seconds=212
+fibers exit=0 seconds=10
+basis exit=0 seconds=7
+triples_verify exit=0 seconds=24
+triples_samples exit=0 seconds=121
+combine (version 1.7) exit=0 seconds=8
+verify_phi, fibers: identical to the saved outputs of the source; triples verify, samples: identical to the saved outputs of the source; basis: no saved output in the source
+check exit=0 seconds=2 (identical to the saved output); check20 exit=0 seconds=2 (identical to the lines of the saved quick.log of the source)
+halves (Microsoft C++ 2022, /std:c++20 /O2 /EHsc /FI compat.h; python3 -I -B), run once on a copy:
+seven exit=0 seconds=321
+low exit=0 seconds=17
+prefix exit=0 seconds=242
+small exit=0 seconds=363
+kernels exit=0 seconds=486
+sha exit=1 seconds=1 (CRLF file; see below)
+compare exit=0 seconds=20
+lift exit=0 seconds=81
+operators exit=0 seconds=1
+count_layers exit=0 seconds=1
+triples exit=0 seconds=24
+weighted exit=0 seconds=60
+shapes exit=0 seconds=315
+gaps exit=0 seconds=720
+halves: all outputs identical to the saved outputs of the source releases (shapes.cpp: the release on equality in recursive histories), line ends aside; pending.txt is written with CRLF line ends by Microsoft C++, and the SHA-256 of the file with CR removed equals pending.sha256 (c3f3e00d...); the sha line above reports the check of the CRLF file.
+overlap (same build), run once on a copy:
+export exit=0 seconds=708
+upper exit=0 seconds=1932
+overlap exit=0 seconds=250
+beyond exit=0 seconds=14
+exceptions exit=1 seconds=11
+gap exit=0 seconds=24
+exceptions exit=0 seconds=about 240 (rerun after adding the module-path line to exceptions.py; its first run stopped at the import of overlap.py under python -I; the rerun imports overlap.py, which repeats its checks)
+overlap: overlap.txt, beyond.txt, gap.txt, exposures.txt, upper.txt and export.log identical to the source; ranks.txt, words.txt, exceptions.txt identical as sets of lines (their order depends on the standard library); forced.txt identical.
+tails exit=0 seconds=1884
+iterate exit=0 seconds=4
+tails: identical to the saved output of its source (the release on four-person groups); iterate: identical to the saved output of its source.
+weighted (rerun after the change of its first comment line, 17 Dec 2026): exit=0 seconds=115, output identical to results/halves_weighted.out

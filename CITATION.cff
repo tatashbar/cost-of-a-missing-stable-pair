@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The Cost of a Missing Stable Pair: 248 Stable Matchings at Order Eight, and Fewer than 2.475842407^n in General"
+type: article
+authors:
+  - family-names: "Atashbar"
+    given-names: "Tohid"
+    orcid: "https://orcid.org/0009-0006-9907-2777"
+version: "1.7"
+date-released: "2026-12-17"
+doi: "10.5281/zenodo.25308639"
+license: CC-BY-4.0
+repository-code: "https://github.com/tatashbar/cost-of-a-missing-stable-pair"
+abstract: "How many stable matchings can a marriage market have if some man and some woman are matched to each other in no stable matching? For eight men and eight women with complete strict preferences a computer-assisted proof gives exactly 248, against 268 without this restriction. Every market with n men and n women has fewer than 2.475842407^n stable matchings, and at most 445,299 at n = 16 (computer-assisted); at sixteen couples with opposite half orders the sharp bounds are 195,472 and, with a missing pair, 190,112 (computer-assisted). Work in progress; not yet peer reviewed."
+keywords:
+  - stable marriage
+  - two-sided matching
+  - stable pairs
+  - rotation poset
+  - order ideals
+  - extremal combinatorics
+  - computer-assisted proof

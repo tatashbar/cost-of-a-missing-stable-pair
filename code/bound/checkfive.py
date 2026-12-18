@@ -103,11 +103,18 @@ def check(five):
             if f==4 and kp==n('S',3)==2:
                 assert n('P',4)<=2
                 bonus=536+44*n('P',4)
+                from payments import increments
+                assert n('S',4)<=2 and n('L',4)<=4
+                bonus+=increments[n('P',4)][n('S',4)][max(0,n('L',4)-2)]
         if a==4 and child:
-            bonus=100 if any(q=='C' and u==1 for q,i,w,u in anc) else common_future(anc)
+            bonus=240 if any(q=='C' and u==1 for q,i,w,u in anc) else common_future(anc)
         if child and any(kinds[i]=='O' for i in row):
             assert bonus==0
-            bonus=62*sum(kinds[i]=='D' for i in row)
+            assert sum(values[i] for i in row)<=400*10**11*sum(kinds[i]=='D' for i in row)
+            continue
+        if sorted(kinds[i] for i in row)==list('CFFP'):
+            assert n('C',2)==n('P',3)==1
+            bonus+=60
         assert sum(values[i] for i in row) <= bonus*10**12, row
     print('Five-label checks passed for', count, 'histories,', len(keys),
           'keys and', len(rows), 'distinct nonempty multisets.')

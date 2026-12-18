@@ -1,0 +1,15 @@
+Exhaustive 1 1
+Exhaustive 2 2
+Exhaustive 3 14
+Exhaustive 4 1859
+Irving-Leather 4
+Irving-Leather 8
+Irving-Leather 16
+Random 5 3000
+Random 6 3000
+Random 7 3000
+Random 8 3000
+Random 9 3000
+Random 10 3000
+Random 12 3000
+Both directions {'assigned chains': 8, 'individual successful splits': 432, 'joint successful splits': 467, 'large paired awards': 21, 'positive awards': 2297, 'room for parent convexity fee': 257, 'room for peer convexity fee': 4, 'shared strict future': 3, 'shared swaps 1': 31, 'shared swaps 2': 1, 'small convexity proxy': 578, 'unassigned chains': 280}

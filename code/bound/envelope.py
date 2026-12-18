@@ -1,10 +1,11 @@
 """Additional degree-specific payments for K<=i<=t<=D.
 Arrays may contain Fraction or integer grid units. X and E are in those units.
 """
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling modules
 from fractions import Fraction
 from functools import lru_cache
 
-def envelopes(K,D,h,g,b,r,k,G,big):
+def envelopes(K,D,h,g,b,r,k,G,big,debit):
     U = 2*D+2
     assert 8<=K<=D<len(h)-1
     for i in range(K,D+1):
@@ -12,7 +13,7 @@ def envelopes(K,D,h,g,b,r,k,G,big):
     @lru_cache(None)
     def X(i,s):
         # Available after all withdrawals including the first large support.
-        half = max(G[s//2-1]+G[(s+1)//2-1],G[s-2])*Fraction(1,2)
+        half = debit(i,s)
         amount = (s-i-1)*(h[i]-g[i])+G[i-1]-b[i]-r[i]*max(0,s-k[i])-half
         amount -= big[K] if i==K else 0
         assert amount>=0

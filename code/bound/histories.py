@@ -483,8 +483,14 @@ def check_donor_signs(H,h,scale,lines,up,down,loss,J,full,upper,linked,crosses):
             else:
                 assert k==1 and len(H.out[Y])==2
                 assert y<=4*h[1] and 100*(y-2*h[1])<=248*p
-                if p<130*10**12:
-                    assert 10*(y-2*h[1])<=18*p
+                if p<212*10**12:
+                    # At most one old member stops at this swap.
+                    assert sum(H.d[z]==1 for z in H.people[Y]-H.people[C])<=1
+                    assert 100*(y-h[1]-h[2])<=248*p
+                if p<138*10**12:
+                    assert all(H.d[z]>=2 for z in H.people[Y]-H.people[C])
+                    assert 10*(y-2*h[2])<=18*p
+                    if p<62*10**12:stats['unassigned chains with p below .031']+=1
                 d=0
             signed[C] += f-2*L_lower(y,scale)+d+k*V
             assert loss(up[Y]|(1<<A))>=f+a+d
@@ -533,7 +539,7 @@ def check_donor_signs(H,h,scale,lines,up,down,loss,J,full,upper,linked,crosses):
 def check_child_payments(H,h,scale,lines,up,down,loss,J,full,upper,linked):
     """Check all support-four second changes by children and their funding."""
     from account import V
-    assert 0<=V<=157499*10**9 and h[1]-h[2]>=20663*10**10
+    assert 0<=V<=190*10**12 and h[1]-h[2]>=20663*10**10
     H.grants,H.stop_reserves = set(),{}
     H.cross_claims,H.gap_units = 0,0
     H.donor_parent = {}
@@ -618,18 +624,33 @@ def check_child_payments(H,h,scale,lines,up,down,loss,J,full,upper,linked):
             for f in swaps:
                 people = H.people[f]&H.people[C]
                 assert len(people)==2 and all(H.d[z]-int(z in old)>=2 for z in people)
+                parent, = people & old
                 bonus += 2*h[1]-sum(h[H.d[z]-int(z in old)] for z in people)
+                bonus += h[2]-h[H.d[parent]]
                 assert all(lines[z]&~up[D]&~(1<<A)==1<<C for z in people)
-            assert bonus>=2*20663*10**10*k
+            assert bonus>=2*23199*10**10*k
             assert loss(up[D]|down[C])>=loss(up[D])+a+last+u+bonus
             assert J(full)==(J(full&~up[A])+J(full&~up[C]&~(1<<A))
                              +J(full&~up[D]&~down[C])+J(full&~down[C]&~down[D]))
             witnesses.append(upper(loss(down[C]))+upper(loss(up[C])))
             omitted = upper(q)+upper(loss(up[C])+a+first)
             witnesses.append(omitted+upper(loss(down[C])))
-            witnesses.append(omitted+upper(loss(up[D])+a+last+u+2*20663*10**10*k)+upper(cost_all))
+            witnesses.append(omitted+upper(loss(up[D])+a+last+u+2*23199*10**10*k)+upper(cost_all))
             stats['shared-swap orders'] += 1
+        if k==2:
+            C,D=CD
+            assert H.future[C]-{C}==H.future[D]-{D}
+            assert loss(up[C])==loss(up[D])
+            cut=up[C]|up[D]|(1<<A)
+            value=loss(up[C])+6*h[1]+2*h[2]
+            assert value==loss(cut)
+            assert J(full)==J(full&~up[A])+3*J(full&~cut)+J(full&~down[C]&~down[D])
+            witnesses.append(upper(q)+3*upper(value)+upper(cost_all))
+            stats['equal strict futures at two shared swaps'] += 1
         if not any(stops.values()):
+            assert all(100*h[H.d[z]-1]<=148*h[H.d[z]]+806*10**12 for z in H.people[A])
+            u_sum=sum(loss(down[e])-a for e in CD)
+            assert 100*u_sum<=4*148*10**12*100+148*a
             # The proof requires the signed values of v_C and v_D.
             # Subtract upper bounds on 2v, retaining any negative sign.
             residual = 4*L_lower(a,scale)-2*q
@@ -648,6 +669,18 @@ def check_child_payments(H,h,scale,lines,up,down,loss,J,full,upper,linked):
     check_donor_signs(H,h,scale,lines,up,down,loss,J,full,upper,linked,crosses)
     assert H.grants=={z for z in H.child if H.d[z]>=2 and H.s[H.line[z][2]]==4}
 
+
+def cffp_jensen(H,a,scale):
+    from linkcheck import J
+    b,C,e,parent=H.cffp[a]
+    i,p=[sorted(min(6,H.d[z])-2 for z in H.people[a]&H.people[t]) for t in (e,C)]
+    if p[0]==0:return int(J(*i)*scale)
+    if p[1]==4:
+        use=(40 if p[0]<=2 else 5 if p[0]==3 else 0)*10**12
+        assert use<=J(*p)*scale
+        return int(J(*i)*scale)+use
+    u,v,x,y=sorted(i+p)
+    return int((J(u,y)+J(v,x))*scale)
 
 def check_branches(H, h, scale):
     # Exact ideal counts by include/exclude at a middle event. Check
@@ -704,9 +737,14 @@ def check_branches(H, h, scale):
             minimum += len(third)*25
             assert len(forced) in (2,4)
             if a in H.advanced:
-                minimum = 513 if len(forced)==4 else 307+15*H.advanced[a]
+                j,b4,ell=H.advanced[a]
+                minimum = 513+15*b4 if len(forced)==4 else 307+15*j
             elif len(forced)==4:
                 minimum += 206
+            higher=sum(H.d[z]>=4 for z in H.people[e])
+            short=any(H.d[z]==2 for z in H.people[e])
+            minimum += 15*(int(higher==2) if short else
+                           max(0,higher-2) if H.special_count[a]==4 else 0)
         else:
             minimum = 413 if len(forced)==4 else 206
         assert extra>=2*minimum*10**12
@@ -722,6 +760,27 @@ def check_branches(H, h, scale):
             assert total == 3*J(common) + J(full & ~(1<<x) & ~(1<<y))
             assert loss(up[x] | (1<<y)) == loss(up[x]) + 4*h[1]
             stats['double-edge orders'] += 1
+        people=H.people[a]|H.people[b]
+        assert len(people)==8
+        second={H.line[z][2] for z in people}
+        assert all(H.s[e]==4 for e in second)
+        active={z for z in people if H.d[z]>=3 and H.s[H.line[z][3]]==4}
+        assert len(active)%2==0
+        charge=sum(L_lower(4*h[H.d[z]],scale) for z in people)-4*loss(up[a])
+        due=sum(double_due(H,z,15746*10**10) for z in people)
+        if len(active)==8:
+            allin=as_mask(second)|(1<<a)|(1<<b)
+            assert all(H.past[e]=={a,b,e} for e in second)
+            assert len(second) in (1,2)
+            assert all(allin&down[H.line[z][3]]==allin for z in people)
+            assert total==(2+2**len(second))*J(common)+J(full&~allin)
+            assert loss(allin)==sum(h[H.d[z]]+h[H.d[z]-1] for z in people)
+            assert charge>due or 3*upper(loss(up[a]))+upper(loss(allin))<=UNIT
+            stats['complete second layers on four labels']+=1
+        else:
+            assert len(active)<=6
+            assert charge>due or 3*upper(loss(up[a]))+2*upper(p[a]+p[b])<=2*UNIT
+            stats['partly filled double links']+=1
     for size in range(1,min(4,len(H.initial))+1):
         for seq in permutations(sorted(H.initial),size):
             earlier = included = subtotal = estimate = 0
@@ -858,7 +917,7 @@ def check_branches(H, h, scale):
     # Check the shared-future split and the signed credit from C.  The
     # gap of the parent swap is not used here.
     claimed = set()
-    for B,(A,C,k) in H.common.items():
+    for B,(A,C,k,j3) in H.common.items():
         assert C not in claimed
         claimed.add(C)
         assert H.future[B]-{B}==H.future[C]-{C}
@@ -879,13 +938,66 @@ def check_branches(H, h, scale):
         # Twice v is bounded above. Its negative part augments 4z_B.
         v = loss(up[C])-2*L_lower(u,scale)+2*h[1]-old
         balance = 4*L_lower(p[B],scale)-2*loss(up[B])+max(0,-v)
-        if balance>2*h[1]-p[B]:
+        from grants import grant
+        n=sum(grant(H.d[z],H.d[H.child[z]])>0 for z in children)
+        assert 10*u<=18*old+20*(13994-2538*j3-1500*n)*10**10
+        target=((300,360,428)[j3]+24*n)*10**12
+        stats['higher common-future payments']+=1
+        if balance>target:
             stats['common-future payments from signed gaps'] += 1
         else:
             first = upper(loss(up[B]))
             split = first+upper(loss(up[B])+2*(h[1]+h[2]))+upper(p[B]+loss(down[C]))
             assert min(split,first+upper(p[B]))<=UNIT
             stats['common-future cases with a successful split'] += 1
+    # Extra third-change savings when an exceptional event meets an active link.
+    for a,(b,C,e,parent) in H.cffp.items():
+        from linkcheck import demand,extra as inc
+        assert lines[parent]&~up[b]==(1<<a)|(1<<C)
+        left,right=H.people[e]&H.people[a],H.people[e]&H.people[b]
+        assert len(left)==len(right)==2
+        spend_a=sum(h[1]-h[H.d[z]] for z in left)+h[2]-h[H.d[parent]]
+        spend_b=sum(h[1]-h[H.d[z]] for z in right)
+        assert loss(up[b]|(1<<a))>=loss(up[b])+p[a]+spend_a
+        assert loss(up[a]|(1<<b))>=loss(up[a])+p[b]+spend_b
+        if a not in extra:
+            assert C not in H.stop_reserves and C not in H.donor_parent.values()
+            stats['CFFP payments from unused mixed reserves']+=1
+            continue
+        assert extra[a][0]==C
+        parts={};attached=[];witnesses=[]
+        for v in (a,b):
+            q=loss(up[v]);parts[v]=4*L_lower(p[v],scale)-2*q
+            witnesses.append(upper(p[v])+upper(q))
+            if v in extra:
+                f,u,discount=extra[v]
+                twov=loss(up[f])-2*L_lower(u,scale)+discount
+                parts[v]-=max(0,twov)
+                if v==a and max(H.d[z] for z in H.people[C]&H.people[a])<=5:
+                    twosigned=max(0,-twov)
+                witnesses.extend((upper(p[v]+u)+upper(loss(up[f])),
+                    upper(q)+upper(p[v]+discount+loss(up[f]))+upper(p[v]+u)))
+                attached.append((f,u,discount))
+        for x,y,spend in ((a,b,spend_a),(b,a,spend_b)):
+            for order in permutations(attached):
+                omit=upper(loss(up[x]))+upper(p[x]+spend+loss(up[y]))
+                totalinc=p[x]+p[y]
+                witnesses.append(omit+upper(totalinc))
+                for f,u,discount in order:
+                    omit+=upper(totalinc+discount+loss(up[f]))
+                    totalinc+=u
+                    witnesses.append(omit+upper(totalinc))
+        terminal=any(H.d[z]==1 for z in H.people[b])
+        row=tuple(min(H.d[z],6)-2 for z in left)
+        due=(demand(row)+(sum(inc[i] for i in row)+max(inc)*(2-row.count(0)) if not terminal else 0))*scale
+        available=(11*parts[a]+5*parts[b])//16+cffp_jensen(H,a,scale)
+        if terminal:available+=100*10**12
+        if max(H.d[z] for z in H.people[C]&H.people[a])<=5:available+=twosigned//2
+        if available>due+H.cffp_cost:
+            stats['CFFP payments with continuing children']+=1
+        else:
+            assert min(witnesses)<=UNIT
+            stats['CFFP covered by a successful test']+=1
     # In a minimal counterexample the reduced gaps of each special pair
     # must pay for the five-label transfer and any surviving single link.
     # Use lower bounds for those gaps. If the comparison does not hold,
@@ -901,25 +1013,20 @@ def check_branches(H, h, scale):
                 a,b = b,a
             linked = H.peer[a,b]
             assert not has_link and not both_forced
-            assert p[a]+p[b]<=2*(55976 if linked else 76700)*10**10
+            assert p[a]+p[b]<=2*(50900 if linked else 76700)*10**10
+            assert H.third_forced[a,b]
+            threshold = 240*10**12
             if linked:
                 edge, = [o if x==b else t for x,y,o,t,e in H.kept if b in (x,y)]
-                due = sum((15746 if H.d[z]==2 else 16000 if H.d[z]==3 else
-                           17500 if H.d[z]==4 else 18300 if H.d[z]==5 else
-                           19000)*10**10 for z in edge)
-                # Only the unlinked swap a can contribute this extra
-                # convexity saving. Its parent output cannot pay a
-                # two-child stopping reserve as its other output goes to T.
-                if 2 in [H.d[z] for z in H.people[a]]:
+                from linkcheck import demand,extra as inc
+                row=tuple(min(H.d[z],6)-2 for z in edge)
+                assert (demand(row)+sum(inc[i] for i in row)+max(inc)*(2-row.count(0)))*scale<=380*10**12
+                threshold+=380*10**12
+                if any(H.d[z]==2 for z in H.people[a]):
                     assert max(H.d[z] for z in H.people[a])>=3
-                    threshold,extra_gap = 660*10**12,47*10**12
+                    threshold-=47*10**12
                 else:
                     assert min(H.d[z] for z in H.forced[a,b])>=3
-                    threshold,extra_gap = 700*10**12,0
-                assert due<=380*10**12 and 11*threshold+16*extra_gap>16*(due+100*10**12)
-            else:
-                threshold = 560*10**12
-                assert threshold>2*100*10**12
         else:
             f = H.special_count[a]
             price = H.special_price[a]
@@ -929,18 +1036,29 @@ def check_branches(H, h, scale):
                 short = any(H.d[z]==2 for z in H.people[e])
                 k = len(H.third_forced[a,b])+len(H.third_forced[b,a])
                 if a in H.advanced:
-                    j = H.advanced[a]
-                    assert f==4 and k==2 and price==(536+44*j)*10**12
-                    threshold,maxsum = (1196+44*j)*10**12,35824-1500*j
+                    from payments import increments
+                    j,b4,ell = H.advanced[a]
+                    bonus= increments[j][b4][ell]
+                    assert f==4 and k==2 and price==(536+44*j+bonus)*10**12
+                    threshold,maxsum = (1196+44*j+bonus)*10**12,35824-1500*(j+b4)
                 elif short:
                     assert f==2
                     threshold,maxsum = (900+80*k)*10**12,50900-2500*k
                 else:
                     threshold,maxsum = (1000+80*k)*10**12,45824-2500*k
                 Z = L_upper(4*h[2],scale)-2*h[1]-4*h[2]
+                members=H.people[e]
+                higher=sum(H.d[z]>=4 for z in members)
+                steps=int(higher==2) if short else max(0,higher-2) if f==4 else 0
+                if steps:
+                    assert all(sum(H.d[z]>=4 for z in members & H.people[x])>=steps
+                               for x in (a,b))
+                    threshold += (200 if short else 350)*10**11*steps
+                    maxsum -= 3000*steps
+                    stats['higher isolated link payments'] += 1
                 due = sum(Z if H.d[z]==2 else
-                          (165 if H.s[H.line[z][3]]==5 else 180)*10**12
-                          for z in H.people[e])
+                          (1475 if H.d[z]==3 else 1825)*10**11
+                          for z in members)
                 assert due+price<=threshold
             else:
                 threshold = (1200 if both_forced else 800)*10**12
@@ -949,7 +1067,9 @@ def check_branches(H, h, scale):
         gap = 0
         witnesses = []
         attached = []
+        parts={}
         for v in (a,b):
+            previous_part=gap
             q = loss(up[v])
             gap += 4*L_lower(p[v],scale)-2*q
             witnesses.append(upper(p[v])+upper(q))
@@ -962,6 +1082,9 @@ def check_branches(H, h, scale):
                 witnesses.append(upper(q)+upper(p[v]+discount+loss(up[e]))
                                  +upper(p[v]+u))
                 attached.append((e,u,discount))
+            parts[v]=gap-previous_part
+        if peer:
+            gap=parts[a]+((11 if linked else 8)*parts[b])//16
         assert len(attached)<=(2 if peer else 1)
         if len(attached)==2:
             stats['peer pairs with two exceptional reductions'] += 1
@@ -1087,9 +1210,11 @@ def four_A(H,T,keys):
         assert H.future[b]-{b}==H.future[C]-{C}
         k = sum(q=='S' and i==3 for q,i,w,u in keys)
         assert k==sum(H.d[z]>=3 and H.S[H.line[z][3]]==T for z in H.people[b])
-        H.common[b] = a,C,k
+        j3=sum(q=='C' and i==3 for q,i,w,u in keys)
+        assert j3==sum(H.d[z]>=3 and H.S[H.line[z][3]]==T for z in children)
+        H.common[b] = a,C,k,j3
         stats['common strict futures with '+str(k)+' third changes'] += 1
-        return (133+50*k)*10**12
+        return (300,360,428)[j3]*10**12
 
     assert H.coupon.isdisjoint(pair) and not any(a in (x,y) for x,y,*_ in H.links)
     assert not any(H.line[o[0]][1] in pair for e,outs in H.assign.items()
@@ -1099,6 +1224,9 @@ def four_A(H,T,keys):
     assert len(links)<=1
     linked = bool(links)
     H.peer[a,b] = linked
+    H.third_forced[a,b]=tuple(z for z in H.people[a]&H.people[C]
+                  if H.d[z]>=3 and H.S[H.line[z][3]]==T)
+    assert H.third_forced[a,b]
     H.peeruses[a] += 2
     H.peeruses[b] += 2 if linked else 1
     for x,y in ((a,b),(b,a)):
@@ -1115,11 +1243,26 @@ def four_A(H,T,keys):
         stats['peer payments at a linked swap'] += 1
     else:
         stats['peer payments without a remaining link'] += 1
-    return 100*10**12
+    return 240*10**12
 
 
 def special_set(H,T,keys):
     """Record the payment and both possible orders for a five-label bonus."""
+    if sorted(q for q,i,w,u in keys)==list("CFFP"):
+        pair={a for a in H.initial if H.S[a]<=T}
+        assert len(pair)==2
+        C,=[e for e in H.events if H.s[e]==3 and H.S[e]<=T]
+        a,=pair&H.past[C]
+        b,=pair-{a}
+        e=H.singles[a][b]
+        assert len(H.singles[a])==1 and e not in H.stopped|H.direct
+        T_event,=[e for e in H.events if H.S[e]==T]
+        parent,=H.people[a]&H.people[C]&H.people[T_event]
+        assert H.line[parent][3]==T_event and T_event in H.future[b]
+        assert a not in H.cffp
+        H.cffp[a]=b,C,e,parent
+        H.bonus+=H.cffp_cost
+        return H.cffp_cost
     counts = Counter(key[0] for key in keys)
     a,f = counts['A'],counts['F']
     has = counts['C']+counts['P']>0
@@ -1131,7 +1274,10 @@ def special_set(H,T,keys):
         advanced = (f==4 and parent_steps==2 and sum(q=='S' and i==3 for q,i,w,u in keys)==2)
         if advanced:
             fourth = sum(q=='P' and i==4 for q,i,w,u in keys)
-            price = (536+44*fourth)*10**12
+            def copies(kind):return sum(q==kind and i==4 for q,i,w,u in keys)
+            from payments import increments
+            b4,ell=copies('S'),max(0,copies('L')-2)
+            price = (536+44*fourth+increments[fourth][b4][ell])*10**12
     else:
         price = four_A(H,T,keys)
         H.bonus += price
@@ -1162,7 +1308,10 @@ def special_set(H,T,keys):
         if advanced:
             assert min(H.d[z] for z in H.people[x]|H.people[y])>=3
             assert fourth==sum(H.d[z]>=4 and H.S[H.line[z][4]]==T for z in parents)
-            H.advanced[x] = H.advanced[y] = fourth
+            assert copies('L')==sum(H.d[z]>=4 and H.S[H.line[z][4]]==T for z in left+right)
+            rest=(H.people[x]|H.people[y])-set(left+right)-set(parents)
+            assert copies('S')==sum(H.d[z]>=4 and H.S[H.line[z][4]]==T for z in rest)
+            H.advanced[x] = H.advanced[y] = fourth,b4,ell
             stats['improved four-F sets with '+str(fourth)+' fourth changes on parents'] += 1
         if f==2:
             k = sum(H.d[z]==2 for z in left+right)
@@ -1200,6 +1349,8 @@ def test_transfers(H):
     from account import five,six
     H.common,H.common_events = {},set()
     H.peer,H.peeruses = {},Counter()
+    H.cffp = {}
+    H.cffp_cost = 60*10**12
     H.bonus = 0
     H.special,H.special_count,H.forced,H.keys = set(),{},{},{}
     H.special_price = {}
@@ -1221,7 +1372,9 @@ def test_transfers(H):
                 counts[T].append(key)
                 stats['adjustments at support '+str(size)] += 1
         for T,total in balances.items():
-            limit = special_set(H,T,counts[T]) if size==5 else 0
+            from earn import fee
+            limit = special_set(H,T,counts[T]) if size==5 else fee(counts[T])*10**12
+            if size==6:H.bonus+=limit
             if (size==5 and any(q=='O' for q,i,w,u in counts[T]) and
                     any(q in ('P','C') for q,i,w,u in counts[T])):
                 recipients = [z for z in H.vertices if H.d[z]>=4 and H.S[H.line[z][4]]==T
@@ -1237,7 +1390,7 @@ def test_transfers(H):
                     assert len(H.assign[event])==1 and H.S[event]<=T
                     assert len(H.new[event]) in (1,2)
                     stats['D payments from groups of '+str(len(H.new[event]))] += 1
-                limit += len(recipients)*62*10**12
+                limit += len(recipients)*400*10**11
             assert total<=limit
             # The events with support contained in T form an ideal.
             # Replay it with both sexes renumbered by the original couples.
@@ -1265,6 +1418,8 @@ def test_transfers(H):
 
     assert set(H.common).isdisjoint(H.special|set(H.peeruses))
     assert H.special.isdisjoint(H.peeruses)
+    assert set(H.cffp).isdisjoint(H.special|set(H.peeruses)|H.coupon)
+    assert not H.common_events.intersection(C for b,C,e,r in H.cffp.values())
     assert all(uses<=2 for uses in H.peeruses.values())
     assert len(H.forced)==len(H.special)+2*len(H.peer)
     stats['two peer claims sharing one swap'] += sum(
@@ -1274,7 +1429,14 @@ def test_transfers(H):
 def allowance(d):
     """Amount per recipient on assignments and on non-stopping double links."""
     assert d>=2
-    return (20244 if d<=3 else 22600 if d==4 else 24200 if d==5 else 25100)*10**10
+    return (20244 if d<=3 else 24800 if d==4 else 26400 if d==5 else 27300)*10**10
+
+
+def double_due(H,z,Z):
+    d=H.d[z]
+    if d==2:return Z
+    if H.s[H.line[z][3]]==4:return allowance(d)
+    return (1475 if d==3 else 1705 if d==4 else 1805 if d==5 else 1825)*10**11
 
 
 def test_top(H):
@@ -1301,8 +1463,10 @@ def test_top(H):
         how, key = owner[z]
         assert z not in paid
         paid.add(z)
-        due = (14000 if H.d[z] == 3 else 15500) + 1000
-        if how in ('assigned','double'):
+        due = (14750 if H.d[z]==3 else 17050 if H.d[z]==4 else 18050 if H.d[z]==5 else 18250)
+        if how=='double':
+            assert due*10**10==double_due(H,z,0)
+        elif how=='assigned':
             assert due*10**10 <= allowance(H.d[z])
         else:
             a,b = key
@@ -1368,6 +1532,7 @@ def check_accounts(A,B,h,scale):
     assert Z<=15746*10**10
 
     import rank
+    from account import debit
 
     def fund(A,RH):
         def loss(events):
@@ -1396,19 +1561,35 @@ def check_accounts(A,B,h,scale):
             assert s>=d and previous>=d-1>K and RH.line[v][1] in RH.initial
             assert v not in paired and x not in paired
             if s<d+rank.SPREAD:
-                paired[v] = rank.parent(d,s)
+                paired[v] = rank.parent(d,s,previous)
+                uc,ua=A.arr[v][d-1:d+1]
                 if previous==d-1:
-                    assert A.arr[v][d-1]==d-1
-                    paired[v] += rank.discount(d,s)
+                    assert uc==d-1 and ua>=d-1
                     stats['saturated reverse parents'] += 1
+                if previous==d:
+                    assert max(uc,ua)>=d-1
+                    if s>d:
+                        stats['one unseen before two changes, early arrival forced' if uc==d-1
+                              else 'one unseen before two changes, late arrival forced'] += 1
+                if s==d:
+                    assert ua==d
                 stats['paired reverse parents'] += 1
             else:
                 stats['paired supports beyond the finite range'] += 1
 
         def saving(z,e):
             d = A.d[z]
-            if (z in paired and A.line[z][d-1]==e and A.s[A.line[z][d-2]]==d-1):
-                return rank.discount(d,A.s[e])
+            if z in paired:
+                i=A.idx[z][e]
+                u=A.arr[z][i]
+                s=A.s[A.line[z][d-1]]
+                p=A.s[A.line[z][d-2]]
+                w=A.s[e]
+                if p<=d and i==d-1 and u==d-1:
+                    return rank.discount(d,s)
+                m=d if s==d else d-1
+                if p<=d and d<=D and i==d and u>=m and w<2*m:
+                    return rank.forced(d,w,u)
             return 0
 
         # Check transfers at each partnership. The small and large
@@ -1421,7 +1602,7 @@ def check_accounts(A,B,h,scale):
                     assert phi[s,u]+phi[s,v]<=0
                 if s>K:
                     assert (G[u-1]+G[v-1]+saving(x,e)+saving(w,e)
-                            <=max(G[s//2-1]+G[(s+1)//2-1],G[s-2]))
+                            <=debit(A.idx[x][e],s)+debit(A.idx[w][e],s))
 
         for z in A.vertices:
             t = A.d[z]
@@ -1488,7 +1669,7 @@ def check_accounts(A,B,h,scale):
                     stats['small support transitions'] += 1
                 else:
                     # Compare twice the amount, avoiding half-unit rounding.
-                    Q = max(G[s//2-1]+G[(s+1)//2-1],G[s-2])
+                    Q = 2*debit(i,s)
                     wealth += 2*G[u-1]-Q+2*saving(z,e)
                     if not exited:
                         assert i<=K and len(waiting)==previous-i
@@ -1562,6 +1743,11 @@ def check_accounts(A,B,h,scale):
                     s = sizes[t-1]
                     extra = rank.extra(t-1,t,s)+saving(z,A.line[z][t-1])
                     if t<=D:
+                        if sizes[t-2]<=t and A.arr[z][t]>=(t if s==t else t-1):
+                            value=rank.extra(t,t,sizes[t])+saving(z,A.line[z][t])
+                            assert value>=rank.terminal(t,s)
+                            stats['parents using the final reverse change']+=1
+                            extra+=value
                         extra += sum(rank.extra(i,t,sizes[i])
                                      for i in range(max(K,t-1-rank.WIDE),t-1))
                     assert extra>=paired[z]
@@ -1599,7 +1785,7 @@ def check_accounts(A,B,h,scale):
         # Grants at second support four are covered by either a
         # one-stop reserve or the signed differences of the charge tests.
         assert (sum(cash)+sum(saved)+sum(pool.values())<=
-                rhs+A.cross_claims*V+A.bonus+62*10**12*len(A.dkeys))
+                rhs+A.cross_claims*V+A.bonus+400*10**11*len(A.dkeys))
         return loss,p,rhs,cash,saved,draw,pool
 
     def direction(A,RH,funds,reverse):
@@ -1616,14 +1802,12 @@ def check_accounts(A,B,h,scale):
             s = RH.s[RH.line[x][t]]
             previous = RH.s[RH.line[x][t-1]]
             if s<d+rank.SPREAD:
-                draw[v] = rank.parent(d,s)
-                if previous==d-1:
-                    draw[v] += rank.discount(d,s)
+                draw[v] = rank.parent(d,s,previous)
             if t<=K:
                 # The actual short-prefix residual was computed in fund().
                 draw[x] = opposite[x]
             else:
-                p0 = d-1 if previous==d-1 or s>=d+rank.SPREAD else d
+                p0 = d-1 if s>=d+rank.SPREAD else previous
                 draw[x] = rank.child(t,min(s,d+rank.SPREAD),p0)
             assert draw[x]<=opposite[x] and draw[v]<=opposite[v]
             stats['paired reverse draws'] += 1
@@ -1649,7 +1833,7 @@ def check_accounts(A,B,h,scale):
                     if z in A.dkeys:
                         # Already included once through the support-five
                         # transfer. Charge only its source here.
-                        inc = 62*10**12
+                        inc = 400*10**11
                         assert len(outputs)==1
                         if len(A.new[f])==1:
                             assert amount+inc<=h[1]-h[A.d[z]]
@@ -1677,7 +1861,7 @@ def check_accounts(A,B,h,scale):
             for z in left+right:
                 t = A.d[z]
                 if doubled:
-                    amount = Z if t==2 else allowance(t)
+                    amount = double_due(A,z,Z)
                     stats['double links, degree '+str(min(6,t))+('+' if t>=6 else '')] += 1
                 else:
                     amount = Z if t==2 else (140 if t==3 else 163 if t==4 else
@@ -1685,11 +1869,12 @@ def check_accounts(A,B,h,scale):
                     if t>=3:
                         third = A.line[z][3]
                         if leaf:
-                            inc = (10 if t==3 else 2 if t==4 else 0)*10**12
+                            inc = (75 if t<=5 else 25)*10**11
                             amount += inc
-                            assert amount<=180*10**12
+                            assert amount<=1825*10**11
                             if A.s[third]==5:
-                                assert amount>=(150 if t==3 else 165)*10**12
+                                assert amount==(1475 if t==3 else 1705 if t==4 else
+                                                1805 if t==5 else 1825)*10**11
                             stats['leaf link increments'] += int(inc>0)
                         elif A.s[third]==5:
                             y, = A.S[third]-A.S[A.line[z][2]]
@@ -1711,7 +1896,7 @@ def check_accounts(A,B,h,scale):
             if terminal:
                 gap = 320*10**12
             elif doubled:
-                gap = 47*10**12*int(2 in ds and max(ds)>2)
+                gap = max(0,sum(L_lower(4*h[d],scale) for d in ds)-4*L_upper(p[a],scale))
             elif remaining[a]:
                 from linkcheck import J as jensen
                 row = sorted(min(6,A.d[z])-2 for o in remaining[a] for z in o)
@@ -1719,6 +1904,8 @@ def check_accounts(A,B,h,scale):
                 gap = sum(jensen(row[i],row[-1-i])*scale for i in range(len(row)//2))
                 assert gap==int(gap)
                 gap = int(gap)
+                if a in A.cffp:
+                    gap=cffp_jensen(A,a,scale)
                 stats['degree-dependent link savings'] += int(gap>0)
             else:
                 gap = 0
@@ -1728,11 +1915,6 @@ def check_accounts(A,B,h,scale):
                 stats['extra savings for a linked peer'] += 1
             if doubled:
                 assert not terminal and a not in A.special
-                demand = sum(Z if d==2 else allowance(d) for d in ds)
-                # Verify 1+exp(-p) > (3/2)exp((demand-gap)/4).
-                left = 2*(UNIT+exp_lower(p[a],scale))
-                right = 3*exp_upper(2*p[a]+demand-gap,2*scale)
-                assert left>right
             if terminal:
                 assert A.people[a].isdisjoint(A.parent)
             if a in A.special:
@@ -1795,6 +1977,11 @@ def check_accounts(A,B,h,scale):
                     cost = 2*L_upper(p[e]-p[a],scale)-discount
                     for z,v in zip(fresh,parents):
                         sub = L_upper(2*(h[A.d[z]]+h[A.d[v]-1]),scale)-h[1]+h[A.d[v]]
+                        from grants import grant
+                        w=grant(A.d[z],A.d[v])
+                        cash[z]+=w
+                        net+=w
+                        stats['exceptional payments by degree ratio'] += int(w>0)
                         assert sub<=cash[z]+draw[z]+cash[v]+draw[v]
                 elif sum(A.d[z]==1 for z in fresh)==1:
                     # The continuing child has degree t. Its reverse
@@ -1810,6 +1997,9 @@ def check_accounts(A,B,h,scale):
                             stats['mixed stops with longer parent'] += 1
                     else:
                         assert p[e]>=2*h[1]+h[2]
+                    if a in A.cffp:
+                        assert e==A.cffp[a][1] and not A.stop_reserves.get(e,0)
+                        assert V>=A.cffp_cost and cost+A.cffp_cost<=sum(cash[z]+draw[z] for z in fresh+parents)
                     units = A.stop_reserves.get(e,0)
                     assert units in (0,1,2)
                     assert cost+units*V<=sum(cash[z]+draw[z] for z in fresh+parents)
@@ -1822,7 +2012,7 @@ def check_accounts(A,B,h,scale):
                     a = A.line[out[0]][1]
                     discount = 2*h[1]-sum(h[A.d[v]] for v in out)
                     actual = sum(debit[z] for z in fresh)
-                    assert actual==sum(allowance(A.d[v])+62*10**12*(v in A.dkeys) for v in out)
+                    assert actual==sum(allowance(A.d[v])+400*10**11*(v in A.dkeys) for v in out)
                     assert discount>=actual
                     cost = 2*L_upper(p[e]-p[a],scale)-discount
                 if e in A.donor_parent:
@@ -1941,6 +2131,12 @@ def run(h, scale, per_n=2000):
     # h_1+p_C. Test the larger bounds for that case.
     word = ((0,1),(0,2),(0,3))+((2,1,4,5,6,7),)*4
     print("Singleton and long cycles on eight labels, J =",one(8,word,h,scale))
+    # Long output lines give an unassigned donor with p_C < .031.
+    # Fifteen untouched labels separate each of the four initial labels.
+    cycle=tuple(m for i in range(4) for m in (i,*range(4+15*i,19+15*i)))
+    word=((0,1),(0,2),(0,3))+(cycle,)*15
+    print("Unassigned singleton with small preceding loss, J =",one(64,word,h,scale))
+    assert stats['unassigned chains with p below .031']
     # Ordinary donor chains with two shared claims, a single stop,
     # or two unassigned donors from opposite outputs.
     for n,word in ((6,((0,1),(0,2),(1,3),(0,1),(2,4),(3,5))),
@@ -1952,7 +2148,15 @@ def run(h, scale, per_n=2000):
         for tail in (((2,4),(0,3),(0,2)),((0,3),(0,4),(2,4))):
             word = ((0,1),(0,2))+tail+tuple((0,j) for j in range(5,n))
             print("Paired parent and child, J =",one(n,word,h,scale))
-    assert stats['saturated reverse parents']>=2
+    # At p=d and s>d, the two alternatives for the forced late arrival.
+    for tail in (((0,3),(1,4),(0,1),(2,4),(3,4)),
+                 ((3,4),(0,4),(2,3),(1,4)),
+                 ((2,3),(1,4),(1,2),(3,4))):
+        word=((0,1),(0,2))+tail+tuple((0,j) for j in range(5,14))
+        print("Two remaining partners, J =",one(14,word,h,scale))
+    assert stats['one unseen before two changes, early arrival forced']
+    assert stats['one unseen before two changes, late arrival forced']
+    assert stats['saturated reverse parents']>=2 and stats['parents using the final reverse change']>=2
     word = ((0,1),(0,2),(2,4),(0,3),(0,2))+tuple((0,j) for j in range(5,12))
     word += (tuple(range(11,20)),)
     print("Paired credit beyond the support cutoff, J =",one(20,word,h,scale))

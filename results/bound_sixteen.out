@@ -1,0 +1,19 @@
+Single links passed for 56 one-neighbor and 210 two-neighbor cases.
+Double-edge payments checked, including two complete layers.
+Shared-swap comparisons passed.
+Ordinary fourth-label branch checks passed.
+Checked three peer cases and 280 linked cases with an exceptional event.
+Five-label checks passed for 517320 histories, 51 keys and 8442 distinct nonempty multisets.
+Six-label allowance inequalities passed.
+Six-label checks passed for 47526 proper prefixes, 767233 first full events, 120145 later events and 145 keys.
+Link, second-event, sign and junction checks passed.
+Prefix checks passed. 3636 transitions, 3636 stops, 4462 exits.
+Change-index meeting inequalities and the transition at support 29 passed.
+Support checks passed. 130944 large support rows and 86435 tail rows.
+Degree and infinite continuation checks passed.
+Parent and singleton checks passed for 303261 pairs each.
+Six necessary conditions passed.
+N = 295 K = 9 D = 58 W(infinity) = 53496853964905567/59000000000000000
+exp(W(infinity)) < 2476203/1000000 by rational comparison.
+M(16) <= 451347 using 10^15 W(15) = 813749617407756
+All checks passed.

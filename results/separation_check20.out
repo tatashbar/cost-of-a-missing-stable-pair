@@ -1,0 +1,5 @@
+layers 10 vectors 0 pairs 0
+layers 9 vectors 745 pairs 1 ((4, 4, 6, 8, 8, 8, 10, 12, 12), (4, 4, 6, 8, 8, 8, 10, 12, 12))
+witness 9 full layers, 44 events, counts 2628 2542 2542 2457 correction 1
+witness 8 full layers, 66 events, counts 39416 38728 38728 38041 correction 1
+interspersed example, polynomial correction (0, 0, 1, 2, 1, 0, 0, 0, 0)

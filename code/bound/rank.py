@@ -16,21 +16,46 @@ def remember(t, value):
 def eligible(t, d):
     return K+2 <= d <= LCAP and 2 <= t <= min(D,d-1)
 
-def discount(d, s):
-    # Each parent at a saturated penultimate step gets its own half.
-    q = max(G[s//2-1]+G[(s+1)//2-1], G[s-2])
-    return Q(q-G[d-2]-G[s-d],2)
+from account import debit
 
-def extra(i, d, s):
+@lru_cache(None)
+def forced(i,s,u):
+    # Actual index i, arrival u strictly past the halfway point.
+    assert u<=i<s<2*u
+    a=debit(i,s)-G[u-1]+min(debit(v,s)-G[v-1] for v in range(1,s-u+1))
+    assert a>=0
+    return a
+
+def discount(d,s):
+    return forced(d-1,s,d-1)
+
+@lru_cache(None)
+def terminal(d,s):
+    # At s=d the final arrival is d. At s>d this is used only
+    # when the final arrival is guaranteed to be at least d-1.
+    if d>D:return 0
+    m=d if s==d else d-1
+    assert d<=s<2*m
+    return min([R(d,2*m)+E(d,d,2*m)-E(d,d,0)] +
+               [extra(d,d,w)+forced(d,w,u)
+                for w in range(max(s,d+1),2*m) for u in range(m,d+1)])
+
+def extra(i,d,s):
     return X(i,s)+R(i,s)+g[i]*max(0,s-d-1)-E(i,d,0)
 
 @lru_cache(None)
-def parent(d,s):
-    value = extra(d-1,d,s)
+def parent(d,s,p):
+    assert d<=s<d+SPREAD and d-1<=p<=s
+    value=extra(d-1,d,s)
     if d<=D:
-        for i in range(max(K,d-1-WIDE),d-1):
-            value += min(extra(i,d,r) for r in range(i+1,s+1))
-    assert value>=0 and discount(d,s)>=0
+        value+=extra(d-2,d,p)
+        for i in range(max(K,d-1-WIDE),d-2):
+            value+=min(extra(i,d,r) for r in range(i+1,p+1))
+    assert value>=0
+    if p==d-1:
+        value+=discount(d,s)+terminal(d,s)
+    elif p==d:
+        value+=terminal(d,s) if s==d else min(discount(d,s),terminal(d,s))
     return value
 
 def child(t,s,p):
@@ -44,9 +69,9 @@ def paired(t,d):
         return credit(t,d)
     # At larger supports use no parent refund, only the child's
     # monotone lower bound at the first support omitted from the loop.
-    value = child(t,d+SPREAD,d-1)
+    value=child(t,d+SPREAD,d-1)
     for s in range(d,d+SPREAD):
-        value = min(value, parent(d,s)+min(child(t,s,d),
-                          child(t,s,d-1)+discount(d,s)))
+        for p in range(d-1,s+1):
+            value=min(value,parent(d,s,p)+child(t,s,p))
     # Either whole strategy is legal. Never add the two amounts.
     return max(credit(t,d),value)

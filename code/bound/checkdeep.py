@@ -6,7 +6,10 @@ move at least once more. Bound the latter case by maximizing the total
 transfer on each line separately, over all nonempty personal continuations.
 If this bound is too large, continue the enumeration.
 """
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling modules
 from functools import cache
+from earn import fee
+import exactfee
 from itertools import permutations
 
 if not __debug__:
@@ -74,6 +77,7 @@ def inverted(word, mask, order):
 
 
 def check(six):
+    exactfee.check()
     assert all(type(v) is int for v in six.values())
     keys = set()
     prefixes = first_full = later = 0
@@ -93,8 +97,8 @@ def check(six):
             left = list(pool)
             left.remove(u)
             e, _ = suffix(nxt, i + 1, tuple(left))
-            options[u] = six[key], e
-        best = max(t + max(0, e or 0) for t, e in options.values())
+            options[u] = six[key], e, key
+        best = max(t + max(0, e or 0) for t, e, key in options.values())
         return best, options
 
     @cache
@@ -107,7 +111,7 @@ def check(six):
     def future(a, b):
         return 0 if a is None or b is None else max(0, a + b)
 
-    def visit(p, men, women, masks, word, group, paid=None):
+    def visit(p, men, women, masks, word, group, paid=None, keys_so_far=()):
         nonlocal prefixes, first_full, later
         prefixes += paid is None
         allowed = [[y for y in labels if man[2][p[y]] >= 0] for man in men]
@@ -131,20 +135,24 @@ def check(six):
                 if inverted(before, mask, order):
                     continue
                 new_paid = None
+                next_keys = ()
                 if support == full:
                     first_full += paid is None
                     later += paid is not None
                     remains = start
                     new_paid = paid or 0
+                    changes = []
                     x = cycle[-1]
                     for y in cycle:
                         w = p[y]
-                        a, em = m[x][1][w]
-                        b, ef = f[w][1][x]
+                        a, em, ka = m[x][1][w]
+                        b, ef, kb = f[w][1][x]
+                        changes.extend((ka, kb))
                         new_paid += a + b
                         remains += future(em, ef) - old[x]
                         x = y
-                    assert new_paid <= 0, (word, cycle, new_paid)
+                    next_keys = keys_so_far + tuple(changes)
+                    assert new_paid <= 0 or new_paid <= fee(next_keys)*10**12, (word, cycle, new_paid, next_keys)
                     if new_paid + remains <= 0:
                         continue
                 new_p, new_masks = p.copy(), masks.copy()
@@ -157,7 +165,7 @@ def check(six):
                     new_w[w] = move(women[w], support, x, len(cycle))
                     x = y
                 visit(new_p, new_m, new_w, new_masks,
-                      before + [(mask, order)], keep, new_paid)
+                      before + [(mask, order)], keep, new_paid, next_keys)
 
     people = [('-', 1, tuple(-1 if x == y else 0 for y in labels)) for x in labels]
     visit(list(labels), people, people, [1 << x for x in labels],
